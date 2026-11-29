@@ -3,37 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore cybersecurity learning resources and tools.">
+  <meta name="description" content="Find cybersecurity guides, courses, labs and references by topic and format.">
   <title>Resources - Cybersecurity Realms</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="resources.css">
   <script defer src="resources.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main class="page library-page">
-  <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Domains</a><a href="learning.html">Learning Roadmap</a><a href="certifications.html">Certifications</a><a href="resources.html" aria-current="page">Resources</a></nav>
+  <header class="site-header"><a class="site-brand" href="index.html">Cybersecurity Realms</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Domains</a><a href="learning.html">Learning Roadmap</a><a href="certifications.html">Certifications</a><a href="resources.html" aria-current="page">Resources</a></nav></header>
   <header class="library-header">
     <h1>Resources</h1>
-    <p>A collection of places to learn and practice cybersecurity.</p>
+    <p>Find your next reference, lesson or place to practice.</p>
   </header>
   <div class="library-layout">
-    <aside class="library-sidebar" aria-label="Resource categories">
-      <h2>Collections</h2>
-      <div id="category-list" class="category-list"></div>
+    <aside class="library-sidebar" aria-label="Browse resources">
+      <h2>Browse by topic</h2>
+      <div id="category-list" class="category-list" role="group" aria-label="Choose one topic"></div>
     </aside>
     <section class="library-content" aria-label="Resource directory">
       <div class="library-controls">
-        <label class="library-search"><span class="sr-only">Search resources</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4 4"></path></svg><input id="resource-search" type="search" placeholder="Search resources" autocomplete="off"></label>
-        <label><span class="control-label">Related domain</span><select id="resource-domain"><option value="">All domains</option></select></label>
+        <label class="library-search"><span class="control-label">Search the directory</span><span class="search-field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4 4"></path></svg><input id="resource-search" type="search" placeholder="Search names, topics or skills" autocomplete="off" aria-controls="resource-list"></span></label>
         <label><span class="control-label">Resource type</span><select id="resource-type"><option value="">All types</option></select></label>
-        <button type="button" id="resource-reset" hidden>Clear filters</button>
+        <details class="library-more" id="more-filters"><summary>More filters<span id="more-filter-count"></span></summary><div class="library-more-panel"><label><span class="control-label">Related domain</span><select id="resource-domain"><option value="">All domains</option></select></label></div></details>
       </div>
-      <div class="library-results"><p id="resource-count" role="status">Loading resources...</p></div>
-      <div id="resource-list"></div>
-      <p id="resource-empty" class="library-empty" hidden>No resources found. Try another search or clear the filters.</p>
+      <div class="library-results"><p id="resource-count" role="status" aria-live="polite" aria-atomic="true">Loading resources…</p><div id="active-filters" class="active-filters" aria-label="Active filters"></div><button type="button" id="resource-reset" hidden>Clear filters</button></div>
+      <div id="resource-list" aria-busy="true"></div>
+      <div id="resource-empty" class="library-empty" hidden><h2>No matching resources</h2><p id="empty-description"></p><button type="button" id="empty-reset">Clear all filters</button></div>
+      <noscript><p>Enable JavaScript to search and browse this directory.</p></noscript>
     </section>
   </div>
 </main>
 </body>
 </html>
-

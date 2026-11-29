@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore cybersecurity certifications by domain."><title>Certifications - Cybersecurity Realms</title><link rel="stylesheet" href="style.css"><script defer src="certifications.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore cybersecurity certifications by domain."><title>Certifications - Cybersecurity Realms</title><link rel="stylesheet" href="style.css"><script defer src="certifications.js"></script><link rel="stylesheet" href="site.css">
+</head>
 <body><main class="page cert-page">
+<header class="site-header"><a class="site-brand" href="index.html">Cybersecurity Realms</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Domains</a><a href="learning.html">Learning Roadmap</a><a href="certifications.html" aria-current="page">Certifications</a><a href="resources.html">Resources</a></nav></header>
 <div class="roadmap-topbar">
-  <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Domains</a><a href="learning.html">Learning Roadmap</a><a href="certifications.html" aria-current="page">Certifications</a><a href="resources.html">Resources</a></nav>
-  <h1>Cybersecurity Realms</h1>
+
+  <h1>Certifications</h1>
   <div class="roadmap-controls"><label class="roadmap-search"><span class="sr-only">Search certifications</span><input id="search" type="search" placeholder="Search..." autocomplete="off"></label><button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Show filters</button><button type="button" id="compare-open" class="compare-open" disabled>Compare <span id="compare-count">0</span> / 2</button></div>
 </div>
 <form class="roadmap-filters" id="filter-panel" onsubmit="return false" hidden><label>Domain <select id="domain"><option value="">All domains</option></select></label><label>Provider <select id="provider"><option value="">All providers</option></select></label><label>Level <select id="level"><option value="">All levels</option></select></label><button id="reset" type="button">Reset filters</button></form>

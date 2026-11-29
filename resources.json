@@ -4,7 +4,7 @@
       "id": "resource-1",
       "name": "Getting Into Information Security",
       "url": "https://shellsharks.com/getting-into-information-security",
-      "description": "A guide to information security roles and learning paths.",
+      "description": "Explore information security roles and learning paths before deciding where to begin.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [],
@@ -14,8 +14,8 @@
       "id": "resource-2",
       "name": "PCEF Courses",
       "url": "https://perkinsfund.org/courses",
-      "description": "Cybersecurity courses and cheat sheets.",
-      "type": "Courses",
+      "description": "Use cybersecurity courses to study a topic, then keep the cheat sheets nearby as a reference.",
+      "type": "Course",
       "group": "Foundations",
       "domains": [],
       "access": "Free"
@@ -24,7 +24,7 @@
       "id": "resource-3",
       "name": "MICS",
       "url": "https://www.mosse-institute.com/certifications/mics-introduction-to-cyber-security.html",
-      "description": "Introductory cybersecurity training.",
+      "description": "Start with introductory cybersecurity training before moving into a specialist topic.",
       "type": "Course",
       "group": "Foundations",
       "domains": [
@@ -37,7 +37,7 @@
       "id": "resource-4",
       "name": "Teach Yourself Computer Science",
       "url": "https://teachyourselfcs.com/",
-      "description": "A self-directed computer science curriculum.",
+      "description": "Plan independent study of computer science with a structured curriculum.",
       "type": "Learning path",
       "group": "Foundations",
       "domains": [],
@@ -47,7 +47,7 @@
       "id": "resource-5",
       "name": "OSSU Computer Science",
       "url": "https://github.com/ossu/computer-science",
-      "description": "An open computer science curriculum.",
+      "description": "Follow an open computer science curriculum to organize your self-directed study.",
       "type": "Learning path",
       "group": "Foundations",
       "domains": [],
@@ -57,7 +57,7 @@
       "id": "resource-6",
       "name": "How Computers Use Numbers",
       "url": "https://mabi.land/numbers/",
-      "description": "A visual guide to how computers represent numbers.",
+      "description": "Build an understanding of number representation through visual explanations.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [],
@@ -65,9 +65,9 @@
     },
     {
       "id": "resource-7",
-      "name": "Beej\u2019s Guide to Network Concepts",
+      "name": "Beej’s Guide to Network Concepts",
       "url": "https://beej.us/guide/bgnet0/html/split/index.html",
-      "description": "A guide to networking fundamentals and protocols.",
+      "description": "Learn networking concepts and protocols before working through network security material.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [
@@ -79,7 +79,7 @@
       "id": "resource-8",
       "name": "Computer Networks Tutorial",
       "url": "https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/",
-      "description": "A collection of networking lessons.",
+      "description": "Look up networking concepts or work through individual lessons to fill gaps in your knowledge.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [
@@ -91,20 +91,19 @@
       "id": "resource-9",
       "name": "Networking Lecture 01",
       "url": "https://www.youtube.com/watch?v=EN0efud3M5U&list=PLWl7jvxH18r3nnotitKkyAjq268PQGc0-",
-      "description": "A networking lecture and playlist.",
+      "description": "Follow a networking lecture playlist when you prefer learning through video.",
       "type": "Video",
       "group": "Foundations",
       "domains": [
         "systems"
       ],
-      "access": "Not verified",
-      "note": "Video availability could not be checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-10",
       "name": "Python Programming MOOC 2026",
       "url": "https://programming-26.mooc.fi/",
-      "description": "University of Helsinki\u2019s Python programming course.",
+      "description": "Learn Python through the University of Helsinki’s programming course.",
       "type": "Course",
       "group": "Foundations",
       "domains": [],
@@ -114,20 +113,19 @@
       "id": "resource-11",
       "name": "Bash Scripting Tutorial",
       "url": "https://bash.cyberciti.biz/guide/Main_Page",
-      "description": "A guide to shell scripting and Bash.",
+      "description": "Learn Bash syntax and shell scripting to automate command-line tasks.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [
         "systems"
       ],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-12",
       "name": "Linux Commands Cheat Sheet",
       "url": "https://highon.coffee/blog/linux-commands-cheat-sheet/",
-      "description": "A quick reference for Linux commands.",
+      "description": "Look up Linux command syntax while working in a terminal.",
       "type": "Reference",
       "group": "Foundations",
       "domains": [
@@ -139,7 +137,7 @@
       "id": "resource-13",
       "name": "explainshell",
       "url": "https://explainshell.com/",
-      "description": "Explains shell commands and their arguments.",
+      "description": "Break down a shell command to understand what its arguments do.",
       "type": "Tool",
       "group": "Foundations",
       "domains": [
@@ -151,7 +149,7 @@
       "id": "resource-14",
       "name": "Learn To HomeLab",
       "url": "https://learntohomelab.com/docs/intro",
-      "description": "A guide to building a home lab.",
+      "description": "Use the home lab guide to plan an environment for hands-on practice.",
       "type": "Guide",
       "group": "Foundations",
       "domains": [
@@ -163,7 +161,7 @@
       "id": "resource-15",
       "name": "ARTToolkit",
       "url": "https://arttoolkit.github.io/",
-      "description": "An interactive reference for red-team tools and commands.",
+      "description": "Look up red-team tools and commands while studying security testing techniques.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
@@ -176,7 +174,7 @@
       "id": "resource-16",
       "name": "OWASP Attacks",
       "url": "https://community.owasp.org/attacks/",
-      "description": "An OWASP catalog of attack techniques.",
+      "description": "Look up attack techniques when studying how web applications can be exploited.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
@@ -189,20 +187,19 @@
       "id": "resource-17",
       "name": "HackTricks",
       "url": "https://hacktricks.wiki/",
-      "description": "Community-maintained security testing techniques and notes.",
+      "description": "Consult community security testing notes when you need techniques for a specific system.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
         "offensive"
       ],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-18",
       "name": "PentestingEverything",
       "url": "https://github.com/m14r41/PentestingEverything",
-      "description": "Penetration testing and application security resources.",
+      "description": "Browse penetration testing and application security references for a topic you are studying.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
@@ -214,7 +211,7 @@
       "id": "resource-19",
       "name": "The Hacker Recipes",
       "url": "https://www.thehacker.recipes/",
-      "description": "Security testing techniques for networks and Active Directory.",
+      "description": "Look up network and Active Directory testing techniques during authorized practice.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
@@ -226,7 +223,7 @@
       "id": "resource-20",
       "name": "LOLBAS",
       "url": "https://lolbas-project.github.io/",
-      "description": "Documents attacker use of Windows binaries and scripts.",
+      "description": "Investigate how Windows binaries and scripts can be abused when researching attacker behavior.",
       "type": "Reference",
       "group": "Offensive Security",
       "domains": [
@@ -239,20 +236,19 @@
       "id": "resource-21",
       "name": "NTHW Bug Bounty",
       "url": "https://github.com/notthehiddenwiki/NTHW/tree/nthw/Bug%20Bounty",
-      "description": "A collection of bug bounty resources.",
+      "description": "Find bug bounty references and learning material in a community-maintained collection.",
       "type": "Directory",
       "group": "Offensive Security",
       "domains": [
         "offensive"
       ],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-22",
       "name": "Awesome Hacking Resources",
       "url": "https://github.com/vitalysim/Awesome-Hacking-Resources",
-      "description": "A community collection of penetration testing resources.",
+      "description": "Find penetration testing resources to extend your study of a specific technique.",
       "type": "Directory",
       "group": "Offensive Security",
       "domains": [
@@ -264,7 +260,7 @@
       "id": "resource-23",
       "name": "PentesterLab",
       "url": "https://pentesterlab.com/",
-      "description": "Hands-on web security and code review exercises.",
+      "description": "Practice web security and code review through hands-on exercises.",
       "type": "Lab",
       "group": "Offensive Security",
       "domains": [
@@ -277,7 +273,7 @@
       "id": "resource-24",
       "name": "PortSwigger Web Security Academy",
       "url": "https://portswigger.net/web-security",
-      "description": "Web security lessons and hands-on labs.",
+      "description": "Pair web vulnerability lessons with hands-on labs to put each concept into practice.",
       "type": "Lab",
       "group": "Offensive Security",
       "domains": [
@@ -290,9 +286,9 @@
       "id": "resource-25",
       "name": "Five Pillars of DFIR",
       "url": "https://github.com/DFIRmadness/5pillars/blob/master/5-Pillars.md",
-      "description": "A framework for digital forensics investigations.",
+      "description": "Use the five-pillar framework to structure your study of digital forensics investigations.",
       "type": "Guide",
-      "group": "Blue Team & DFIR",
+      "group": "Defense & DFIR",
       "domains": [
         "defense"
       ],
@@ -302,9 +298,9 @@
       "id": "resource-26",
       "name": "MITRE D3FEND",
       "url": "https://d3fend.mitre.org/",
-      "description": "A knowledge base of defensive security techniques.",
+      "description": "Look up defensive techniques and how they relate to security engineering work.",
       "type": "Reference",
-      "group": "Blue Team & DFIR",
+      "group": "Defense & DFIR",
       "domains": [
         "defense",
         "engineering"
@@ -315,9 +311,9 @@
       "id": "resource-27",
       "name": "SOC Interview Questions",
       "url": "https://github.com/LetsDefend/SOC-Interview-Questions",
-      "description": "Security operations interview questions.",
+      "description": "Test your understanding of security operations with interview-style questions.",
       "type": "Reference",
-      "group": "Blue Team & DFIR",
+      "group": "Defense & DFIR",
       "domains": [
         "defense"
       ],
@@ -327,33 +323,32 @@
       "id": "resource-28",
       "name": "Microsoft Student SOC",
       "url": "https://microsoft.github.io/SOC/source/content/#/",
-      "description": "Resources for a student security operations center.",
+      "description": "Explore material for learning and running a student security operations center.",
       "type": "Course",
-      "group": "Blue Team & DFIR",
+      "group": "Defense & DFIR",
       "domains": [
         "defense"
       ],
-      "access": "Not verified",
-      "note": "The JavaScript page was corroborated with Microsoft's public repository."
+      "access": "Not verified"
     },
     {
       "id": "resource-29",
       "name": "Malware Traffic Analysis",
       "url": "https://www.malware-traffic-analysis.net/",
-      "description": "Network traffic exercises and malware-related captures.",
+      "description": "Practice investigating network traffic with captures and malware-related exercises.",
       "type": "Lab",
-      "group": "Blue Team & DFIR",
+      "group": "Defense & DFIR",
       "domains": [
         "defense"
       ],
       "access": "Not verified",
-      "note": " May contain malware samples or traffic for controlled analysis."
+      "note": "Contains malware-related material; use an isolated analysis environment."
     },
     {
       "id": "resource-30",
       "name": "Ike",
       "url": "https://ike.mahaloz.re/1_introduction/background.html",
-      "description": "A guide to reverse engineering and program analysis.",
+      "description": "Study reverse engineering and program analysis through a dedicated guide.",
       "type": "Guide",
       "group": "Reverse Engineering & Malware",
       "domains": [
@@ -366,21 +361,20 @@
       "id": "resource-31",
       "name": "Maldev Academy",
       "url": "https://maldevacademy.com/",
-      "description": "Training on malware development and related techniques.",
+      "description": "Study malware development techniques to understand how malicious software is built.",
       "type": "Course",
       "group": "Reverse Engineering & Malware",
       "domains": [
         "offensive",
         "defense"
       ],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-32",
       "name": "VX Underground",
       "url": "https://vx-underground.org/",
-      "description": "A malware research archive with technical material and samples.",
+      "description": "Find technical malware research and samples for controlled analysis.",
       "type": "Archive",
       "group": "Reverse Engineering & Malware",
       "domains": [
@@ -388,13 +382,13 @@
         "defense"
       ],
       "access": "Not verified",
-      "note": "This page could not be fully checked during the review. May contain malware samples or traffic for controlled analysis."
+      "note": "Contains malware-related material; use an isolated analysis environment."
     },
     {
       "id": "resource-33",
       "name": "Anti-Debug Tricks",
       "url": "https://anti-debug.checkpoint.com/",
-      "description": "A reference on anti-debugging techniques.",
+      "description": "Look up anti-debugging techniques when a program resists analysis.",
       "type": "Reference",
       "group": "Reverse Engineering & Malware",
       "domains": [
@@ -407,21 +401,20 @@
       "id": "resource-34",
       "name": "Malware Analysis Tutorials",
       "url": "https://fumalwareanalysis.blogspot.com/p/malware-analysis-tutorials-reverse.html",
-      "description": "Reverse engineering and malware analysis tutorials.",
+      "description": "Work through tutorials on reverse engineering and malware analysis.",
       "type": "Guide",
       "group": "Reverse Engineering & Malware",
       "domains": [
         "offensive",
         "defense"
       ],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-35",
       "name": "OpenSecurityTraining2",
       "url": "https://p.ost2.fyi/",
-      "description": "Training in architecture, reverse engineering and security.",
+      "description": "Build knowledge of computer architecture, reverse engineering and security through courses.",
       "type": "Course",
       "group": "Reverse Engineering & Malware",
       "domains": [
@@ -435,9 +428,9 @@
       "id": "resource-36",
       "name": "Wargame Nexus",
       "url": "https://github.com/zardus/wargame-nexus",
-      "description": "A directory of security wargame sites.",
+      "description": "Find security wargames when you want a new environment for hands-on practice.",
       "type": "Directory",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense"
@@ -448,9 +441,9 @@
       "id": "resource-37",
       "name": "CTF Sites",
       "url": "https://ctfsites.github.io/",
-      "description": "A directory of capture-the-flag practice platforms.",
+      "description": "Compare capture-the-flag platforms and choose a place to practice.",
       "type": "Directory",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense"
@@ -461,9 +454,9 @@
       "id": "resource-38",
       "name": "Hack This Site",
       "url": "https://www.hackthissite.org/",
-      "description": "A hacking challenges and practice community.",
+      "description": "Apply security concepts through hacking challenges in a practice community.",
       "type": "Lab",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense"
@@ -474,22 +467,23 @@
       "id": "resource-39",
       "name": "OverTheWire: Bandit",
       "url": "https://overthewire.org/wargames/bandit/",
-      "description": "A beginner-friendly Linux command-line wargame.",
+      "description": "Learn Linux command-line skills by working through a beginner-friendly wargame.",
       "type": "Lab",
-      "group": "Labs & CTFs",
+      "group": "Foundations",
       "domains": [
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Not verified",
+      "level": "Beginner"
     },
     {
       "id": "resource-40",
       "name": "TryHackMe",
       "url": "https://tryhackme.com/welcome",
-      "description": "Guided cybersecurity training paths and labs.",
+      "description": "Practice cybersecurity topics through guided learning paths and labs.",
       "type": "Lab",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense",
@@ -501,23 +495,22 @@
       "id": "resource-41",
       "name": "pwn.college",
       "url": "https://pwn.college/",
-      "description": "Hands-on cybersecurity and software security challenges.",
+      "description": "Work through hands-on cybersecurity and software security challenges.",
       "type": "Lab",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense"
       ],
-      "access": "Not verified",
-      "note": "The homepage timed out during the check; individual training pages were found."
+      "access": "Not verified"
     },
     {
       "id": "resource-42",
       "name": "Legal Hacking Websites",
       "url": "https://github.com/bitofsecurity/legal-hacking-websites",
-      "description": "Websites for authorized security practice.",
+      "description": "Find websites intended for authorized security practice.",
       "type": "Directory",
-      "group": "Labs & CTFs",
+      "group": "Offensive Security",
       "domains": [
         "offensive",
         "defense"
@@ -528,7 +521,7 @@
       "id": "resource-43",
       "name": "OSINT Dojo",
       "url": "https://www.osintdojo.com/resources/",
-      "description": "A directory of open-source intelligence resources.",
+      "description": "Find open-source intelligence references for a topic or investigation method.",
       "type": "Directory",
       "group": "OSINT & Threat Intelligence",
       "domains": [
@@ -540,7 +533,7 @@
       "id": "resource-44",
       "name": "RansomLook",
       "url": "https://www.ransomlook.io/",
-      "description": "Open-source ransomware intelligence and activity tracking.",
+      "description": "Explore ransomware activity and intelligence through an open-source tracking tool.",
       "type": "Tool",
       "group": "OSINT & Threat Intelligence",
       "domains": [
@@ -552,9 +545,9 @@
       "id": "resource-45",
       "name": "CyberChef",
       "url": "https://gchq.github.io/CyberChef/",
-      "description": "A browser-based toolkit for data analysis and encoding.",
+      "description": "Transform and inspect data in your browser using encoding and analysis operations.",
       "type": "Tool",
-      "group": "Tools",
+      "group": "Defense & DFIR",
       "domains": [
         "defense",
         "offensive"
@@ -565,20 +558,19 @@
       "id": "resource-46",
       "name": "IT Tools",
       "url": "https://it-tools.tech/",
-      "description": "A collection of utilities for developers.",
+      "description": "Use browser-based utilities for everyday development and data tasks.",
       "type": "Tool",
-      "group": "Tools",
+      "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-47",
       "name": "roadmap.sh",
       "url": "https://roadmap.sh/",
-      "description": "Technology role and skill roadmaps.",
+      "description": "Explore technology skill roadmaps to organize topics for further study.",
       "type": "Learning path",
-      "group": "General Resources",
+      "group": "Foundations",
       "domains": [],
       "access": "Not verified"
     },
@@ -586,20 +578,19 @@
       "id": "resource-48",
       "name": "InfoCon",
       "url": "https://infocon.org/",
-      "description": "Security conference recordings and materials.",
+      "description": "Find conference recordings and materials to explore security research and talks.",
       "type": "Archive",
-      "group": "General Resources",
+      "group": "Security Community",
       "domains": [],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-49",
       "name": "Kindling Projects",
       "url": "https://nedbatchelder.com/text/kindling",
-      "description": "Advice and ideas for starting programming projects.",
+      "description": "Choose a programming project and use practical advice to get started.",
       "type": "Guide",
-      "group": "General Resources",
+      "group": "Computing & Programming",
       "domains": [],
       "access": "Not verified"
     },
@@ -607,67 +598,63 @@
       "id": "resource-50",
       "name": "Deep Learning Course",
       "url": "https://www.youtube.com/watch?v=HJd1I3FdSnY&t=46717s",
-      "description": "A long-form introduction to deep learning.",
+      "description": "Watch a long-form introduction when you want to explore deep learning concepts.",
       "type": "Video",
-      "group": "General Resources",
+      "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified",
-      "note": "Video availability could not be checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-51",
       "name": "Threat Models",
       "url": "https://www.youtube.com/watch?v=GqmQg-cszw4&list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh",
-      "description": "A lecture and playlist on threat modeling.",
+      "description": "Study threat modeling through a lecture playlist.",
       "type": "Video",
-      "group": "General Resources",
+      "group": "Security Engineering",
       "domains": [
         "engineering",
         "grc"
       ],
-      "access": "Not verified",
-      "note": "Video availability could not be checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-52",
       "name": "theshyhat",
       "url": "https://www.youtube.com/@theshyhat/videos",
-      "description": "A YouTube channel with technical videos.",
+      "description": "Browse technical videos when you prefer a video-based learning format.",
       "type": "Video",
-      "group": "General Resources",
+      "group": "Security Community",
       "domains": [],
-      "access": "Not verified",
-      "note": "Video availability could not be checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-53",
       "name": "elhacker.INFO",
       "url": "https://elhacker.info/",
-      "description": "A third-party archive of courses, manuals and books.",
+      "description": "Browse a third-party archive of technical books, manuals and courses.",
       "type": "Archive",
-      "group": "General Resources",
+      "group": "Security Community",
       "domains": [],
       "access": "Not verified",
-      "note": "Third-party downloads; file safety and distribution rights were not verified."
+      "note": "Third-party downloads; check the source and files before use."
     },
     {
       "id": "resource-54",
       "name": "Project-Based Learning",
       "url": "https://github.com/practical-tutorials/project-based-learning?tab=readme-ov-file",
-      "description": "Programming tutorials organized around building projects.",
+      "description": "Learn programming by choosing a project and following a corresponding tutorial.",
       "type": "Directory",
-      "group": "General Resources",
+      "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified",
-      "note": "This page could not be fully checked during the review."
+      "access": "Not verified"
     },
     {
       "id": "resource-55",
       "name": "OWASP Cheat Sheet Series",
       "url": "https://cheatsheetseries.owasp.org/index.html",
-      "description": "Practical guidance on application security.",
+      "description": "Consult application security guidance while designing or reviewing a specific feature.",
       "type": "Reference",
-      "group": "General Resources",
+      "group": "Security Engineering",
       "domains": [
         "engineering"
       ],

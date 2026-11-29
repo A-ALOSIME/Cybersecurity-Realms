@@ -1,0 +1,23 @@
+/* Shared typography, navigation and controls. Serif uses installed official fonts. */
+@font-face{font-family:"Thmanyah Serif Text";src:local("thmanyahseriftext-Regular"),local("thmanyah serif text Regular");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:local("thmanyahseriftext-Medium"),local("thmanyah serif text Medium");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:local("thmanyahseriftext-Bold"),local("thmanyah serif text Bold");font-weight:700;font-style:normal;font-display:swap}
+:root{--text:#e9ebef;--muted:#aeb3ba;--bg:#151515;--line:#383838}
+.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:min(100% - 96px,1600px);max-width:1600px;padding:32px 0 72px}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:22px;border-bottom:1px solid #363636;margin-bottom:42px}
+.site-brand{font-size:1rem;font-weight:700;color:#e9ebef;text-decoration:none;white-space:nowrap}
+.site-header .site-nav,.cert-page .site-header .site-nav,.library-page .site-header .site-nav,.learning-page .site-header .site-nav{margin:0;border:0;gap:26px;align-items:center}
+.site-header .site-nav a,.cert-page .site-header .site-nav a{font-size:.875rem;padding:5px 0;border-bottom-width:1px;white-space:nowrap}
+.header h1,.learning-header h1,.library-header h1,.roadmap-topbar h1{font-size:clamp(30px,3vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.2;text-align:left;white-space:normal;margin:0}
+.library-header h1,.learning-header h1{margin-bottom:10px}
+.roadmap-topbar{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:24px}
+.roadmap-controls{flex-wrap:wrap}
+.roadmap-filters{margin-top:0;margin-bottom:20px;justify-content:flex-start}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid #c7c1d7;outline-offset:4px}
+:where(input,select,button){font-family:inherit}
+.roadmap-controls input,.roadmap-controls button,.roadmap-filters select,.roadmap-filters button,.map-search input{border-color:#414141;background:#1b1b1b;border-radius:4px;height:44px}
+@media(max-width:1050px){.site-header{flex-wrap:wrap;gap:18px}.site-header .site-nav{width:100%}.roadmap-topbar{flex-wrap:wrap}}
+@media(max-width:600px){.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:calc(100% - 36px);padding-top:24px}.site-header{margin-bottom:30px;padding-bottom:16px;gap:14px}.site-header .site-nav,.cert-page .site-header .site-nav{gap:10px 12px;flex-wrap:wrap;overflow:visible;padding:4px 2px 2px}.site-header .site-nav a,.cert-page .site-header .site-nav a{font-size:.75rem}.roadmap-topbar{gap:18px}.roadmap-controls{width:100%;justify-content:flex-start}.roadmap-search{flex:1;min-width:140px}.roadmap-search input{width:100%}.roadmap-controls button{padding-left:10px;padding-right:10px;font-size:.8rem}.roadmap-topbar h1{font-size:30px}}
+
+*::-webkit-scrollbar-button{display:none}
+.category-list::-webkit-scrollbar{height:5px}.category-list::-webkit-scrollbar-track{background:#151515}.category-list::-webkit-scrollbar-thumb{background:#555;border-radius:4px}
