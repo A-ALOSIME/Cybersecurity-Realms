@@ -21,3 +21,7 @@
 
 *::-webkit-scrollbar-button{display:none}
 .category-list::-webkit-scrollbar{height:5px}.category-list::-webkit-scrollbar-track{background:#151515}.category-list::-webkit-scrollbar-thumb{background:#555;border-radius:4px}
+
+/* Let the certification matrix use wide desktop screens. */
+.page.cert-page{width:calc(100% - 48px);max-width:none}
+@media(max-width:600px){.page.cert-page{width:calc(100% - 36px)}}
