@@ -1,138 +1,306 @@
 {
-  "sections": [
-    {
-      "title": "Computer & network foundations",
-      "description": "Learn how systems run and communicate.",
-      "groups": [
+  "roadmaps": {
+    "cyber": {
+      "title": "Cybersecurity",
+      "sections": [
         {
-          "title": "Operating systems",
-          "topics": [
-            "Windows and Linux basics",
-            "Command-line navigation",
-            "Files, permissions and processes",
-            "Users and software updates",
-            "Virtual machines"
+          "title": "Computer & network foundations",
+          "description": "Learn how systems run and communicate.",
+          "groups": [
+            {
+              "title": "Operating systems",
+              "topics": [
+                "Windows and Linux basics",
+                "Command-line navigation",
+                "Files, permissions and processes",
+                "Users and software updates",
+                "Virtual machines"
+              ]
+            },
+            {
+              "title": "Networking",
+              "topics": [
+                "IP addressing and subnetting",
+                "DNS and DHCP",
+                "TCP and UDP",
+                "Ports and services",
+                "HTTP, HTTPS and TLS",
+                "Routing and network segmentation",
+                "Packet capture basics"
+              ]
+            }
           ]
         },
         {
-          "title": "Networking",
-          "topics": [
-            "IP addressing and subnetting",
-            "DNS and DHCP",
-            "TCP and UDP",
-            "Ports and services",
-            "HTTP, HTTPS and TLS",
-            "Routing and network segmentation",
-            "Packet capture basics"
+          "title": "Security principles",
+          "description": "Build a shared vocabulary for protecting systems and data.",
+          "groups": [
+            {
+              "title": "Core concepts",
+              "topics": [
+                "Confidentiality, integrity and availability",
+                "Risk and threat modeling",
+                "Defense in depth",
+                "Authentication and authorization",
+                "Multi-factor authentication",
+                "Cryptography and key management"
+              ]
+            },
+            {
+              "title": "Common threats",
+              "topics": [
+                "Phishing and social engineering",
+                "Malware and ransomware",
+                "Web application vulnerabilities",
+                "Credential attacks",
+                "Vulnerability discovery and remediation"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Defense & investigation",
+          "description": "See how security teams prevent, detect and respond to incidents.",
+          "groups": [
+            {
+              "title": "Protect and monitor",
+              "topics": [
+                "System hardening",
+                "Asset inventory",
+                "Endpoint protection",
+                "Logging and alerting",
+                "Network security controls",
+                "Backups and recovery"
+              ]
+            },
+            {
+              "title": "Investigate and respond",
+              "topics": [
+                "Incident response lifecycle",
+                "Digital forensics basics",
+                "Threat intelligence",
+                "SIEM fundamentals",
+                "Security operations and triage"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Build & automate",
+          "description": "Develop practical skills for working with systems and cloud services.",
+          "groups": [
+            {
+              "title": "Scripting",
+              "topics": [
+                "Python fundamentals",
+                "Shell scripting",
+                "Working with files and APIs",
+                "Automation for security tasks"
+              ]
+            },
+            {
+              "title": "Cloud and engineering",
+              "topics": [
+                "Cloud service models and shared responsibility",
+                "Identity and access management",
+                "Cloud storage security",
+                "Infrastructure as code",
+                "Secure software practices"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Explore & practice",
+          "description": "Try different activities and choose directions that interest you.",
+          "groups": [
+            {
+              "title": "Hands-on practice",
+              "topics": [
+                "Build a safe home lab",
+                "Practice Linux and networking",
+                "Analyze logs and network traffic",
+                "Explore capture-the-flag exercises"
+              ]
+            },
+            {
+              "title": "Find your direction",
+              "topics": [
+                "Explore offensive security",
+                "Explore defense and response",
+                "Explore security engineering",
+                "Explore governance, risk and compliance",
+                "Explore systems and infrastructure",
+                "Compare relevant certifications"
+              ]
+            }
           ]
         }
       ]
     },
-    {
-      "title": "Security principles",
-      "description": "Build a shared vocabulary for protecting systems and data.",
-      "groups": [
+    "python": {
+      "title": "Python",
+      "sections": [
         {
-          "title": "Core concepts",
-          "topics": [
-            "Confidentiality, integrity and availability",
-            "Risk and threat modeling",
-            "Defense in depth",
-            "Authentication and authorization",
-            "Multi-factor authentication",
-            "Cryptography and key management"
+          "title": "Get started",
+          "description": "Set up Python and learn the building blocks.",
+          "groups": [
+            {
+              "title": "Setup",
+              "topics": [
+                "Install Python",
+                "Run the interpreter",
+                "Use a code editor",
+                "Run Python scripts"
+              ]
+            },
+            {
+              "title": "Language fundamentals",
+              "topics": [
+                "Variables and types",
+                "Expressions and operators",
+                "Strings and formatting",
+                "Input and output",
+                "Type conversion",
+                "Conditionals",
+                "Loops",
+                "Functions",
+                "Errors and exceptions"
+              ]
+            }
           ]
         },
         {
-          "title": "Common threats",
-          "topics": [
-            "Phishing and social engineering",
-            "Malware and ransomware",
-            "Web application vulnerabilities",
-            "Credential attacks",
-            "Vulnerability discovery and remediation"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Defense & investigation",
-      "description": "See how security teams prevent, detect and respond to incidents.",
-      "groups": [
-        {
-          "title": "Protect and monitor",
-          "topics": [
-            "System hardening",
-            "Asset inventory",
-            "Endpoint protection",
-            "Logging and alerting",
-            "Network security controls",
-            "Backups and recovery"
-          ]
-        },
-        {
-          "title": "Investigate and respond",
-          "topics": [
-            "Incident response lifecycle",
-            "Digital forensics basics",
-            "Threat intelligence",
-            "SIEM fundamentals",
-            "Security operations and triage"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Build & automate",
-      "description": "Develop practical skills for working with systems and cloud services.",
-      "groups": [
-        {
-          "title": "Scripting",
-          "topics": [
-            "Python fundamentals",
-            "Shell scripting",
-            "Working with files and APIs",
-            "Automation for security tasks"
+          "title": "Work with data",
+          "description": "Choose suitable structures and organise programs.",
+          "groups": [
+            {
+              "title": "Built-in collections",
+              "topics": [
+                "Lists",
+                "Tuples",
+                "Sets",
+                "Dictionaries",
+                "Comprehensions",
+                "Iterables and iterators",
+                "Generators"
+              ]
+            },
+            {
+              "title": "Algorithms and structures",
+              "topics": [
+                "Arrays and linked lists",
+                "Stacks and queues",
+                "Hash tables",
+                "Trees and heaps",
+                "Recursion",
+                "Searching and sorting"
+              ]
+            }
           ]
         },
         {
-          "title": "Cloud and engineering",
-          "topics": [
-            "Cloud service models and shared responsibility",
-            "Identity and access management",
-            "Cloud storage security",
-            "Infrastructure as code",
-            "Secure software practices"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Explore & practice",
-      "description": "Try different activities and choose directions that interest you.",
-      "groups": [
-        {
-          "title": "Hands-on practice",
-          "topics": [
-            "Build a safe home lab",
-            "Practice Linux and networking",
-            "Analyze logs and network traffic",
-            "Explore capture-the-flag exercises"
+          "title": "Structure programs",
+          "description": "Make code reusable and easier to understand.",
+          "groups": [
+            {
+              "title": "Python features",
+              "topics": [
+                "Modules and imports",
+                "Functions and scope",
+                "Lambda functions",
+                "Decorators",
+                "Context managers",
+                "Regular expressions"
+              ]
+            },
+            {
+              "title": "Object-oriented Python",
+              "topics": [
+                "Classes and instances",
+                "Attributes and methods",
+                "Inheritance",
+                "Special methods",
+                "Composition"
+              ]
+            }
           ]
         },
         {
-          "title": "Find your direction",
-          "topics": [
-            "Explore offensive security",
-            "Explore defense and response",
-            "Explore security engineering",
-            "Explore governance, risk and compliance",
-            "Explore systems and infrastructure",
-            "Compare relevant certifications"
+          "title": "Build reliable projects",
+          "description": "Manage dependencies, validate code, and test changes.",
+          "groups": [
+            {
+              "title": "Packages and environments",
+              "topics": [
+                "Virtual environments",
+                "pip and PyPI",
+                "pyproject.toml",
+                "Conda",
+                "Poetry",
+                "uv",
+                "Pipenv",
+                "Python version management"
+              ]
+            },
+            {
+              "title": "Quality and testing",
+              "topics": [
+                "Type hints",
+                "mypy and pyright",
+                "Pydantic",
+                "Formatting and linting",
+                "Ruff and Black",
+                "unittest",
+                "pytest",
+                "doctest",
+                "tox",
+                "Documentation with Sphinx"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Concurrency & applications",
+          "description": "Choose tools based on the problems you want to solve.",
+          "groups": [
+            {
+              "title": "Concurrency",
+              "topics": [
+                "Threads",
+                "Multiprocessing",
+                "asyncio and asynchronous programming",
+                "Global interpreter lock (GIL)"
+              ]
+            },
+            {
+              "title": "Choose a direction",
+              "topics": [
+                "Web development",
+                "APIs and backend services",
+                "Security automation",
+                "Data analysis and visualisation",
+                "DevOps and scripting"
+              ]
+            },
+            {
+              "title": "Frameworks and libraries",
+              "topics": [
+                "Flask",
+                "Django",
+                "FastAPI",
+                "aiohttp",
+                "Tornado",
+                "Sanic",
+                "Pyramid",
+                "Plotly Dash",
+                "gevent"
+              ]
+            }
           ]
         }
       ]
     }
-  ]
+  }
 }
 
