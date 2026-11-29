@@ -1,85 +1,301 @@
-'use strict';
-const $ = s => document.querySelector(s);
-const make = (tag, className, text) => {const e=document.createElement(tag);if(className)e.className=className;if(text!=null)e.textContent=text;return e;};
-const search=$('#search'), domain=$('#domain'), provider=$('#provider'), level=$('#level'), results=$('#cert-results');
-const selected=new Set();let certs=[],domains=[],categories=[],previousFocus;
-function option(select,value,label){const o=make('option','',label);o.value=value;select.append(o);}
-function domainLabel(id){return domains.find(d=>d.id===id)?.name || id;}
-function compareState(){const n=selected.size;$('#compare-count').textContent=n;$('#compare-open').disabled=n!==2;}
-function abbreviation(cert){
- const match=cert.name.match(/\(([^()]*)\)\s*$/); return cert.abbreviation || (match?match[1]:cert.name);
+import {CURRENCIES, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261129-c1';
+const $ = selector => document.querySelector(selector);
+const make = (tag, className, text) => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text != null) element.textContent = text;
+  return element;
+};
+let saved = null;
+try { saved = localStorage.getItem('realms-cert-budget'); } catch { /* Storage is optional. */ }
+const preferences = restorePreferences(saved);
+const selected = new Set(preferences.selected), comparison = new Set();
+let currency = preferences.currency, includeEstimates = preferences.includeEstimates;
+let certs = [], domains = [], categories = [], activePanel = null, activeCert = null, previousFocus = null;
+const fields = ['search', 'domain', 'focus', 'provider', 'level', 'availability'];
+const byId = id => certs.find(cert => cert.id === id);
+const acronym = cert => cert.abbreviation || cert.name;
+function safeURL(value) {
+  try { const url = new URL(value, location.href); return /^https?:$/.test(url.protocol) ? url.href : null; }
+  catch { return null; }
 }
-function closeDetail(){ $('#cert-detail').hidden=true;$('#cert-backdrop').hidden=true;document.body.style.overflow='';previousFocus?.focus(); }
-function openDetail(cert){
- previousFocus=document.activeElement;
- const root=$('#cert-detail-content');root.replaceChildren();
- const title=make('h2','',cert.name);title.id='cert-detail-title';root.append(title,make('p','',cert.summary));
- root.append(make('h3','','Provider'),make('p','',cert.provider),make('h3','','Level'),make('p','',cert.level ? cert.level + (cert.source_level ? ' (source estimate)' : '') : 'Not specified'));
- if(cert.source==='certmap') root.append(make('h3','','Credential type'),make('p','',cert.credential_type),make('p','', 'Catalog entry from cert/map; availability and details should be confirmed with the provider.'));
- const domainsList=make('div','cert-detail-domains');cert.domains.forEach(id=>{const a=make('a','',domainLabel(id));a.href=`index.html?domain=${encodeURIComponent(id)}`;domainsList.append(a);});root.append(make('h3','','Domains'),domainsList);
- const link=make('a','official-link',cert.source==='certmap'?'Provider link':'Official details');link.href=cert.url;link.target='_blank';link.rel='noopener noreferrer';root.append(link);
- const label=make('label','detail-compare');const check=make('input');check.type='checkbox';check.checked=selected.has(cert.id);check.disabled=!check.checked&&selected.size>=2;check.addEventListener('change',()=>{check.checked?selected.add(cert.id):selected.delete(cert.id);compareState();});label.append(check,document.createTextNode('Add to comparison'));root.append(label);
- $('#cert-backdrop').hidden=false;$('#cert-detail').hidden=false;document.body.style.overflow='hidden';$('#cert-close').focus();
+function external(label, url, className = '') {
+  const link = make('a', className, label), href = safeURL(url);
+  if (!href) return make('span', className, label);
+  link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', `${label} (opens in a new tab)`);
+  return link;
 }
-function render(){
- const query=search.value.trim().toLowerCase();
- const matches=cert=> (!query||[cert.name,cert.provider,cert.summary].some(v=>v.toLowerCase().includes(query)))&&(!domain.value||cert.domains.includes(domain.value))&&(!provider.value||cert.provider===provider.value)&&(!level.value||cert.level===level.value);
- const filtered=certs.filter(matches);
- $('#result-count').textContent=`${filtered.length} of ${certs.length} certifications`;
- $('#cert-empty').hidden=filtered.length!==0;
- results.replaceChildren();
- const tracks=[];
- categories.forEach(category=>category.subcategories.forEach(subcategory=>tracks.push({category,subcategory})));
- results.style.setProperty('--roadmap-columns',String(tracks.length));
- const corner=make('div','roadmap-corner','Level');corner.style.gridColumn='1';corner.style.gridRow='1 / span 2';results.append(corner);
- let column=2;
- categories.forEach(category=>{
-   const heading=make('div','roadmap-category',category.name);heading.title=category.full_name;heading.style.setProperty('--category-color',category.color);
-   heading.style.gridColumn=`${column} / span ${category.subcategories.length}`;heading.style.gridRow='1';results.append(heading);
-   category.subcategories.forEach(subcategory=>{
-     const sub=make('div','roadmap-subcategory',subcategory.name);sub.style.gridColumn=String(column++);sub.style.gridRow='2';sub.style.setProperty('--category-color',category.color);
-     if(subcategory.name)sub.classList.add('is-subcategory');results.append(sub);
-   });
- });
- const bands=[{level:'Expert',label:'Expert'}, {level:'Advanced',label:'Advanced'}, {level:'Intermediate',label:'Intermediate'}, {level:'Beginner',label:'Beginner'}, {level:null,label:'Level not specified'}];
- let firstRow=3;
- const trackCerts=(track,band)=>certs.filter(c=>c.roadmap_categories.includes(track.category.id)&&(c.level||null)===band.level&&(c.roadmap_subcategories?.[track.category.id]||'general')===track.subcategory.id);
- bands.forEach(band=>{
-   const rowsPerBand=Math.max(3,...tracks.map(track=>trackCerts(track,band).length));
-   const label=make('div','roadmap-band',band.label);label.dataset.level=band.level||'unspecified';label.style.gridColumn='1';label.style.gridRow=`${firstRow} / span ${rowsPerBand}`;results.append(label);
-   tracks.forEach((track,index)=>{
-     const entries=trackCerts(track,band);
-     for(let row=0;row<rowsPerBand;row++){
-       const cell=make('div','roadmap-slot');cell.style.gridColumn=String(2+index);cell.style.gridRow=String(firstRow+row);cell.style.setProperty('--category-color',track.category.color);
-       if(track.subcategory.name)cell.classList.add('is-subcategory');
-       const cert=entries[row];if(cert&&matches(cert)){
-         const chip=make('button','roadmap-chip',abbreviation(cert));chip.type='button';chip.title=cert.name;chip.setAttribute('aria-label',`${cert.name}, ${cert.provider}`);chip.addEventListener('click',()=>openDetail(cert));cell.append(chip);
-       }
-       results.append(cell);
-     }
-   });
-   firstRow+=rowsPerBand;
- });
- results.style.setProperty('--roadmap-rows',String(firstRow-3));
- compareState();
+function savePreferences() {
+  try { localStorage.setItem('realms-cert-budget', JSON.stringify({currency, selected: [...selected], includeEstimates})); } catch { /* Continue without persistence. */ }
 }
-function closeCompare(){ $('#compare-panel').hidden=true;$('#compare-backdrop').hidden=true;document.body.style.overflow='';previousFocus?.focus(); }
-function openCompare(){
- const picks=certs.filter(c=>selected.has(c.id));if(picks.length!==2)return;previousFocus=document.activeElement;
- const root=$('#compare-content');root.replaceChildren();const grid=make('div','compare-grid');
- picks.forEach(cert=>{const col=make('section','compare-column');col.append(make('h3','',cert.name),make('p','compare-provider',cert.provider),make('p','',cert.summary));
-  for(const [label,value] of [['Level',cert.level||'Not specified'],['Domains',cert.domains.map(domainLabel).join(', ')]]){col.append(make('h4','',label),make('p','',value));}
-  const a=make('a','official-link',cert.source==='certmap'?'Provider link':'Official details');a.href=cert.url;a.target='_blank';a.rel='noopener noreferrer';col.append(a);grid.append(col);});
- root.append(grid);$('#compare-backdrop').hidden=false;$('#compare-panel').hidden=false;document.body.style.overflow='hidden';$('#compare-close').focus();
+function option(select, value, label) { const item = make('option', '', label); item.value = value; select.append(item); }
+function focusNames(cert) {
+  return cert.roadmap_categories.map(id => {
+    const category = categories.find(item => item.id === id);
+    const sub = category?.subcategories.find(item => item.id === cert.roadmap_subcategories?.[id]);
+    return sub?.name || category?.name || id;
+  }).join(', ');
 }
-$('#filter-toggle').addEventListener('click',()=>{const panel=$('#filter-panel');panel.hidden=!panel.hidden;$('#filter-toggle').setAttribute('aria-expanded',String(!panel.hidden));$('#filter-toggle').textContent=panel.hidden?'Show filters':'Hide filters';});
-[search,domain,provider,level].forEach(e=>e.addEventListener(e===search?'input':'change',render));
-$('#reset').addEventListener('click',()=>{search.value='';domain.value='';provider.value='';level.value='';render();});
-$('#cert-close').addEventListener('click',closeDetail);$('#cert-backdrop').addEventListener('click',closeDetail);
-$('#compare-open').addEventListener('click',openCompare);$('#compare-close').addEventListener('click',closeCompare);$('#compare-backdrop').addEventListener('click',closeCompare);
-document.addEventListener('keydown',event=>{if(!$('#cert-detail').hidden){if(event.key==='Escape')closeDetail();if(event.key==='Tab'){const items=[...$('#cert-detail').querySelectorAll('button:not([disabled]),a[href],input:not([disabled])')];if(event.shiftKey&&document.activeElement===items[0]){event.preventDefault();items.at(-1).focus();}else if(!event.shiftKey&&document.activeElement===items.at(-1)){event.preventDefault();items[0].focus();}}return;}if($('#compare-panel').hidden)return;if(event.key==='Escape')closeCompare();if(event.key==='Tab'){const items=[...$('#compare-panel').querySelectorAll('button:not([disabled]),a[href]')];const first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
-Promise.all([fetch('certifications.json'),fetch('domains.json')]).then(async responses=>{if(responses.some(r=>!r.ok))throw Error('Unable to load data');return Promise.all(responses.map(r=>r.json()));}).then(([catalog,roadmap])=>{
- certs=catalog.certifications;categories=catalog.roadmap_categories;domains=roadmap.domains;domains.forEach(d=>option(domain,d.id,d.name));[...new Set(certs.map(c=>c.provider))].sort().forEach(v=>option(provider,v,v));[...new Set(certs.map(c=>c.level).filter(Boolean))].sort().forEach(v=>option(level,v,v));
- const requested=new URLSearchParams(location.search).get('domain');if(domains.some(d=>d.id===requested))domain.value=requested;render();
-}).catch(()=>{$('#result-count').textContent='Unable to load certification data. Run the site using the local server and try again.';});
-
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  for (const id of fields) {
+    const key = id === 'search' ? 'q' : id, value = params.get(key);
+    if (id === 'search') $('#search').value = value || '';
+    else if (value && [...$(`#${id}`).options].some(item => item.value === value)) $(`#${id}`).value = value;
+  }
+}
+function writeFilters() {
+  const url = new URL(location.href);
+  for (const id of fields) {
+    const value = $(`#${id}`).value, key = id === 'search' ? 'q' : id;
+    if (value && !(id === 'availability' && value === 'all')) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  history.replaceState(null, '', url);
+}
+function matches(cert) {
+  const query = $('#search').value.trim().toLowerCase();
+  const haystack = [cert.name, cert.abbreviation, cert.provider, cert.summary, ...(cert.aliases || [])].join(' ').toLowerCase();
+  const focus = $('#focus').value;
+  return (!query || haystack.includes(query)) && (!$('#domain').value || cert.domains.includes($('#domain').value))
+    && (!$('#provider').value || cert.provider === $('#provider').value)
+    && (!$('#level').value || cert.level === $('#level').value)
+    && ($('#availability').value !== 'active' || cert.availability === 'active')
+    && (!focus || cert.roadmap_categories.some(id => focus === `${id}:${cert.roadmap_subcategories?.[id] || 'general'}`));
+}
+function renderMatrix() {
+  const results = $('#cert-results'), filtered = certs.filter(matches);
+  $('#result-count').textContent = `${filtered.length} of ${certs.length} credentials`;
+  $('#cert-empty').hidden = filtered.length !== 0;
+  results.replaceChildren();
+  const filtering = filtered.length !== certs.length;
+  const visibleCategories = filtering ? categories.map(category => ({...category, subcategories: category.subcategories.filter(sub => filtered.some(cert => cert.roadmap_categories.includes(category.id) && (cert.roadmap_subcategories?.[category.id] || 'general') === sub.id))})).filter(category => category.subcategories.length) : categories;
+  const tracks = visibleCategories.flatMap(category => category.subcategories.map(subcategory => ({category, subcategory})));
+  results.style.setProperty('--roadmap-columns', String(Math.max(1, tracks.length)));
+  results.style.minWidth = filtering ? `${88 + tracks.length * 124}px` : '';
+  results.hidden = filtered.length === 0;
+  const corner = make('div', 'roadmap-corner', 'Level'); corner.style.gridColumn = '1'; corner.style.gridRow = '1 / span 2'; results.append(corner);
+  let column = 2;
+  for (const category of visibleCategories) {
+    const heading = make('div', 'roadmap-category', category.name); heading.title = category.full_name;
+    heading.style.gridColumn = `${column} / span ${category.subcategories.length}`; heading.style.gridRow = '1';
+    heading.style.setProperty('--category-color', category.color); results.append(heading);
+    for (const sub of category.subcategories) {
+      const heading = make('div', 'roadmap-subcategory', sub.name);
+      heading.style.gridColumn = String(column++); heading.style.gridRow = '2'; results.append(heading);
+    }
+  }
+  let firstRow = 3;
+  for (const band of ['Expert', 'Advanced', 'Intermediate', 'Beginner', null]) {
+    const sets = tracks.map(track => filtered.filter(cert => (cert.level || null) === band
+      && cert.roadmap_categories.includes(track.category.id)
+      && (cert.roadmap_subcategories?.[track.category.id] || 'general') === track.subcategory.id));
+    if (filtering && sets.every(items => items.length === 0)) continue;
+    const rows = Math.max(filtering ? 1 : 3, ...sets.map(items => items.length));
+    const label = make('div', 'roadmap-band', band || 'Level not specified');
+    label.dataset.level = band || 'unspecified'; label.style.gridColumn = '1'; label.style.gridRow = `${firstRow} / span ${rows}`; results.append(label);
+    tracks.forEach((track, index) => {
+      for (let row = 0; row < rows; row++) {
+        const cell = make('div', 'roadmap-slot'); cell.style.gridColumn = String(2 + index); cell.style.gridRow = String(firstRow + row);
+        cell.style.setProperty('--category-color', track.category.color);
+        const cert = sets[index][row];
+        if (cert && matches(cert)) {
+          const chip = make('button', 'roadmap-chip', acronym(cert)); chip.type = 'button';
+          chip.title = `${cert.name}${cert.availability !== 'active' ? ' — ' + availabilityLabel(cert) : ''}`;
+          chip.setAttribute('aria-label', `${cert.name}, ${cert.provider}`); chip.addEventListener('click', () => openDetail(cert));
+          const input = make('input', 'cert-select'); input.type = 'checkbox'; input.checked = selected.has(cert.id); input.dataset.certId = cert.id;
+          input.setAttribute('aria-label', `Add ${acronym(cert)} to budget`);
+          input.addEventListener('change', () => toggleSelection(cert.id, input.checked));
+          cell.classList.toggle('is-selected', input.checked); cell.append(chip, input);
+        }
+        results.append(cell);
+      }
+    });
+    firstRow += rows;
+  }
+  results.style.setProperty('--roadmap-rows', String(firstRow - 3)); results.setAttribute('aria-busy', 'false'); updateSelection();
+}
+function availabilityLabel(cert) {
+  return ({retired: 'Retired', not_listed: 'Not listed in the current provider catalog', unconfirmed: 'Current availability not confirmed', scheduled: 'Not yet available'})[cert.availability] || 'Current catalog';
+}
+function priceDisplay(cert) {
+  const amount = priceCents(cert, true);
+  if (cert.price?.billing === 'variable') return 'Variable course or subscription cost';
+  if (amount === null) return cert.availability !== 'active' ? 'Current purchase price not confirmed' : 'Price not confirmed';
+  return formatMoney(convertCents(amount, currency), currency);
+}
+function priceNote(cert) {
+  const price = cert.price || {};
+  const pieces = [price.scope, price.note];
+  if (price.status === 'reference') pieces.push(`Reference estimate${price.checked_at ? ' dated ' + price.checked_at : ''}; not independently confirmed`);
+  return pieces.filter(Boolean).join('. ');
+}
+function sourceLink(source, checked) {
+  return external(`${checked ? 'Checked ' + checked : 'Source'}`, source, 'fact-source');
+}
+function addFact(list, label, value, note = '', source = '', checked = '') {
+  list.append(make('dt', '', label)); const detail = make('dd', '', value);
+  if (note) detail.append(make('span', 'fact-note', note));
+  if (source) { detail.append(make('br')); detail.append(sourceLink(source, checked)); }
+  list.append(detail);
+}
+function makeFacts(cert) {
+  const facts = make('dl', 'cert-facts');
+  addFact(facts, 'Focus', focusNames(cert));
+  addFact(facts, 'Level', cert.level || 'Not specified', 'Editorial difficulty estimate; not an issuer ranking.');
+  addFact(facts, 'Credential', cert.credential_type || 'Certification');
+  const price = cert.price || {};
+  addFact(facts, 'Price', priceDisplay(cert), priceNote(cert), price.status === 'verified' ? price.source_url : '', price.status === 'verified' ? price.checked_at : '');
+  for (const [key, label] of [['format', 'Exam format'], ['duration', 'Exam time'], ['renewal', 'Renewal'], ['eligibility', 'Eligibility']]) {
+    const fact = cert.facts?.[key];
+    addFact(facts, label, fact?.value || 'Not independently confirmed', fact?.note || '', fact?.source_url || '', fact?.checked_at || '');
+  }
+  return facts;
+}
+function fallback(cert) { return make('span', 'credential-fallback', cert.provider.split(/\s+/).map(word => word[0]).join('').slice(0, 3)); }
+function imageElement(data, className, cert) {
+  if (!safeURL(data?.url)) return fallback(cert);
+  const img = make('img', className); img.src = data.url; img.alt = data.alt || `${cert.provider} logo`;
+  img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  img.addEventListener('error', () => img.replaceWith(fallback(cert)), {once: true}); return img;
+}
+function credentialHeading(cert) {
+  const heading = make('div', 'credential-heading');
+  heading.append(imageElement(cert.image?.kind === 'preview' ? cert.provider_image : cert.image || cert.provider_image, 'credential-icon', cert));
+  const text = make('div'); text.append(make('p', 'credential-provider', cert.provider), make('h2', '', acronym(cert)), make('p', 'credential-name', cert.name)); heading.append(text);
+  return heading;
+}
+function openPanel(id) {
+  if (!activePanel) previousFocus = document.activeElement;
+  for (const selector of ['#cert-detail', '#compare-panel', '#budget-panel']) $(selector).hidden = selector !== id;
+  activePanel = $(id); $('#modal-backdrop').hidden = false; document.body.style.overflow = 'hidden';
+  $('main').inert = true; $('#selection-bar').inert = true; activePanel.querySelector('.drawer-top button').focus();
+}
+function closePanel() {
+  if (!activePanel) return;
+  activePanel.hidden = true; activePanel = null; activeCert = null; $('#modal-backdrop').hidden = true;
+  document.body.style.overflow = ''; $('main').inert = false; $('#selection-bar').inert = false;
+  const url = new URL(location.href); url.searchParams.delete('cert'); history.replaceState(null, '', url);
+  const focus = previousFocus?.isConnected && !previousFocus.closest('[hidden]') ? previousFocus : $('#search'); focus.focus();
+}
+function openDetail(cert) {
+  activeCert = cert; const root = $('#cert-detail-content'); root.replaceChildren();
+  const heading = credentialHeading(cert); heading.querySelector('h2').id = 'cert-detail-title'; root.append(heading);
+  root.append(make('p', 'credential-description', cert.summary));
+  if (cert.image?.kind === 'preview') {
+    const figure = make('figure', 'credential-preview'); figure.append(imageElement(cert.image, '', cert), make('figcaption', '', 'From the official credential page')); root.append(figure);
+  }
+  if (cert.availability !== 'active') root.append(make('p', 'detail-status', cert.availability_note || availabilityLabel(cert)));
+  root.append(makeFacts(cert));
+  const links = make('section', 'detail-section'); links.append(make('h3', '', 'Official resources'));
+  const group = make('div', 'detail-links');
+  const seen = new Set();
+  for (const item of [{label: 'Credential page', url: cert.url}, ...(cert.official_links || [])]) {
+    if (!seen.has(item.url)) { group.append(external(item.label, item.url)); seen.add(item.url); }
+  }
+  links.append(group); root.append(links);
+  if (cert.reference_requirements?.length) {
+    const section = make('section', 'detail-section'); section.append(make('h3', '', 'Suggested preparation'));
+    const text = cert.reference_requirements.map(id => acronym(byId(id) || {name: id})).join(', ');
+    section.append(make('p', '', text), make('p', 'source-note', 'Suggestions from the source catalog; these are not stated as mandatory prerequisites. Check the issuer’s eligibility rules.')); root.append(section);
+  }
+  const actions = make('div', 'detail-actions'), add = make('button', '', selected.has(cert.id) ? 'Remove from budget' : 'Add to budget'); add.type = 'button'; add.id = 'detail-budget-toggle';
+  add.addEventListener('click', () => toggleSelection(cert.id, !selected.has(cert.id)));
+  const label = make('label'), check = make('input'); check.type = 'checkbox'; check.checked = comparison.has(cert.id);
+  check.disabled = !check.checked && comparison.size >= 2;
+  check.addEventListener('change', () => { check.checked ? comparison.add(cert.id) : comparison.delete(cert.id); updateSelection(); });
+  label.append(check, document.createTextNode('Compare')); actions.append(add, label); root.append(actions);
+  const audit = cert.audit;
+  root.append(make('p', 'source-note', audit?.page_status === 'readable'
+    ? `Official page checked ${audit.checked_at}. Prices and exam facts have separate sources above; other catalog descriptions remain reference information.`
+    : 'Some details could not be independently confirmed. Use the official resources above to confirm current availability and requirements.'));
+  const url = new URL(location.href); url.searchParams.set('cert', cert.id); history.replaceState(null, '', url);
+  openPanel('#cert-detail');
+}
+function toggleSelection(id, checked) {
+  checked ? selected.add(id) : selected.delete(id); savePreferences(); updateSelection();
+  if (activePanel?.id === 'budget-panel') renderBudget();
+}
+function updateSelection() {
+  for (const input of document.querySelectorAll('.cert-select')) {
+    input.checked = selected.has(input.dataset.certId); input.closest('.roadmap-slot').classList.toggle('is-selected', input.checked);
+  }
+  const budget = summarizeBudget(certs, selected, currency, includeEstimates);
+  $('#selection-bar').hidden = !budget.entries.length; $('#selection-count').textContent = `${budget.entries.length} selected`;
+  $('#selection-total').textContent = budget.priced ? formatMoney(budget.totalCents, currency) : 'No confirmed prices';
+  $('#selection-summary').textContent = [budget.unknown ? `${budget.unknown} excluded` : 'Before taxes', budget.estimates ? `${budget.estimates} reference estimates` : ''].filter(Boolean).join(' · ');
+  $('#compare-count').textContent = String(comparison.size); $('#compare-open').disabled = comparison.size !== 2;
+  if (activeCert && $('#detail-budget-toggle')) $('#detail-budget-toggle').textContent = selected.has(activeCert.id) ? 'Remove from budget' : 'Add to budget';
+}
+function setCurrency(value) {
+  if (!CURRENCIES.includes(value)) return;
+  currency = value; $('#currency').value = value; savePreferences(); updateSelection();
+  if (activePanel?.id === 'budget-panel') renderBudget();
+  else if (activePanel?.id === 'cert-detail' && activeCert) openDetail(activeCert);
+  else if (activePanel?.id === 'compare-panel') renderCompare();
+}
+function renderCompare() {
+  const root = $('#compare-content'); root.replaceChildren(); const grid = make('div', 'compare-grid');
+  for (const cert of certs.filter(item => comparison.has(item.id))) {
+    const col = make('section', 'compare-column'); col.append(credentialHeading(cert), make('p', 'credential-description', cert.summary), makeFacts(cert), external('Official credential page', cert.url, 'official-link')); grid.append(col);
+  }
+  root.append(grid);
+}
+function renderBudget() {
+  const root = $('#budget-content'); root.replaceChildren();
+  const controls = make('div', 'budget-controls'), label = make('label', '', 'Currency '), select = make('select'); select.setAttribute('aria-label', 'Budget currency');
+  CURRENCIES.forEach(value => option(select, value, value)); select.value = currency; select.addEventListener('change', () => { setCurrency(select.value); $('#budget-content select').focus(); }); label.append(select);
+  const estimatesLabel = make('label'), estimates = make('input'); estimates.type = 'checkbox'; estimates.checked = includeEstimates;
+  estimates.addEventListener('change', () => { includeEstimates = estimates.checked; savePreferences(); updateSelection(); renderBudget(); $('#budget-content input[type=checkbox]').focus(); });
+  estimatesLabel.append(estimates, document.createTextNode('Include reference estimates')); controls.append(label, estimatesLabel); root.append(controls);
+  const budget = summarizeBudget(certs, selected, currency, includeEstimates);
+  if (!budget.entries.length) { root.append(make('p', 'budget-empty', 'Select credentials using the checkboxes in the matrix.')); return; }
+  const list = make('ul', 'budget-list');
+  for (const {cert, cents} of budget.entries) {
+    const item = make('li', 'budget-item'), text = make('div');
+    text.append(make('p', 'budget-name', acronym(cert)), make('p', 'budget-scope', `${cert.provider}. ${cert.price?.scope || 'Price unavailable'}`));
+    if (cert.price?.incomplete || cert.price?.note) text.append(make('p', 'budget-scope', cert.price.note));
+    const amount = make('div', 'budget-price', cents === null ? 'Excluded' : formatMoney(cents, currency));
+    if (cert.price?.status === 'reference') amount.append(make('span', 'fact-note', 'Reference estimate'));
+    const remove = make('button', 'budget-remove', '×'); remove.type = 'button'; remove.setAttribute('aria-label', `Remove ${acronym(cert)} from budget`);
+    remove.addEventListener('click', () => { toggleSelection(cert.id, false); $('#budget-close').focus(); }); item.append(text, amount, remove); list.append(item);
+  }
+  root.append(list);
+  const total = make('div', 'budget-total'); total.append(make('span', '', budget.unknown || budget.incomplete ? 'Known subtotal' : 'Estimated total'), make('strong', '', budget.priced ? formatMoney(budget.totalCents, currency) : 'Not available')); root.append(total);
+  const notes = [`${budget.priced} of ${budget.entries.length} selected credentials included.`];
+  if (budget.unknown) notes.push(`${budget.unknown} excluded because a current confirmed price is unavailable, the credential is inactive, or reference estimates are switched off. They are not treated as free.`);
+  if (budget.estimates) notes.push(`${budget.estimates} included prices are reference estimates, not independently verified quotes.`);
+  if (budget.incomplete) notes.push('Some selections require separately priced training, prerequisites or fees. The subtotal is not the full qualification cost.');
+  notes.push('Taxes, annual maintenance, travel, payment fees and optional training are not included. 1 USD = 3.75 SAR; local checkout prices may differ.'); root.append(make('p', 'budget-notice', notes.join(' ')));
+  const clear = make('button', 'budget-clear', 'Clear selection'); clear.type = 'button'; clear.addEventListener('click', () => { selected.clear(); savePreferences(); updateSelection(); renderBudget(); $('#budget-close').focus(); }); root.append(clear);
+}
+$('#filter-panel').addEventListener('submit', event => event.preventDefault());
+$('#filter-toggle').addEventListener('click', () => { const panel = $('#filter-panel'); panel.hidden = !panel.hidden; $('#filter-toggle').setAttribute('aria-expanded', String(!panel.hidden)); $('#filter-toggle').textContent = panel.hidden ? 'Show filters' : 'Hide filters'; });
+$('#currency').value = currency; $('#currency').addEventListener('change', event => setCurrency(event.target.value));
+for (const id of fields) $(`#${id}`).addEventListener(id === 'search' ? 'input' : 'change', () => { writeFilters(); renderMatrix(); });
+$('#reset').addEventListener('click', () => { for (const id of fields) $(`#${id}`).value = id === 'availability' ? 'all' : ''; writeFilters(); renderMatrix(); });
+$('#compare-open').addEventListener('click', () => { if (comparison.size !== 2) return; renderCompare(); openPanel('#compare-panel'); });
+$('#budget-open').addEventListener('click', () => { renderBudget(); openPanel('#budget-panel'); });
+for (const id of ['cert-close', 'compare-close', 'budget-close', 'modal-backdrop']) $(`#${id}`).addEventListener('click', closePanel);
+document.addEventListener('keydown', event => {
+  if (!activePanel) return;
+  if (event.key === 'Escape') { event.preventDefault(); closePanel(); return; }
+  if (event.key !== 'Tab') return;
+  const items = [...activePanel.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary')].filter(el => el.getClientRects().length);
+  const first = items[0], last = items.at(-1);
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+Promise.all(['certifications.json?v=20261129-c1', 'domains.json'].map(async url => {
+  const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
+})).then(([catalog, roadmap]) => {
+  certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;
+  for (const id of selected) if (!byId(id)) selected.delete(id);
+  domains.forEach(item => option($('#domain'), item.id, item.name));
+  for (const category of categories) for (const sub of category.subcategories) option($('#focus'), `${category.id}:${sub.id}`, sub.name || category.name);
+  [...new Set(certs.map(cert => cert.provider))].sort().forEach(value => option($('#provider'), value, value));
+  ['Beginner', 'Intermediate', 'Advanced', 'Expert'].forEach(value => option($('#level'), value, value));
+  $('#availability').value = 'all'; readFilters(); renderMatrix();
+  const requested = byId(new URLSearchParams(location.search).get('cert')); if (requested) openDetail(requested);
+}).catch(() => { $('#result-count').textContent = 'The certification catalog could not load. Refresh this page to try again.'; $('#cert-results').setAttribute('aria-busy', 'false'); });
