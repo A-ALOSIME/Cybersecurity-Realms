@@ -281,7 +281,6 @@ function updateSelection() {
     input.checked = selected.has(input.dataset.certId); input.closest('.roadmap-slot,.cert-list-item').classList.toggle('is-selected', input.checked);
   }
   const budget = summarizeBudget(certs, selected, currency, includeEstimates);
-  document.body.classList.toggle('has-cert-selection', budget.entries.length > 0);
   $('#selection-bar').hidden = !budget.entries.length; $('#selection-count').textContent = `${budget.entries.length} selected`;
   $('#selection-total').textContent = budget.priced ? formatMoney(budget.totalCents, currency) : 'No confirmed prices';
   $('#selection-summary').textContent = [budget.unknown ? `${budget.unknown} excluded` : 'Before taxes', budget.estimates ? `${budget.estimates} reference estimates` : ''].filter(Boolean).join(' · ');

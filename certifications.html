@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore cybersecurity certifications, official requirements and prices. Build a certification budget in USD or SAR.">
 <title>Certifications - Cybersecurity Realms</title>
-<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261129-u2"><link rel="stylesheet" href="certifications.css?v=20261129-u2">
-<script type="module" src="certifications.js?v=20261129-u2"></script>
+<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261129-u2"><link rel="stylesheet" href="certifications.css?v=20261129-u3">
+<script type="module" src="certifications.js?v=20261129-u3"></script>
 </head>
 <body>
 <a class="skip-link" href="#page-title">Skip to content</a>
@@ -29,10 +29,10 @@
 <div id="matrix-container" class="matrix-scroll" tabindex="0" aria-label="Certification matrix; horizontal scrolling is available on smaller screens"><div id="cert-results" class="roadmap-grid" aria-busy="true"></div></div>
 <div id="cert-list" class="cert-list" hidden aria-label="Certification list"></div>
 <p id="cert-empty" class="cert-empty" hidden>No credentials match these filters. Try a broader search or clear the filters.</p>
+<div id="selection-bar" class="selection-bar" hidden><div><span id="selection-count"></span><strong id="selection-total"></strong><span id="selection-summary"></span></div><button id="budget-open" type="button">Review selection</button></div>
 <footer class="cert-footer"><p>Catalog adapted from <a href="https://certmap.dev/" target="_blank" rel="noopener noreferrer">cert/map</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, with corrections and field-specific source checks. Provider names and badges belong to their owners.</p><p>USD list prices and SAR equivalents are planning estimates, before taxes and payment fees. <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" target="_blank" rel="noopener noreferrer">1 USD = 3.75 SAR</a>. Confirm local pricing and eligibility with the provider.</p></footer>
 <noscript><p>Enable JavaScript to browse the certification catalog and calculate your budget.</p></noscript>
 </main>
-<div id="selection-bar" class="selection-bar" hidden><div><span id="selection-count"></span><strong id="selection-total"></strong><span id="selection-summary"></span></div><button id="budget-open" type="button">Review selection</button></div>
 <div id="modal-backdrop" class="backdrop" hidden></div>
 <aside id="cert-detail" class="drawer cert-detail" role="dialog" aria-modal="true" aria-labelledby="cert-detail-title" hidden><div class="drawer-top"><span>Credential details</span><button type="button" id="cert-close" aria-label="Close details">&times;</button></div><div id="cert-detail-content"></div></aside>
 <aside id="compare-panel" class="drawer compare-panel" role="dialog" aria-modal="true" aria-labelledby="compare-title" hidden><div class="drawer-top"><h2 id="compare-title">Compare credentials</h2><button type="button" id="compare-close" aria-label="Close comparison">&times;</button></div><div id="compare-content"></div></aside>
