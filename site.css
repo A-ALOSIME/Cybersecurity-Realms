@@ -19,9 +19,23 @@
 @media(max-width:1050px){.site-header{flex-wrap:wrap;gap:18px}.site-header .site-nav{width:100%}.roadmap-topbar{flex-wrap:wrap}}
 @media(max-width:600px){.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:calc(100% - 36px);padding-top:24px}.site-header{margin-bottom:30px;padding-bottom:16px;gap:14px}.site-header .site-nav,.cert-page .site-header .site-nav{gap:10px 12px;flex-wrap:wrap;overflow:visible;padding:4px 2px 2px}.site-header .site-nav a,.cert-page .site-header .site-nav a{font-size:.75rem}.roadmap-topbar{gap:18px}.roadmap-controls{width:100%;justify-content:flex-start}.roadmap-search{flex:1;min-width:140px}.roadmap-search input{width:100%}.roadmap-controls button{padding-left:10px;padding-right:10px;font-size:.8rem}.roadmap-topbar h1{font-size:30px}}
 
-*::-webkit-scrollbar-button{display:none}
-.category-list::-webkit-scrollbar{height:5px}.category-list::-webkit-scrollbar-track{background:#151515}.category-list::-webkit-scrollbar-thumb{background:#555;border-radius:4px}
 
 /* Let the certification matrix use wide desktop screens. */
 .page.cert-page{width:calc(100% - 48px);max-width:none}
 @media(max-width:600px){.page.cert-page{width:calc(100% - 36px)}}
+
+/* One scrollbar treatment for pages, maps, menus and drawers. */
+:root{--scrollbar-thumb:#55585d;--scrollbar-hover:#777b82;--scrollbar-active:#999da3}
+:root,:root *{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) transparent}
+@supports selector(::-webkit-scrollbar){
+  /* Chromium's standard scrollbar styles bypass its button pseudo-elements. */
+  :root,:root *{scrollbar-width:auto;scrollbar-color:auto}
+  :root::-webkit-scrollbar,:root *::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+  :root::-webkit-scrollbar-track,:root *::-webkit-scrollbar-track{background:transparent;border:0}
+  :root::-webkit-scrollbar-thumb,:root *::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);background-clip:padding-box;border:3px solid transparent;border-radius:10px;min-height:32px;min-width:32px}
+  :root::-webkit-scrollbar-thumb:hover,:root *::-webkit-scrollbar-thumb:hover{background-color:var(--scrollbar-hover)}
+  :root::-webkit-scrollbar-thumb:active,:root *::-webkit-scrollbar-thumb:active{background-color:var(--scrollbar-active)}
+  :root::-webkit-scrollbar-button,:root *::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important;border:0!important;background:none!important}
+  :root::-webkit-scrollbar-corner,:root *::-webkit-scrollbar-corner{background:transparent}
+}
+@media(forced-colors:active){:root,:root *{scrollbar-color:auto}}
