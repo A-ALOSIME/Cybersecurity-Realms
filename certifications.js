@@ -12,6 +12,10 @@ const preferences = restorePreferences(saved);
 const selected = new Set(preferences.selected), comparison = new Set();
 let currency = preferences.currency, includeEstimates = preferences.includeEstimates;
 let certs = [], domains = [], categories = [], activePanel = null, activeCert = null, previousFocus = null;
+let savedView;
+try { savedView = localStorage.getItem('realms-cert-view'); } catch {}
+const requestedView = new URLSearchParams(location.search).get('view');
+let viewMode = ['matrix','list'].includes(requestedView) ? requestedView : ['matrix','list'].includes(savedView) ? savedView : matchMedia('(max-width:1100px)').matches ? 'list' : 'matrix';
 const fields = ['search', 'domain', 'focus', 'provider', 'level', 'availability'];
 const byId = id => certs.find(cert => cert.id === id);
 const acronym = cert => cert.abbreviation || cert.name;
@@ -63,6 +67,56 @@ function matches(cert) {
     && (!$('#level').value || cert.level === $('#level').value)
     && ($('#availability').value !== 'active' || cert.availability === 'active')
     && (!focus || cert.roadmap_categories.some(id => focus === `${id}:${cert.roadmap_subcategories?.[id] || 'general'}`));
+}
+function renderActiveFilters() {
+  const root = $('#cert-active-filters'); root.replaceChildren();
+  let active = 0;
+  for (const id of fields) {
+    const control = $(`#${id}`), value = control.value;
+    if (!value || (id === 'availability' && value === 'all')) continue;
+    active++;
+    const text = id === 'search' ? `Search: ${value}` : control.selectedOptions[0].textContent;
+    const chip = make('button', 'active-filter', `${text} ×`); chip.type = 'button';
+    chip.setAttribute('aria-label', `Remove filter: ${text}`);
+    chip.addEventListener('click', () => { control.value = id === 'availability' ? 'all' : ''; writeFilters(); renderCatalog(); $('#search').focus(); });
+    root.append(chip);
+  }
+  $('#clear-active').hidden = active === 0;
+  $('#filter-toggle').textContent = `${$('#filter-panel').hidden ? 'Show' : 'Hide'} filters${active ? ` (${active})` : ''}`;
+}
+function renderCatalog() {
+  const filtered = certs.filter(matches);
+  renderActiveFilters();
+  $('#result-count').textContent = `${filtered.length} of ${certs.length} credentials`;
+  $('#cert-empty').hidden = filtered.length > 0;
+  $('#matrix-container').hidden = viewMode !== 'matrix' || !filtered.length;
+  $('#cert-list').hidden = viewMode !== 'list' || !filtered.length;
+  $('#sort-control').hidden = viewMode !== 'list';
+  document.querySelectorAll('[data-cert-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.certView === viewMode)));
+  if (viewMode === 'matrix') renderMatrix(); else renderList(filtered);
+}
+function renderList(filtered) {
+  const root = $('#cert-list'); root.replaceChildren();
+  const sort = $('#cert-sort').value, ranks = {Beginner:0,Intermediate:1,Advanced:2,Expert:3};
+  const sorted = [...filtered].sort((a,b) => {
+    const order = sort === 'price' ? (priceCents(a) ?? Infinity) - (priceCents(b) ?? Infinity) : sort === 'level' ? (ranks[a.level] ?? 4) - (ranks[b.level] ?? 4) : 0;
+    return (Number.isNaN(order) ? 0 : order) || acronym(a).localeCompare(acronym(b),undefined,{numeric:true});
+  });
+  for (const cert of sorted) {
+    const item = make('article','cert-list-item');
+    const title = make('button','cert-list-title'); title.type='button'; title.setAttribute('aria-label',`${cert.name}, ${cert.provider}`);
+    title.append(make('strong','',acronym(cert)),make('span','cert-list-name',cert.name));
+    title.addEventListener('click',()=>openDetail(cert));
+    const info=make('p','cert-list-meta',`${cert.provider} · ${focusNames(cert)} · ${cert.level || 'Level not specified'}`);
+    const main=make('div','cert-list-main'); main.append(title,info);
+    if (cert.availability !== 'active') main.append(make('p','cert-list-status',availabilityLabel(cert)));
+    const price=make('div','cert-list-price',priceDisplay(cert));
+    price.append(make('span','',cert.price?.status==='verified' ? 'Checked list price' : cert.price?.status==='reference' ? 'Reference estimate' : ''));
+    const input=make('input','cert-select');input.type='checkbox';input.dataset.certId=cert.id;input.checked=selected.has(cert.id);input.setAttribute('aria-label',`Add ${acronym(cert)} to budget`);
+    input.addEventListener('change',()=>toggleSelection(cert.id,input.checked));
+    item.append(main,price,input);item.classList.toggle('is-selected',input.checked);root.append(item);
+  }
+  updateSelection();
 }
 function renderMatrix() {
   const results = $('#cert-results'), filtered = certs.filter(matches);
@@ -132,25 +186,29 @@ function priceNote(cert) {
   return pieces.filter(Boolean).join('. ');
 }
 function sourceLink(source, checked) {
-  return external(`${checked ? 'Checked ' + checked : 'Source'}`, source, 'fact-source');
+  const link = external('Source', source, 'fact-source');
+  link.title = checked ? `Verified ${checked}` : 'Official source'; return link;
 }
 function addFact(list, label, value, note = '', source = '', checked = '') {
   list.append(make('dt', '', label)); const detail = make('dd', '', value);
   if (note) detail.append(make('span', 'fact-note', note));
-  if (source) { detail.append(make('br')); detail.append(sourceLink(source, checked)); }
+  if (source) { const citation=sourceLink(source, checked); citation.setAttribute('aria-label', `Official source for ${label}${checked ? ', verified ' + checked : ''} (opens in a new tab)`); detail.append(citation); }
   list.append(detail);
 }
 function makeFacts(cert) {
   const facts = make('dl', 'cert-facts');
   addFact(facts, 'Focus', focusNames(cert));
-  addFact(facts, 'Level', cert.level || 'Not specified', 'Editorial difficulty estimate; not an issuer ranking.');
+  addFact(facts, 'Level', cert.level || 'Not specified', 'Editorial estimate.');
   addFact(facts, 'Credential', cert.credential_type || 'Certification');
   const price = cert.price || {};
   addFact(facts, 'Price', priceDisplay(cert), priceNote(cert), price.status === 'verified' ? price.source_url : '', price.status === 'verified' ? price.checked_at : '');
+  const missing = [];
   for (const [key, label] of [['format', 'Exam format'], ['duration', 'Exam time'], ['renewal', 'Renewal'], ['eligibility', 'Eligibility']]) {
     const fact = cert.facts?.[key];
-    addFact(facts, label, fact?.value || 'Not independently confirmed', fact?.note || '', fact?.source_url || '', fact?.checked_at || '');
+    if (fact) addFact(facts, label, fact.value, fact.note || '', fact.source_url || '', fact.checked_at || '');
+    else missing.push(label.toLowerCase());
   }
+  if (missing.length) addFact(facts, 'Not confirmed', missing.join(', '), 'These details need confirmation with the issuer.');
   return facts;
 }
 function fallback(cert) { return make('span', 'credential-fallback', cert.provider.split(/\s+/).map(word => word[0]).join('').slice(0, 3)); }
@@ -187,7 +245,8 @@ function openDetail(cert) {
     const figure = make('figure', 'credential-preview'); figure.append(imageElement(cert.image, '', cert), make('figcaption', '', 'From the official credential page')); root.append(figure);
   }
   if (cert.availability !== 'active') root.append(make('p', 'detail-status', cert.availability_note || availabilityLabel(cert)));
-  root.append(makeFacts(cert));
+  const factContent = makeFacts(cert);
+  root.append(factContent);
   const links = make('section', 'detail-section'); links.append(make('h3', '', 'Official resources'));
   const group = make('div', 'detail-links');
   const seen = new Set();
@@ -205,7 +264,7 @@ function openDetail(cert) {
   const label = make('label'), check = make('input'); check.type = 'checkbox'; check.checked = comparison.has(cert.id);
   check.disabled = !check.checked && comparison.size >= 2;
   check.addEventListener('change', () => { check.checked ? comparison.add(cert.id) : comparison.delete(cert.id); updateSelection(); });
-  label.append(check, document.createTextNode('Compare')); actions.append(add, label); root.append(actions);
+  label.append(check, document.createTextNode('Compare')); actions.append(add, label); root.insertBefore(actions, factContent);
   const audit = cert.audit;
   root.append(make('p', 'source-note', audit?.page_status === 'readable'
     ? `Official page checked ${audit.checked_at}. Prices and exam facts have separate sources above; other catalog descriptions remain reference information.`
@@ -219,18 +278,21 @@ function toggleSelection(id, checked) {
 }
 function updateSelection() {
   for (const input of document.querySelectorAll('.cert-select')) {
-    input.checked = selected.has(input.dataset.certId); input.closest('.roadmap-slot').classList.toggle('is-selected', input.checked);
+    input.checked = selected.has(input.dataset.certId); input.closest('.roadmap-slot,.cert-list-item').classList.toggle('is-selected', input.checked);
   }
   const budget = summarizeBudget(certs, selected, currency, includeEstimates);
+  document.body.classList.toggle('has-cert-selection', budget.entries.length > 0);
   $('#selection-bar').hidden = !budget.entries.length; $('#selection-count').textContent = `${budget.entries.length} selected`;
   $('#selection-total').textContent = budget.priced ? formatMoney(budget.totalCents, currency) : 'No confirmed prices';
   $('#selection-summary').textContent = [budget.unknown ? `${budget.unknown} excluded` : 'Before taxes', budget.estimates ? `${budget.estimates} reference estimates` : ''].filter(Boolean).join(' · ');
+  $('#compare-reset').hidden = comparison.size === 0;
   $('#compare-count').textContent = String(comparison.size); $('#compare-open').disabled = comparison.size !== 2;
   if (activeCert && $('#detail-budget-toggle')) $('#detail-budget-toggle').textContent = selected.has(activeCert.id) ? 'Remove from budget' : 'Add to budget';
 }
 function setCurrency(value) {
   if (!CURRENCIES.includes(value)) return;
-  currency = value; $('#currency').value = value; savePreferences(); updateSelection();
+  currency = value; $('#currency').value = value; savePreferences();
+  if (viewMode === 'list') renderCatalog(); else updateSelection();
   if (activePanel?.id === 'budget-panel') renderBudget();
   else if (activePanel?.id === 'cert-detail' && activeCert) openDetail(activeCert);
   else if (activePanel?.id === 'compare-panel') renderCompare();
@@ -250,7 +312,7 @@ function renderBudget() {
   estimates.addEventListener('change', () => { includeEstimates = estimates.checked; savePreferences(); updateSelection(); renderBudget(); $('#budget-content input[type=checkbox]').focus(); });
   estimatesLabel.append(estimates, document.createTextNode('Include reference estimates')); controls.append(label, estimatesLabel); root.append(controls);
   const budget = summarizeBudget(certs, selected, currency, includeEstimates);
-  if (!budget.entries.length) { root.append(make('p', 'budget-empty', 'Select credentials using the checkboxes in the matrix.')); return; }
+  if (!budget.entries.length) { root.append(make('p', 'budget-empty', 'Select credentials using their budget checkboxes in either view.')); return; }
   const list = make('ul', 'budget-list');
   for (const {cert, cents} of budget.entries) {
     const item = make('li', 'budget-item'), text = make('div');
@@ -271,15 +333,23 @@ function renderBudget() {
   const clear = make('button', 'budget-clear', 'Clear selection'); clear.type = 'button'; clear.addEventListener('click', () => { selected.clear(); savePreferences(); updateSelection(); renderBudget(); $('#budget-close').focus(); }); root.append(clear);
 }
 $('#filter-panel').addEventListener('submit', event => event.preventDefault());
-$('#filter-toggle').addEventListener('click', () => { const panel = $('#filter-panel'); panel.hidden = !panel.hidden; $('#filter-toggle').setAttribute('aria-expanded', String(!panel.hidden)); $('#filter-toggle').textContent = panel.hidden ? 'Show filters' : 'Hide filters'; });
+$('#filter-toggle').addEventListener('click', () => { const panel = $('#filter-panel'); panel.hidden = !panel.hidden; $('#filter-toggle').setAttribute('aria-expanded', String(!panel.hidden)); renderActiveFilters(); });
 $('#currency').value = currency; $('#currency').addEventListener('change', event => setCurrency(event.target.value));
-for (const id of fields) $(`#${id}`).addEventListener(id === 'search' ? 'input' : 'change', () => { writeFilters(); renderMatrix(); });
-$('#reset').addEventListener('click', () => { for (const id of fields) $(`#${id}`).value = id === 'availability' ? 'all' : ''; writeFilters(); renderMatrix(); });
+for (const id of fields) $(`#${id}`).addEventListener(id === 'search' ? 'input' : 'change', () => { writeFilters(); renderCatalog(); });
+function clearFilters() { for (const id of fields) $(`#${id}`).value = id === 'availability' ? 'all' : ''; writeFilters(); renderCatalog(); }
+$('#reset').addEventListener('click', clearFilters);
+$('#clear-active').addEventListener('click', () => { clearFilters(); $('#search').focus(); });
+$('#cert-sort').addEventListener('change', () => renderCatalog());
+for (const button of document.querySelectorAll('[data-cert-view]')) button.addEventListener('click', () => { viewMode=button.dataset.certView; try {localStorage.setItem('realms-cert-view',viewMode);} catch {} const url=new URL(location.href);url.searchParams.set('view',viewMode);history.replaceState(null,'',url);renderCatalog(); });
+$('#compare-reset').addEventListener('click', () => {comparison.clear(); updateSelection(); $('#search').focus();});
 $('#compare-open').addEventListener('click', () => { if (comparison.size !== 2) return; renderCompare(); openPanel('#compare-panel'); });
 $('#budget-open').addEventListener('click', () => { renderBudget(); openPanel('#budget-panel'); });
 for (const id of ['cert-close', 'compare-close', 'budget-close', 'modal-backdrop']) $(`#${id}`).addEventListener('click', closePanel);
 document.addEventListener('keydown', event => {
-  if (!activePanel) return;
+  if (!activePanel) {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input,select,textarea,[contenteditable=true]')) { event.preventDefault(); $('#search').focus(); }
+    return;
+  }
   if (event.key === 'Escape') { event.preventDefault(); closePanel(); return; }
   if (event.key !== 'Tab') return;
   const items = [...activePanel.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary')].filter(el => el.getClientRects().length);
@@ -296,6 +366,6 @@ Promise.all(['certifications.json?v=20261129-c1', 'domains.json'].map(async url 
   for (const category of categories) for (const sub of category.subcategories) option($('#focus'), `${category.id}:${sub.id}`, sub.name || category.name);
   [...new Set(certs.map(cert => cert.provider))].sort().forEach(value => option($('#provider'), value, value));
   ['Beginner', 'Intermediate', 'Advanced', 'Expert'].forEach(value => option($('#level'), value, value));
-  $('#availability').value = 'all'; readFilters(); renderMatrix();
+  $('#availability').value = 'all'; readFilters(); renderCatalog();
   const requested = byId(new URLSearchParams(location.search).get('cert')); if (requested) openDetail(requested);
 }).catch(() => { $('#result-count').textContent = 'The certification catalog could not load. Refresh this page to try again.'; $('#cert-results').setAttribute('aria-busy', 'false'); });

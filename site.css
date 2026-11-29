@@ -39,3 +39,10 @@
   :root::-webkit-scrollbar-corner,:root *::-webkit-scrollbar-corner{background:transparent}
 }
 @media(forced-colors:active){:root,:root *{scrollbar-color:auto}}
+
+/* Shared, visible keyboard navigation without permanent UI clutter. */
+.skip-link{position:fixed;left:20px;top:12px;z-index:100;padding:10px 18px;background:#ddd8e8;color:#18161c;border-radius:3px;transform:translateY(-160%);font-size:.9rem;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
+#page-title{scroll-margin-top:24px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:600px){.site-header .site-nav a,.cert-page .site-header .site-nav a{min-height:40px;display:flex;align-items:center}.site-header .site-nav{gap:3px 14px}.site-header{gap:8px}}

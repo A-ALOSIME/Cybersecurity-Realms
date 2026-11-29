@@ -8,7 +8,8 @@ const related={cyber:[['Cybersecurity domains','index.html'],['Learning resource
 function updateMatches(){
  const q=search.value.trim().toLowerCase();let count=0;
  root.querySelectorAll('.map-topic').forEach(node=>{const matched=!q||node.dataset.name.includes(q);node.classList.toggle('is-dimmed',!matched);node.classList.toggle('is-match',!!q&&matched);if(matched)count++;});
- document.querySelector('#learning-count').textContent=q?`${count} matching ${count===1?'topic':'topics'}`:`${count} topics`;
+ const explored=root.querySelectorAll('.map-topic input:checked').length;
+ document.querySelector('#learning-count').textContent=q?`${count} matching ${count===1?'topic':'topics'}`:`${count} topics · ${explored} explored`;
  document.querySelector('#learning-empty').hidden=!q||count>0;
 }
 function drawConnections(){
@@ -43,7 +44,7 @@ function render(){
    const topicList=make('ul','map-topic-list');
    group.topics.forEach(topic=>{
     const key=`${active}:${section.title}:${group.title}:${topic}`,li=make('li','map-topic');li.dataset.name=topic.toLowerCase();
-    const label=make('label','topic-label'),input=document.createElement('input');input.type='checkbox';input.checked=!!progress[key];input.addEventListener('change',()=>{if(input.checked)progress[key]=true;else delete progress[key];save();});
+    const label=make('label','topic-label'),input=document.createElement('input');input.type='checkbox';input.checked=!!progress[key];input.addEventListener('change',()=>{if(input.checked)progress[key]=true;else delete progress[key];save();updateMatches();});
     label.append(input,make('span','topic-text',topic));li.append(label);topicList.append(li);
    });
    branch.append(topicList);(groupIndex%2===0?left:right).append(branch);
