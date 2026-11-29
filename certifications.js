@@ -124,7 +124,7 @@ function renderMatrix() {
   $('#cert-empty').hidden = filtered.length !== 0;
   results.replaceChildren();
   const filtering = filtered.length !== certs.length;
-  const visibleCategories = categories.map(category => ({...category, subcategories: category.subcategories.filter(sub => filtered.some(cert => cert.roadmap_categories.includes(category.id) && (cert.roadmap_subcategories?.[category.id] || 'general') === sub.id))})).filter(category => category.subcategories.length);
+  const visibleCategories = filtering ? categories.map(category => ({...category, subcategories: category.subcategories.filter(sub => filtered.some(cert => cert.roadmap_categories.includes(category.id) && (cert.roadmap_subcategories?.[category.id] || 'general') === sub.id))})).filter(category => category.subcategories.length) : categories;
   const tracks = visibleCategories.flatMap(category => category.subcategories.map(subcategory => ({category, subcategory})));
   results.style.setProperty('--roadmap-columns', String(Math.max(1, tracks.length)));
   results.style.minWidth = filtering ? `${88 + tracks.length * 124}px` : '';
@@ -145,25 +145,26 @@ function renderMatrix() {
     const sets = tracks.map(track => filtered.filter(cert => (cert.level || null) === band
       && cert.roadmap_categories.includes(track.category.id)
       && (cert.roadmap_subcategories?.[track.category.id] || 'general') === track.subcategory.id));
-    if (sets.every(items => items.length === 0)) continue;
-    const rows = Math.max(1, ...sets.map(items => items.length)) + 1;
+    if (filtering && sets.every(items => items.length === 0)) continue;
+    const rows = Math.max(filtering ? 1 : 3, ...sets.map(items => items.length));
     const label = make('div', 'roadmap-band', band || 'Level not specified');
     label.dataset.level = band || 'unspecified'; label.style.gridColumn = '1'; label.style.gridRow = `${firstRow} / span ${rows}`; results.append(label);
     tracks.forEach((track, index) => {
-      const column = make('div', 'roadmap-track');
-      column.style.gridColumn = String(2 + index); column.style.gridRow = `${firstRow} / span ${rows}`;
-      for (const cert of sets[index]) {
-        const cell = make('div', 'roadmap-slot');
+      for (let row = 0; row < rows; row++) {
+        const cell = make('div', 'roadmap-slot'); cell.style.gridColumn = String(2 + index); cell.style.gridRow = String(firstRow + row);
         cell.style.setProperty('--category-color', track.category.color);
-        const chip = make('button', 'roadmap-chip', acronym(cert)); chip.type = 'button';
-        chip.title = `${cert.name}${cert.availability !== 'active' ? ' — ' + availabilityLabel(cert) : ''}`;
-        chip.setAttribute('aria-label', `${cert.name}, ${cert.provider}`); chip.addEventListener('click', () => openDetail(cert));
-        const input = make('input', 'cert-select'); input.type = 'checkbox'; input.checked = selected.has(cert.id); input.dataset.certId = cert.id;
-        input.setAttribute('aria-label', `Add ${acronym(cert)} to budget`);
-        input.addEventListener('change', () => toggleSelection(cert.id, input.checked));
-        cell.classList.toggle('is-selected', input.checked); cell.append(chip, input);column.append(cell);
+        const cert = sets[index][row];
+        if (cert && matches(cert)) {
+          const chip = make('button', 'roadmap-chip', acronym(cert)); chip.type = 'button';
+          chip.title = `${cert.name}${cert.availability !== 'active' ? ' — ' + availabilityLabel(cert) : ''}`;
+          chip.setAttribute('aria-label', `${cert.name}, ${cert.provider}`); chip.addEventListener('click', () => openDetail(cert));
+          const input = make('input', 'cert-select'); input.type = 'checkbox'; input.checked = selected.has(cert.id); input.dataset.certId = cert.id;
+          input.setAttribute('aria-label', `Add ${acronym(cert)} to budget`);
+          input.addEventListener('change', () => toggleSelection(cert.id, input.checked));
+          cell.classList.toggle('is-selected', input.checked); cell.append(chip, input);
+        }
+        results.append(cell);
       }
-      results.append(column);
     });
     firstRow += rows;
   }
