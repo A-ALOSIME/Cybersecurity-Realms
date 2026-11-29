@@ -114,7 +114,7 @@ function reset() {
   search.value = ''; domain.value = ''; type.value = ''; activeCategory = '';
   update('pushState'); search.focus();
 }
-Promise.all(['resources.json', 'domains.json'].map(async url => {
+Promise.all(['resources.json?v=20261129-r1', 'domains.json'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load data'); return response.json();
 })).then(([catalog, roadmap]) => {
   resources = catalog.resources; domains = roadmap.domains;
