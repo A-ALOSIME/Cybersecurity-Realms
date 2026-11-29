@@ -95,14 +95,12 @@ function render() {
       body.append(title, make('p', 'library-description', r.description));
       if (r.note) body.append(make('p', 'library-note', r.note));
       const meta = make('div', 'library-meta'); meta.append(make('span', 'library-type', r.type));
-      if (r.access && r.access !== 'Not verified') {
-        meta.append(make('span', 'library-access', r.access));
-      } else {
-        const pricing = make('a', 'library-access', 'Check pricing');
-        pricing.href = r.url; pricing.target = '_blank'; pricing.rel = 'noopener noreferrer';
-        pricing.setAttribute('aria-label', `Check pricing for ${r.name} on the provider’s site (opens in a new tab)`);
-        meta.append(pricing);
+      const access = make('span', 'library-access', ['Free', 'Paid', 'Free & paid'].includes(r.access) ? r.access : 'Not confirmed');
+      if (r.access_note) {
+        access.title = r.access_note;
+        access.setAttribute('aria-label', `${access.textContent}. ${r.access_note}`);
       }
+      meta.append(access);
       if (r.level) meta.append(make('span', 'library-level', r.level));
       article.append(body, meta); section.append(article);
     }
@@ -114,7 +112,7 @@ function reset() {
   search.value = ''; domain.value = ''; type.value = ''; activeCategory = '';
   update('pushState'); search.focus();
 }
-Promise.all(['resources.json?v=20261129-r1', 'domains.json'].map(async url => {
+Promise.all(['resources.json?v=20261129-r4', 'domains.json'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load data'); return response.json();
 })).then(([catalog, roadmap]) => {
   resources = catalog.resources; domains = roadmap.domains;

@@ -8,7 +8,12 @@
       "type": "Guide",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://shellsharks.com/getting-into-information-security"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-2",
@@ -18,7 +23,12 @@
       "type": "Course",
       "group": "Foundations",
       "domains": [],
-      "access": "Free"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://perkinsfund.org/courses"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-3",
@@ -31,7 +41,12 @@
         "defense",
         "grc"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.mosse-institute.com/certifications/mics-introduction-to-cyber-security.html"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-4",
@@ -41,7 +56,13 @@
       "type": "Learning path",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://teachyourselfcs.com/"
+      ],
+      "access_verification": "verified",
+      "access_note": "The guide is free; recommended books may cost extra."
     },
     {
       "id": "resource-5",
@@ -51,7 +72,13 @@
       "type": "Learning path",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/ossu/computer-science"
+      ],
+      "access_verification": "verified",
+      "access_note": "Curriculum is free; optional external certificates may cost extra."
     },
     {
       "id": "resource-6",
@@ -61,7 +88,12 @@
       "type": "Guide",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://mabi.land/numbers/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-7",
@@ -73,7 +105,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://beej.us/guide/bgnet0/html/split/index.html"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-8",
@@ -85,7 +122,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-9",
@@ -97,7 +139,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEN0efud3M5U&format=json"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-10",
@@ -107,7 +154,12 @@
       "type": "Course",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://programming-26.mooc.fi/faq/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-11",
@@ -119,7 +171,13 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Not confirmed",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://bash.cyberciti.biz/guide/Main_Page"
+      ],
+      "access_verification": "unconfirmed",
+      "access_note": "Current access could not be confirmed."
     },
     {
       "id": "resource-12",
@@ -131,7 +189,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://highon.coffee/blog/linux-commands-cheat-sheet/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-13",
@@ -143,7 +206,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://explainshell.com/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-14",
@@ -155,7 +223,12 @@
       "domains": [
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://learntohomelab.com/docs/intro"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-15",
@@ -168,7 +241,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://arttoolkit.github.io/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-16",
@@ -181,7 +259,12 @@
         "offensive",
         "engineering"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://community.owasp.org/attacks/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-17",
@@ -193,7 +276,13 @@
       "domains": [
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/HackTricks-wiki/hacktricks/blob/master/src/welcome/hacktricks-values-and-faq.md"
+      ],
+      "access_verification": "verified",
+      "access_note": "Reference books are free; training and tools are separate."
     },
     {
       "id": "resource-18",
@@ -205,7 +294,12 @@
       "domains": [
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/m14r41/PentestingEverything"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-19",
@@ -217,7 +311,12 @@
       "domains": [
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.thehacker.recipes/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-20",
@@ -230,7 +329,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://lolbas-project.github.io/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-21",
@@ -242,7 +346,12 @@
       "domains": [
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/notthehiddenwiki/NTHW/blob/nthw/Bug%20Bounty/misc.md"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-22",
@@ -254,7 +363,12 @@
       "domains": [
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/vitalysim/Awesome-Hacking-Resources"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-23",
@@ -267,7 +381,13 @@
         "offensive",
         "engineering"
       ],
-      "access": "Free & paid"
+      "access": "Free & paid",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://pentesterlab.com/"
+      ],
+      "access_verification": "verified",
+      "access_note": "Free exercises; advanced training requires PRO."
     },
     {
       "id": "resource-24",
@@ -280,7 +400,12 @@
         "offensive",
         "engineering"
       ],
-      "access": "Free"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://portswigger.net/web-security"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-25",
@@ -292,7 +417,12 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/DFIRmadness/5pillars/blob/master/5-Pillars.md"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-26",
@@ -305,7 +435,12 @@
         "defense",
         "engineering"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://d3fend.mitre.org/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-27",
@@ -317,7 +452,12 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/LetsDefend/SOC-Interview-Questions"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-28",
@@ -329,7 +469,13 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/microsoft/SOC/blob/main/README.md"
+      ],
+      "access_verification": "verified",
+      "access_note": "Training is free; deployed cloud services may incur costs."
     },
     {
       "id": "resource-29",
@@ -341,8 +487,13 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified",
-      "note": "Contains malware-related material; use an isolated analysis environment."
+      "access": "Free",
+      "note": "Contains malware-related material; use an isolated analysis environment.",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.malware-traffic-analysis.net/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-30",
@@ -355,7 +506,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://ike.mahaloz.re/1_introduction/background.html"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-31",
@@ -368,7 +524,16 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Paid",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://maldevacademy.com/pricing",
+        "https://github.com/Maldev-Academy/MaldevAcademyLdr.1/blob/main/README.md",
+        "https://www.winterknight.net/maldev-academy-review/",
+        "https://reverbico.com/blog/top-red-team-training-providers/"
+      ],
+      "access_verification": "corroborated",
+      "access_note": "Paid training; public sample code is separate. Exact current price not confirmed."
     },
     {
       "id": "resource-32",
@@ -381,8 +546,13 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified",
-      "note": "Contains malware-related material; use an isolated analysis environment."
+      "access": "Free",
+      "note": "Contains malware-related material; use an isolated analysis environment.",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://vx-underground.org/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-33",
@@ -395,7 +565,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://anti-debug.checkpoint.com/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-34",
@@ -408,7 +583,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://fumalwareanalysis.blogspot.com/p/malware-analysis-tutorials-reverse.html"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-35",
@@ -422,7 +602,13 @@
         "defense",
         "systems"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BArch1001_x86-64_Asm%2B2021_v1/about"
+      ],
+      "access_verification": "verified",
+      "access_note": "Online courses are free; optional classroom training is separate."
     },
     {
       "id": "resource-36",
@@ -435,7 +621,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/zardus/wargame-nexus"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-37",
@@ -448,7 +639,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://ctfsites.github.io/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-38",
@@ -461,7 +657,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.hackthissite.org/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-39",
@@ -474,8 +675,13 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified",
-      "level": "Beginner"
+      "access": "Free",
+      "level": "Beginner",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://overthewire.org/wargames/bandit/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-40",
@@ -489,7 +695,13 @@
         "defense",
         "engineering"
       ],
-      "access": "Not verified"
+      "access": "Free & paid",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://help.tryhackme.com/en/articles/8282427-refund-policy"
+      ],
+      "access_verification": "verified",
+      "access_note": "Free content plus paid subscriptions and courses."
     },
     {
       "id": "resource-41",
@@ -502,7 +714,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://pwn.college/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-42",
@@ -515,7 +732,12 @@
         "offensive",
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/bitofsecurity/legal-hacking-websites"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-43",
@@ -527,7 +749,12 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.osintdojo.com/resources/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-44",
@@ -539,7 +766,12 @@
       "domains": [
         "defense"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.ransomlook.io/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-45",
@@ -552,7 +784,12 @@
         "defense",
         "offensive"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://gchq.github.io/CyberChef/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-46",
@@ -562,7 +799,12 @@
       "type": "Tool",
       "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/CorentinTh/it-tools/blob/main/README.md"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-47",
@@ -572,7 +814,14 @@
       "type": "Learning path",
       "group": "Foundations",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free & paid",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://roadmap.sh/",
+        "https://roadmap.sh/premium"
+      ],
+      "access_verification": "verified",
+      "access_note": "Free community roadmaps; paid AI features and course content."
     },
     {
       "id": "resource-48",
@@ -582,7 +831,12 @@
       "type": "Archive",
       "group": "Security Community",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://infocon.org/"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-49",
@@ -592,7 +846,12 @@
       "type": "Guide",
       "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://nedbatchelder.com/text/kindling"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-50",
@@ -602,7 +861,12 @@
       "type": "Video",
       "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DHJd1I3FdSnY&format=json"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-51",
@@ -615,7 +879,13 @@
         "engineering",
         "grc"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.youtube.com/watch?v=GqmQg-cszw4",
+        "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/4e236d8705dd07056ac2759dcf2d12e2_GqmQg-cszw4.pdf"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-52",
@@ -625,7 +895,13 @@
       "type": "Video",
       "group": "Security Community",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://www.youtube.com/@theshyhat/videos",
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DdzfwdAxvqo&format=json"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-53",
@@ -635,8 +911,14 @@
       "type": "Archive",
       "group": "Security Community",
       "domains": [],
-      "access": "Not verified",
-      "note": "Third-party downloads; check the source and files before use."
+      "access": "Free",
+      "note": "Third-party downloads; check the source and files before use.",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://elhacker.info/"
+      ],
+      "access_verification": "verified",
+      "access_note": "Free access does not establish permission to redistribute files."
     },
     {
       "id": "resource-54",
@@ -646,7 +928,12 @@
       "type": "Directory",
       "group": "Computing & Programming",
       "domains": [],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://github.com/practical-tutorials/project-based-learning/blob/master/README.md"
+      ],
+      "access_verification": "verified"
     },
     {
       "id": "resource-55",
@@ -658,7 +945,12 @@
       "domains": [
         "engineering"
       ],
-      "access": "Not verified"
+      "access": "Free",
+      "access_checked": "2026-11-29",
+      "access_sources": [
+        "https://cheatsheetseries.owasp.org/index.html"
+      ],
+      "access_verification": "verified"
     }
   ]
 }
