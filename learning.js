@@ -15,8 +15,8 @@ function render(){
  root.replaceChildren();const data=roadmaps[active];if(!data)return;
  root.dataset.active=active;const spine=make('div','map-spine');const start=make('div','map-start',data.title);spine.append(start);
  data.sections.forEach((section,sectionIndex)=>{
-  const stage=make('section','map-stage');const stageHeading=make('h2','stage-heading',section.title);stage.append(stageHeading);
-  const desc=make('p','stage-description',section.description);stage.append(desc);
+  const stage=make('section','map-stage');const intro=make('div','stage-intro');
+  intro.append(make('h2','stage-heading',section.title),make('p','stage-description',section.description));stage.append(intro);
   const branches=make('div','map-branches');branches.dataset.count=String(section.groups.length);
   section.groups.forEach((group,groupIndex)=>{
    const branch=make('div','map-branch');branch.append(make('h3','branch-heading',group.title));
