@@ -1,0 +1,138 @@
+{
+  "sections": [
+    {
+      "title": "Computer & network foundations",
+      "description": "Learn how systems run and communicate.",
+      "groups": [
+        {
+          "title": "Operating systems",
+          "topics": [
+            "Windows and Linux basics",
+            "Command-line navigation",
+            "Files, permissions and processes",
+            "Users and software updates",
+            "Virtual machines"
+          ]
+        },
+        {
+          "title": "Networking",
+          "topics": [
+            "IP addressing and subnetting",
+            "DNS and DHCP",
+            "TCP and UDP",
+            "Ports and services",
+            "HTTP, HTTPS and TLS",
+            "Routing and network segmentation",
+            "Packet capture basics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Security principles",
+      "description": "Build a shared vocabulary for protecting systems and data.",
+      "groups": [
+        {
+          "title": "Core concepts",
+          "topics": [
+            "Confidentiality, integrity and availability",
+            "Risk and threat modeling",
+            "Defense in depth",
+            "Authentication and authorization",
+            "Multi-factor authentication",
+            "Cryptography and key management"
+          ]
+        },
+        {
+          "title": "Common threats",
+          "topics": [
+            "Phishing and social engineering",
+            "Malware and ransomware",
+            "Web application vulnerabilities",
+            "Credential attacks",
+            "Vulnerability discovery and remediation"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Defense & investigation",
+      "description": "See how security teams prevent, detect and respond to incidents.",
+      "groups": [
+        {
+          "title": "Protect and monitor",
+          "topics": [
+            "System hardening",
+            "Asset inventory",
+            "Endpoint protection",
+            "Logging and alerting",
+            "Network security controls",
+            "Backups and recovery"
+          ]
+        },
+        {
+          "title": "Investigate and respond",
+          "topics": [
+            "Incident response lifecycle",
+            "Digital forensics basics",
+            "Threat intelligence",
+            "SIEM fundamentals",
+            "Security operations and triage"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Build & automate",
+      "description": "Develop practical skills for working with systems and cloud services.",
+      "groups": [
+        {
+          "title": "Scripting",
+          "topics": [
+            "Python fundamentals",
+            "Shell scripting",
+            "Working with files and APIs",
+            "Automation for security tasks"
+          ]
+        },
+        {
+          "title": "Cloud and engineering",
+          "topics": [
+            "Cloud service models and shared responsibility",
+            "Identity and access management",
+            "Cloud storage security",
+            "Infrastructure as code",
+            "Secure software practices"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Explore & practice",
+      "description": "Try different activities and choose directions that interest you.",
+      "groups": [
+        {
+          "title": "Hands-on practice",
+          "topics": [
+            "Build a safe home lab",
+            "Practice Linux and networking",
+            "Analyze logs and network traffic",
+            "Explore capture-the-flag exercises"
+          ]
+        },
+        {
+          "title": "Find your direction",
+          "topics": [
+            "Explore offensive security",
+            "Explore defense and response",
+            "Explore security engineering",
+            "Explore governance, risk and compliance",
+            "Explore systems and infrastructure",
+            "Compare relevant certifications"
+          ]
+        }
+      ]
+    }
+  ]
+}
+
