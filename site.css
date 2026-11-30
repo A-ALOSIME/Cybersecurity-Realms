@@ -3,10 +3,10 @@
 @font-face{font-family:"Thmanyah Serif Text";src:local("thmanyahseriftext-Medium"),local("thmanyah serif text Medium");font-weight:500 600;font-style:normal;font-display:swap}
 @font-face{font-family:"Thmanyah Serif Text";src:local("thmanyahseriftext-Bold"),local("thmanyah serif text Bold");font-weight:700;font-style:normal;font-display:swap}
 :root{--text:#e9ebef;--muted:#aeb3ba;--bg:#151515;--line:#383838}
-.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:min(100% - 96px,1600px);max-width:1600px;padding:32px 0 72px}
-.site-header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:22px;border-bottom:1px solid #363636;margin-bottom:42px}
-.site-brand{font-size:1rem;font-weight:700;color:#e9ebef;text-decoration:none;white-space:nowrap}
-.site-header .site-nav,.cert-page .site-header .site-nav,.library-page .site-header .site-nav,.learning-page .site-header .site-nav{margin:0;border:0;gap:26px;align-items:center}
+.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:calc(100% - 64px);max-width:none;padding:32px 0 72px}
+.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding-bottom:22px;border-bottom:1px solid #363636;margin-bottom:42px}
+.site-brand{justify-self:start;font-size:1.25rem;font-weight:700;color:#e9ebef;text-decoration:none;white-space:nowrap}
+.site-header .site-nav,.cert-page .site-header .site-nav,.library-page .site-header .site-nav,.learning-page .site-header .site-nav{margin:0;border:0;gap:26px;align-items:center;grid-column:2;justify-self:center;justify-content:center}
 .site-header .site-nav a,.cert-page .site-header .site-nav a{font-size:.875rem;padding:5px 0;border-bottom-width:1px;white-space:nowrap}
 .header h1,.learning-header h1,.library-header h1,.roadmap-topbar h1{font-size:clamp(30px,3vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.2;text-align:left;white-space:normal;margin:0}
 .library-header h1,.learning-header h1{margin-bottom:10px}
@@ -16,13 +16,18 @@
 :where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid #c7c1d7;outline-offset:4px}
 :where(input,select,button){font-family:inherit}
 .roadmap-controls input,.roadmap-controls button,.roadmap-filters select,.roadmap-filters button,.map-search input{border-color:#414141;background:#1b1b1b;border-radius:4px;height:44px}
-@media(max-width:1050px){.site-header{flex-wrap:wrap;gap:18px}.site-header .site-nav{width:100%}.roadmap-topbar{flex-wrap:wrap}}
+@media(max-width:1100px){.site-header{grid-template-columns:1fr;gap:18px}.site-header .site-nav{width:100%;grid-column:1;justify-self:center}.roadmap-topbar{flex-wrap:wrap}}
 @media(max-width:600px){.page,.cert-page,.learning-page,.library-page,body:has(#map-view:not([hidden])) .page{width:calc(100% - 36px);padding-top:24px}.site-header{margin-bottom:30px;padding-bottom:16px;gap:14px}.site-header .site-nav,.cert-page .site-header .site-nav{gap:10px 12px;flex-wrap:wrap;overflow:visible;padding:4px 2px 2px}.site-header .site-nav a,.cert-page .site-header .site-nav a{font-size:.75rem}.roadmap-topbar{gap:18px}.roadmap-controls{width:100%;justify-content:flex-start}.roadmap-search{flex:1;min-width:140px}.roadmap-search input{width:100%}.roadmap-controls button{padding-left:10px;padding-right:10px;font-size:.8rem}.roadmap-topbar h1{font-size:30px}}
 
 
-/* Let the certification matrix use wide desktop screens. */
-.page.cert-page{width:calc(100% - 48px);max-width:none}
-@media(max-width:600px){.page.cert-page{width:calc(100% - 36px)}}
+/* Common page rhythm; each content view keeps its own internal layout. */
+.page-heading{margin:0 0 24px;min-height:51px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.page-heading h1{margin:0}
+.page-heading p{font-size:.875rem;line-height:1.6;margin:10px 0 0;color:var(--muted)}
+.page-footer{text-align:center;margin:40px auto 0;max-width:100ch;font-size:.75rem;line-height:1.8;color:#9198a1}
+.page-footer p{margin:8px 0}
+@media(max-width:600px){.page-heading{flex-wrap:wrap;gap:16px}.site-brand{font-size:1.15rem}.site-header .site-nav{justify-content:center}.page-footer{margin-top:30px}}
+
 
 /* One scrollbar treatment for pages, maps, menus and drawers. */
 :root{--scrollbar-thumb:#55585d;--scrollbar-hover:#777b82;--scrollbar-active:#999da3}
@@ -46,3 +51,25 @@
 #page-title{scroll-margin-top:24px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.site-header .site-nav a,.cert-page .site-header .site-nav a{min-height:40px;display:flex;align-items:center}.site-header .site-nav{gap:3px 14px}.site-header{gap:8px}}
+
+/* The domain map shows connections rather than repeating list columns. */
+.map-scroll #graph{min-width:1600px;width:100%;height:auto}
+.mindmap-links path{fill:none;stroke-width:1.3;opacity:.48;vector-effect:non-scaling-stroke}
+.mindmap-links .mindmap-trunk{stroke-width:1.8;opacity:.7}
+.mindmap-links .mindmap-bridge{stroke-dasharray:5 5;opacity:.7}
+.mindmap-root rect{fill:#202022;stroke:#67626e;stroke-width:1}
+.mindmap-root text{fill:#e9ebef;font-size:23px;font-weight:600}
+.mindmap-root .mindmap-root-caption{fill:#aeb3ba;font-size:15px;font-weight:400}
+.mindmap-domain rect{fill:#1b1b1b;stroke-width:1.2}
+.mindmap-domain text{font-size:21px;font-weight:600}
+.mindmap-leaf rect{fill:transparent}
+.mindmap-leaf text{fill:#dce0e5;font-size:20px}
+.mindmap-leaf.is-child text{fill:#aeb3ba;font-size:18px}
+.mindmap-purple rect{fill:#151515;stroke:#6b5c86}
+.mindmap-purple text{fill:#b7a2e8;font-size:18px;font-weight:500}
+.map-node:focus-visible rect{stroke:#d2c9e2;stroke-width:2}
+
+.workspace{margin-top:32px}
+html{scrollbar-gutter:stable}
+@media(max-width:1100px){.page .site-header .site-nav{grid-column:1;justify-self:stretch;min-width:0;width:100%;justify-content:center;flex-wrap:wrap}}
+@media(max-width:600px){.page .site-header .site-nav{gap:3px 14px}.page .site-header .site-nav a{font-size:.75rem;min-height:40px;display:flex;align-items:center}}

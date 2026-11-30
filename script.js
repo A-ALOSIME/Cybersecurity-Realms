@@ -49,67 +49,54 @@ function renderList(){
  list.prepend(pair);
 }
 function renderGraph(){
- if(!window.d3)return;
- const columnWidth=408, left=26, headingY=90, firstY=170, gap=43, childGap=36;
- const sections=data.domains.map((domain,index)=>{
-   let cursor=firstY;
-   const entries=domain.specialties.map(item=>{
-     const entry={item,y:cursor,children:[]}; cursor+=gap;
-     (item.children||[]).forEach(child=>{entry.children.push({item:child,y:cursor});cursor+=childGap;});
-     return entry;
-   });
-   return {domain,index,x:left+index*columnWidth,entries};
- });
- const bottom=Math.max(...sections.map(s=>{
-   const last=s.entries.at(-1);
-   return last ? (last.children.at(-1)?.y ?? last.y) : firstY;
+ const svg=$('#graph'), ns='http://www.w3.org/2000/svg';
+ const node=(tag,attrs={},text)=>{const n=document.createElementNS(ns,tag);for(const [key,value]of Object.entries(attrs))n.setAttribute(key,value);if(text!=null)n.textContent=text;return n;};
+ const wrap=(text,limit=38)=>{const lines=[''];for(const word of text.split(' ')){const last=lines.length-1;if(lines[last]&&lines[last].length+word.length>limit)lines.push(word);else lines[last]+=(lines[last]?' ':'')+word;}return lines;};
+ const activate=(group,item,color)=>{group.setAttribute('role','button');group.setAttribute('tabindex','0');group.setAttribute('aria-label',`Explore ${item.name}`);group.addEventListener('click',()=>openDetails(item,color));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetails(item,color);}});};
+ const leftIds=['offensive','defense','systems'];
+ const sides=[data.domains.filter(d=>leftIds.includes(d.id)),data.domains.filter(d=>!leftIds.includes(d.id))];
+ const groups=sides.map(domains=>domains.map(domain=>{
+  let y=0;const entries=[];
+  const add=(item,depth)=>{const lines=wrap(item.name),height=Math.max(42,lines.length*24+14);entries.push({item,depth,lines,y:y+height/2,height});y+=height;for(const child of item.children||[])add(child,depth+1);};
+  for(const item of domain.specialties)add(item,0);
+  return {domain,entries,height:y};
  }));
- const svg=d3.select('#graph').attr('viewBox',`0 0 ${left*2+sections.length*columnWidth} ${bottom+55}`);
- svg.selectAll('*').remove();
- const g=svg.append('g');
- const activate=(node,item,color)=>node.attr('role','button').attr('tabindex',0).attr('aria-label',`Explore ${item.name}`)
-   .on('click',()=>openDetails(item,color))
-   .on('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetails(item,color);}});
- const offensive=sections.find(s=>s.domain.id==='offensive'), defense=sections.find(s=>s.domain.id==='defense');
- if(offensive && defense){
-   const a=offensive.x+19,b=defense.x+19, mid=(a+b)/2;
-   g.append('path').attr('d',`M${a},${headingY-11} V32 H${b} V${headingY-11}`).attr('fill','none').attr('stroke','#B7A2E8').attr('stroke-width',1.4);
-   const bridge=g.append('g').attr('class','map-node bridge').attr('transform',`translate(${mid},32)`);
-   activate(bridge,data.bridges[0],'#B7A2E8');
-   bridge.append('rect').attr('x',-70).attr('y',-13).attr('width',140).attr('height',26).attr('fill','#151515');
-   bridge.append('text').attr('class','bridge-label').attr('text-anchor','middle').attr('dy','.35em').text('Purple Teaming');
- }
- sections.forEach(({domain,x,entries})=>{
-   const section=g.append('g').attr('class','map-section').attr('data-domain',domain.id).attr('transform',`translate(${x},0)`);
-   const root=section.append('g').attr('class','map-node domain').attr('transform',`translate(0,${headingY})`);
-   activate(root,domain,domain.color);
-   root.append('rect').attr('x',0).attr('y',-19).attr('width',380).attr('height',38).attr('fill','transparent');
-   const icon=root.append('svg').attr('class','node-icon').attr('x',8).attr('y',-11).attr('width',22).attr('height',22).attr('viewBox','0 0 24 24').style('color',domain.color);
-   icon.html(icons[domain.icon]||'');
-   root.append('text').attr('class','domain-label').attr('x',42).attr('dy','.35em').style('fill',domain.color).text(domain.name);
-   if(entries.length){
-     section.append('path').attr('d',`M19,${headingY+18} V${entries.at(-1).y}`).attr('fill','none').attr('stroke',domain.color).attr('stroke-opacity',.65);
+ const gap=90,height=Math.max(...groups.map(side=>side.reduce((n,g)=>n+g.height,0)+gap*(side.length-1)))+100,width=2460,center=height/2;
+ svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ const paths=node('g',{'class':'mindmap-links'}),nodes=node('g');svg.append(paths,nodes);
+ const path=(x1,y1,x2,y2,color,extra='')=>paths.append(node('path',{d:`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`,stroke:color,'class':extra}));
+ const root=node('g',{'class':'mindmap-root',transform:`translate(1110,${center-38})`});root.append(node('rect',{width:240,height:76,rx:5}),node('text',{x:120,y:32,'text-anchor':'middle'},'Cybersecurity'),node('text',{x:120,y:57,'text-anchor':'middle','class':'mindmap-root-caption'},'Five connected realms'));nodes.append(root);
+ const locations=new Map();
+ groups.forEach((side,sideIndex)=>{
+  const total=side.reduce((n,g)=>n+g.height,0)+gap*(side.length-1);let top=(height-total)/2;
+  for(const {domain,entries,height:groupHeight}of side){
+   const y=top+groupHeight/2,left=sideIndex===0,domainX=left?650:1520,leafX=left?30:1950,leafEdge=left?530:1930;
+   locations.set(domain.id,{x:domainX+150,y});
+   path(left?1110:1350,center,left?domainX+300:domainX,y,domain.color,'mindmap-trunk');
+   const group=node('g',{'class':'map-node mindmap-domain',transform:`translate(${domainX},${y-30})`});activate(group,domain,domain.color);
+   group.append(node('rect',{width:300,height:60,rx:4,stroke:domain.color}));
+   const titleLines=wrap(domain.name,24);titleLines.forEach((line,i)=>group.append(node('text',{x:150,y:titleLines.length>1?25+i*23:37,'text-anchor':'middle',fill:domain.color},line)));nodes.append(group);
+   for(const entry of entries){
+    const ey=top+entry.y;path(left?domainX:domainX+300,y,leafEdge,ey,domain.color);
+    const leaf=node('g',{'class':`map-node mindmap-leaf${entry.depth?' is-child':''}`,transform:`translate(${leafX},${ey-entry.height/2})`});activate(leaf,entry.item,domain.color);
+    leaf.append(node('rect',{width:480,height:entry.height-4,rx:2}));
+    entry.lines.forEach((line,i)=>leaf.append(node('text',{x:entry.depth?24:8,y:entry.height/2-(entry.lines.length-1)*12+6+i*24},line)));
+    leaf.append(node('circle',{cx:left?500:-20,cy:entry.height/2,r:entry.depth?2:3,fill:domain.color}));nodes.append(leaf);
    }
-   entries.forEach(({item,y,children})=>{
-     section.append('path').attr('d',`M19,${y} H33`).attr('fill','none').attr('stroke',domain.color).attr('stroke-opacity',.65);
-     const node=section.append('g').attr('class','map-node specialty').attr('transform',`translate(34,${y})`);
-     activate(node,item,domain.color);
-     node.append('rect').attr('x',0).attr('y',-16).attr('width',350).attr('height',32).attr('fill','transparent');
-     node.append('text').attr('class','node-label').attr('x',9).attr('dy','.35em').text(item.name);
-     if(children.length){
-       section.append('path').attr('d',`M34,${y+5} V${y+16} H55 V${children.at(-1).y}`).attr('fill','none').attr('stroke',domain.color).attr('stroke-opacity',.5);
-       children.forEach(child=>{
-         section.append('path').attr('d',`M55,${child.y} H67`).attr('fill','none').attr('stroke',domain.color).attr('stroke-opacity',.5);
-         const sub=section.append('g').attr('class','map-node specialty child').attr('transform',`translate(68,${child.y})`);
-         activate(sub,child.item,domain.color);
-         sub.append('rect').attr('x',0).attr('y',-16).attr('width',310).attr('height',32).attr('fill','transparent');
-         sub.append('text').attr('class','minor-label').attr('x',9).attr('dy','.35em').text(child.item.name);
-       });
-     }
-   });
+   top+=groupHeight+gap;
+  }
  });
+ const a=locations.get('offensive'),b=locations.get('defense');
+ if(a&&b){
+  const x=590,y=(a.y+b.y)/2;
+  paths.append(node('path',{d:`M${a.x},${a.y-30} V${a.y-55} H${x} V${b.y+55} H${b.x} V${b.y+30}`,stroke:'#B7A2E8','class':'mindmap-bridge'}));
+  const bridge=node('g',{'class':'map-node mindmap-purple',transform:`translate(${x},${y})`});activate(bridge,data.bridges[0],'#B7A2E8');bridge.append(node('rect',{x:-85,y:-18,width:170,height:36,rx:4}),node('text',{'text-anchor':'middle',y:6},'Purple Teaming'));nodes.append(bridge);
+ }
 }
-function setActive(view){document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));}
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view;setActive(view);map.hidden=view!=='map';list.hidden=view!=='list';status.textContent='';if(view==='map'&&!window.d3){map.hidden=true;list.hidden=false;setActive('list');status.textContent='The map requires an internet connection for D3.js. List view is available.';}}));
-fetch('domains.json').then(response=>{if(!response.ok)throw Error('Unable to load domains.json');return response.json();}).then(json=>{data=json;data.domains.forEach(d=>{function mark(items){items.forEach(i=>{i.parentName=d.name;mark(i.children||[]);});}mark(d.specialties);});status.textContent='';renderList();list.hidden=false;renderGraph();const wanted=new URLSearchParams(location.search).get('domain');const target=data.domains.find(d=>d.id===wanted);if(target)openDetails(target,target.color);}).catch(()=>{status.textContent='Unable to load domains.json. Start a local web server in this folder, then open its address in your browser.';});
-
+function setActive(view){
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ map.hidden=view!=='map';list.hidden=view!=='list';
+ const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url);
+}
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>setActive(button.dataset.view)));
+fetch('domains.json').then(response=>{if(!response.ok)throw Error('Unable to load domains.json');return response.json();}).then(json=>{data=json;data.domains.forEach(d=>{function mark(items){items.forEach(i=>{i.parentName=d.name;mark(i.children||[]);});}mark(d.specialties);});status.textContent='';renderList();renderGraph();setActive(new URLSearchParams(location.search).get('view')==='map'?'map':'list');const wanted=new URLSearchParams(location.search).get('domain');const target=data.domains.find(d=>d.id===wanted);if(target)openDetails(target,target.color);}).catch(()=>{status.textContent='Unable to load domains.json. Refresh the page to try again.';});

@@ -8,7 +8,7 @@
 .roadmap-slot{position:relative;border-radius:3px}.roadmap-chip{padding:3px 21px 3px 4px;text-align:left;font-size:.72rem;line-height:1.25;border-radius:2px}
 .cert-select{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:12px;height:12px;margin:0;accent-color:#b7a2e8;cursor:pointer}
 .roadmap-slot.is-selected{border-color:#a8a0b7}.roadmap-slot.is-selected .roadmap-chip{background:#303035}
-.cert-footer{font-size:.75rem;color:#9198a1;line-height:1.7;margin-top:24px;max-width:115ch}.cert-footer p{margin:8px 0}.cert-footer a{color:#bdc1cb;text-underline-offset:3px}
+.cert-footer{font-size:.75rem;color:#9198a1;line-height:1.8;margin:40px auto 0;max-width:100ch;text-align:center}.cert-footer p{margin:8px 0}.cert-footer a{color:#bdc1cb;text-underline-offset:3px}
 .cert-detail{width:min(520px,100%);padding:28px}.cert-detail .drawer-top{margin-bottom:28px}
 .credential-heading{display:flex;gap:18px;align-items:center;margin-bottom:20px}.credential-heading h2{font-size:1.65rem!important;color:var(--text)!important;line-height:1.2!important;margin:3px 0 7px!important;overflow-wrap:anywhere}
 .credential-provider{color:#a9afb8;font-size:.8rem;margin:0!important}.credential-name{font-size:.9rem!important;color:#b6bdc5!important;margin:0!important;line-height:1.5!important}

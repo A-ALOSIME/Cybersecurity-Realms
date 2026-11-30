@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore cybersecurity certifications, official requirements and prices. Build a certification budget in USD or SAR.">
 <title>Certifications - Cybersecurity Realms</title>
-<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261129-u2"><link rel="stylesheet" href="certifications.css?v=20261130-u2">
+<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261130-shell1"><link rel="stylesheet" href="certifications.css?v=20261130-shell1">
 <script type="module" src="certifications.js?v=20261130-u2"></script>
 </head>
 <body>
 <a class="skip-link" href="#page-title">Skip to content</a>
 <main id="main-content" tabindex="-1" class="page cert-page">
 <header class="site-header"><a class="site-brand" href="index.html">Cybersecurity Realms</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Domains</a><a href="learning.html">Learning Roadmap</a><a href="certifications.html" aria-current="page">Certifications</a><a href="resources.html">Resources</a></nav></header>
-<div class="roadmap-topbar"><h1 id="page-title" tabindex="-1">Certifications</h1><div class="roadmap-controls">
+<div class="roadmap-topbar page-heading"><h1 id="page-title" tabindex="-1">Certifications</h1><div class="roadmap-controls">
 <label class="roadmap-search"><span class="sr-only">Search certifications</span><input id="search" type="search" placeholder="Name, acronym or provider" autocomplete="off"></label>
 <label class="currency-control"><span class="sr-only">Currency</span><select id="currency"><option value="USD">USD</option><option value="SAR">SAR</option></select></label>
 <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Show filters</button>
@@ -24,13 +24,12 @@
 <label>Level <select id="level"><option value="">All levels</option></select></label>
 <label>Status <select id="availability"><option value="active">Current catalog</option><option value="all">Include legacy and unconfirmed</option></select></label>
 <button id="reset" type="button">Clear filters</button></form>
-<div class="cert-intro"><p>Select a name for details. Use its checkbox to add it to your budget.</p><p>Levels are a guide to difficulty, not an official ranking.</p></div>
 <div class="catalog-toolbar"><div class="catalog-status"><p id="result-count" class="catalog-count" role="status" aria-live="polite">Loading certifications…</p><div id="cert-active-filters" class="cert-active-filters" aria-label="Active filters"></div><button type="button" id="clear-active" hidden>Clear filters</button></div><div class="catalog-view-controls"><label id="sort-control" hidden><span class="sr-only">Sort credentials</span><select id="cert-sort"><option value="name">Name A–Z</option><option value="level">Learning level</option><option value="price">Confirmed price: low first</option></select></label><div class="cert-view-switch" role="group" aria-label="Certification view"><button type="button" data-cert-view="matrix" aria-pressed="true">Matrix</button><button type="button" data-cert-view="list" aria-pressed="false">List</button></div></div></div>
 <div id="matrix-container" class="matrix-scroll" tabindex="0" aria-label="Certification matrix; horizontal scrolling is available on smaller screens"><div id="cert-results" class="roadmap-grid" aria-busy="true"></div></div>
 <div id="cert-list" class="cert-list" hidden aria-label="Certification list"></div>
 <p id="cert-empty" class="cert-empty" hidden>No credentials match these filters. Try a broader search or clear the filters.</p>
 <div id="selection-bar" class="selection-bar" hidden><div><span id="selection-count"></span><strong id="selection-total"></strong><span id="selection-summary"></span></div><button id="budget-open" type="button">Review selection</button></div>
-<footer class="cert-footer"><p>Catalog adapted from <a href="https://certmap.dev/" target="_blank" rel="noopener noreferrer">cert/map</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, with corrections and field-specific source checks. Provider names and badges belong to their owners.</p><p>USD list prices and SAR equivalents are planning estimates, before taxes and payment fees. <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" target="_blank" rel="noopener noreferrer">1 USD = 3.75 SAR</a>. Confirm local pricing and eligibility with the provider.</p></footer>
+<footer class="cert-footer page-footer"><p>Select a name for details. Use its checkbox to add it to your budget. Levels are a guide to difficulty, not an official ranking.</p><p>Catalog adapted from <a href="https://certmap.dev/" target="_blank" rel="noopener noreferrer">cert/map</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, with corrections and field-specific source checks. Provider names and badges belong to their owners.</p><p>USD list prices and SAR equivalents are planning estimates, before taxes and payment fees. <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" target="_blank" rel="noopener noreferrer">1 USD = 3.75 SAR</a>. Confirm local pricing and eligibility with the provider.</p></footer>
 <noscript><p>Enable JavaScript to browse the certification catalog and calculate your budget.</p></noscript>
 </main>
 <div id="modal-backdrop" class="backdrop" hidden></div>
