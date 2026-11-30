@@ -1,5 +1,7 @@
 # Certification catalog review — 2026-11-29
 
+Historical snapshot: the [30 November follow-up](certification-review-2026-11-30.md) corrects exam-format mistakes and updates coverage, availability and multi-exam budget quantities. Use that report and the current JSON for the latest state.
+
 This review covers all **478 existing credentials**, not only the examples reported by the user. The complete row-by-row register is [certification-audit-2026-11-29.csv](certification-audit-2026-11-29.csv). Stable IDs are preserved so existing links still work.
 
 ## Scope and evidence
