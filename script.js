@@ -17,13 +17,30 @@ function tree(items, color, clickable = false) {
 function openDetails(item, color) {
  if (drawer.hidden) previousFocus = document.activeElement;
  const content=$('#detail-content'); content.replaceChildren(); content.style.setProperty('--color',color || '#B7A2E8');
+ if (item.parentName) content.append(el('p','domain-detail-context',item.parentName));
  const title=el('h2','',item.name); title.id='detail-title'; content.append(title);
- if(item.description) content.append(el('p','',item.description));
- else content.append(el('p','',`A specialty within ${item.parentName || 'cybersecurity'}. Explore how it connects to the broader domain.`));
- if(item.specialties && item.related_certs?.length){ const related=el('p','drawer-cert-link'); const link=el('a','','Explore related certifications'); link.href='certifications.html?domain='+encodeURIComponent(item.id); related.append(link); content.append(related); }
- if(item.specialties){const related=el('p','drawer-cert-link');const link=el('a','','Explore related resources');link.href='resources.html?domain='+encodeURIComponent(item.id);related.append(link);content.append(related);}
- const children=item.specialties || item.children || [];
- if(children.length){content.append(el('h3','','SPECIALTIES')); content.append(tree(children,color));}
+ content.append(el('p','domain-description',item.description));
+ const links=el('nav','domain-detail-links'); links.setAttribute('aria-label','Related learning');
+ const resources=el('a','','Resources'),certifications=el('a','','Certifications');
+ const realm=item.realmId || (item.specialties ? item.id : null);
+ resources.href='resources.html'+(realm?'?domain='+encodeURIComponent(realm):'');
+ certifications.href='certifications.html'+(item.certification_focus?'?focus='+encodeURIComponent(item.certification_focus):realm?'?domain='+encodeURIComponent(realm):'');
+ links.append(resources,certifications);content.append(links);
+ if(item.work?.length){
+  const section=el('section','domain-detail-section'),heading=el('h3','','Typical work'),items=el('ul','domain-work');
+  for(const task of item.work) items.append(el('li','',task));
+  section.append(heading,items);content.append(section);
+ }
+ if(item.tools?.length){
+  const section=el('section','domain-detail-section'),heading=el('h3','','Tools in practice'),items=el('ul','domain-tools');
+  for(const tool of item.tools){
+   const row=el('li'),link=el('a','',tool.name);
+   let url;try{url=new URL(tool.url);}catch{continue;}if(!/^https?:$/.test(url.protocol))continue;
+   link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',`${tool.name} documentation (opens in a new tab)`);
+   row.append(link,el('p','',tool.purpose));items.append(row);
+  }
+  section.append(heading,items);content.append(section);
+ }
  if(item.id==='offensive'||item.id==='defense'){ const note=el('p','drawer-bridge'); note.append('Connected through '); const b=el('button','','Purple Teaming'); b.type='button'; b.addEventListener('click',()=>openDetails(data.bridges[0], '#B7A2E8')); note.append(b); content.append(note); }
  if(item.connects){content.append(el('h3','','CONNECTS')); for(const id of item.connects){const d=data.domains.find(x=>x.id===id); if(d){const p=el('p','drawer-bridge');const b=el('button','',d.name);b.style.color=d.color;b.addEventListener('click',()=>openDetails(d,d.color));p.append(b);content.append(p);}}}
  $('main').inert=true;backdrop.hidden=false;drawer.hidden=false;document.body.style.overflow='hidden';$('#close-details').focus();
@@ -100,4 +117,4 @@ function setActive(view){
  const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url);
 }
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>setActive(button.dataset.view)));
-fetch('domains.json').then(response=>{if(!response.ok)throw Error('Unable to load domains.json');return response.json();}).then(json=>{data=json;data.domains.forEach(d=>{function mark(items){items.forEach(i=>{i.parentName=d.name;mark(i.children||[]);});}mark(d.specialties);});status.textContent='';renderList();renderGraph();setActive(new URLSearchParams(location.search).get('view')==='map'?'map':'list');const wanted=new URLSearchParams(location.search).get('domain');const target=data.domains.find(d=>d.id===wanted);if(target)openDetails(target,target.color);}).catch(()=>{status.textContent='Unable to load domains.json. Refresh the page to try again.';});
+fetch('domains.json?v=20261130-details1').then(response=>{if(!response.ok)throw Error('Unable to load domains.json');return response.json();}).then(json=>{data=json;const nodes=new Map();data.domains.forEach(d=>{nodes.set(d.id,{item:d,color:d.color});function mark(items){items.forEach(i=>{i.parentName=d.name;i.realmId=d.id;nodes.set(i.id,{item:i,color:d.color});mark(i.children||[]);});}mark(d.specialties);});data.bridges.forEach(item=>nodes.set(item.id,{item,color:'#B7A2E8'}));status.textContent='';renderList();renderGraph();setActive(new URLSearchParams(location.search).get('view')==='map'?'map':'list');const target=nodes.get(new URLSearchParams(location.search).get('domain'));if(target)openDetails(target.item,target.color);}).catch(()=>{status.textContent='Unable to load domains.json. Refresh the page to try again.';});

@@ -1810,10 +1810,10 @@
       "summary": "Entry-level IT support certification covering hardware and operating systems.",
       "level": "Beginner",
       "roadmap_categories": [
-        "data"
+        "foundations"
       ],
       "roadmap_subcategories": {
-        "data": "general"
+        "foundations": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -1861,6 +1861,11 @@
         "alt": "CompTIA Logo",
         "kind": "provider",
         "source_url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.comptia.org/certifications/a"
       }
     },
     {
@@ -2433,7 +2438,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -2487,6 +2492,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.giac.org/certifications/reverse-engineering-malware-grem/"
       }
     },
     {
@@ -2884,7 +2894,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -2916,6 +2926,11 @@
         "kind": "provider",
         "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
         "checked_at": "2026-11-30"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops"
       }
     },
     {
@@ -4336,10 +4351,10 @@
       "summary": "Microsoft information security administrator certification (exam SC-401, replacing the retired SC-400); covers information protection, DLP, retention and insider risk with Microsoft Purview.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "grc"
+        "data"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "data": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -4369,6 +4384,11 @@
         "url": "https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg",
         "alt": "Microsoft Information Security Administrator",
         "kind": "credential",
+        "source_url": "https://learn.microsoft.com/credentials/certifications/information-security-administrator/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
         "source_url": "https://learn.microsoft.com/credentials/certifications/information-security-administrator/"
       }
     },
@@ -4843,10 +4863,10 @@
       "summary": "Entry-level IT fundamentals certification (CompTIA Tech+, FC0-U71); successor to the retired IT Fundamentals+ (ITF+).",
       "level": "Beginner",
       "roadmap_categories": [
-        "data"
+        "foundations"
       ],
       "roadmap_subcategories": {
-        "data": "general"
+        "foundations": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -4894,6 +4914,11 @@
         "alt": "CompTIA Logo",
         "kind": "provider",
         "source_url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.comptia.org/en-us/certifications/tech/"
       }
     },
     {
@@ -4908,10 +4933,10 @@
       "summary": "Server administration certification.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "data"
+        "foundations"
       ],
       "roadmap_subcategories": {
-        "data": "general"
+        "foundations": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -4948,6 +4973,11 @@
         "alt": "CompTIA Logo",
         "kind": "provider",
         "source_url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.comptia.org/certifications/server"
       }
     },
     {
@@ -4962,10 +4992,10 @@
       "summary": "Data analytics certification.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "grc"
+        "foundations"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "foundations": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -5013,6 +5043,11 @@
         "alt": "CompTIA Logo",
         "kind": "provider",
         "source_url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.comptia.org/en-us/certifications/data/"
       }
     },
     {
@@ -6130,7 +6165,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -6172,6 +6207,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.giac.org/certifications/defending-advanced-threats-gdat/"
       }
     },
     {
@@ -6642,7 +6682,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -6697,6 +6737,11 @@
         "alt": "Mossé Cyber Security Institute logo with triangle",
         "kind": "provider",
         "source_url": "https://www.mosse-institute.com/certifications.html"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.mosse-institute.com/certifications/mre-certified-reverse-engineer.html"
       }
     },
     {
@@ -6763,7 +6808,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -6818,6 +6863,11 @@
         "alt": "Mossé Cyber Security Institute logo with triangle",
         "kind": "provider",
         "source_url": "https://www.mosse-institute.com/certifications.html"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.mosse-institute.com/certifications/mth-certified-threat-hunter.html"
       }
     },
     {
@@ -8221,7 +8271,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "intel"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -8263,6 +8313,11 @@
         "alt": "OffSec",
         "kind": "provider",
         "source_url": "https://www.offsec.com/courses/pen-200/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.offsec.com/courses/th-200/"
       }
     },
     {
@@ -9284,10 +9339,10 @@
       "summary": "vSphere administration certification covering compute, storage and networking virtualisation.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "data"
+        "foundations"
       ],
       "roadmap_subcategories": {
-        "data": "general"
+        "foundations": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -9313,7 +9368,12 @@
         "source_url": "https://www.broadcom.com/support/education/vmware/certification/vcp-dcv",
         "checked_at": ""
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.broadcom.com/support/education/vmware/certification/vcp-dcv"
+      }
     },
     {
       "id": "certmap-jncia-junos",
@@ -10243,7 +10303,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "intel"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -10297,6 +10357,11 @@
         "alt": "INE | Cybersecurity Official Training & Certifications",
         "kind": "provider",
         "source_url": "https://ine.com/security/certifications/ewpt-certification"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://ine.com/security/certifications/ecthp-certification"
       }
     },
     {
@@ -11000,7 +11065,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -11031,6 +11096,11 @@
         "alt": "EC-Council Logo",
         "kind": "provider",
         "source_url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.eccouncil.org/train-certify/certified-devsecops-engineer-ecde/"
       }
     },
     {
@@ -11529,7 +11599,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -11577,6 +11647,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.giac.org/certifications/red-team-professional-grtp"
       }
     },
     {
@@ -11718,7 +11793,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -11750,6 +11825,11 @@
         "kind": "provider",
         "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
         "checked_at": "2026-11-30"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops-ii"
       }
     },
     {
@@ -11767,7 +11847,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -11815,6 +11895,11 @@
         "alt": "Altered-Security-Logo.avif",
         "kind": "provider",
         "source_url": "https://www.alteredsecurity.com/redteamlab"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.alteredsecurity.com/gcb"
       }
     },
     {
@@ -12118,7 +12203,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -12179,6 +12264,11 @@
         "alt": "HTB Academy Logo",
         "kind": "provider",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal"
       }
     },
     {
@@ -12348,7 +12438,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -12407,6 +12497,11 @@
         "alt": "TCM Security",
         "kind": "provider",
         "source_url": "https://certifications.tcm-sec.com/pnpt/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://certifications.tcm-sec.com/pmrp/"
       }
     },
     {
@@ -14023,7 +14118,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -14065,6 +14160,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.splunk.com/en_us/training/certification-track/splunk-core-certified-user.html"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.splunk.com/en_us/training/certification-track/splunk-certified-cybersecurity-defense-engineer.html"
       }
     },
     {
@@ -14853,7 +14953,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -14883,6 +14983,11 @@
         "url": "https://learn.microsoft.com/en-us/media/learn/certification/badges/github-advanced-security.svg",
         "alt": "GitHub Advanced Security",
         "kind": "credential",
+        "source_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
         "source_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/"
       }
     },
@@ -14965,7 +15070,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -15011,6 +15116,11 @@
         "url": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20133%20133'%3E%3C/svg%3E",
         "alt": "Practical DevSecOps Logo",
         "kind": "provider",
+        "source_url": "https://www.practical-devsecops.com/certified-devsecops-professional/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
         "source_url": "https://www.practical-devsecops.com/certified-devsecops-professional/"
       }
     },
@@ -15451,7 +15561,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -15481,6 +15591,11 @@
         "url": "https://vtsstatichub.pearsonvue.com/pvueimages/clients/crowdstrike/crowdstrike_logo.gif",
         "alt": "CrowdStrike",
         "kind": "provider",
+        "source_url": "https://www.pearsonvue.com/us/en/crowdstrike.html"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
         "source_url": "https://www.pearsonvue.com/us/en/crowdstrike.html"
       }
     },
@@ -15664,7 +15779,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -15690,7 +15805,12 @@
         "source_url": "https://cyberwarfare.live/certifications/red-team-analyst-crta",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://cyberwarfare.live/certifications/red-team-analyst-crta"
+      }
     },
     {
       "id": "certmap-zdta",
@@ -18547,7 +18667,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "defense": "detection"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -18589,6 +18709,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.giac.org/certifications/certified-detection-analyst-gcda/"
       }
     },
     {
@@ -20131,7 +20256,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -20162,6 +20287,11 @@
         "alt": "White Knight Labs Cyber Security Training",
         "kind": "provider",
         "source_url": "https://training.whiteknightlabs.com/ascpc-certification/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://training.whiteknightlabs.com/certifications/advanced-red-team-operations-certification/"
       }
     },
     {
@@ -20791,7 +20921,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -20833,6 +20963,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-threat-intelligence-analyst/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-certified-red-team-specialist/"
       }
     },
     {
@@ -20850,7 +20985,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -20892,6 +21027,11 @@
         "alt": "logo",
         "kind": "provider",
         "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-threat-intelligence-analyst/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-certified-red-team-manager/"
       }
     },
     {
@@ -22236,7 +22376,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -22278,6 +22418,11 @@
         "alt": "Secops Group Logo",
         "kind": "provider",
         "source_url": "https://pentestingexams.com/certifications/essentials/certified-application-security-practitioner/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://pentestingexams.com/certifications/professional/certified-red-teamer/"
       }
     },
     {
@@ -22295,7 +22440,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -22342,6 +22487,11 @@
         "alt": "Secops Group Logo",
         "kind": "provider",
         "source_url": "https://pentestingexams.com/certifications/essentials/certified-application-security-practitioner/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://pentestingexams.com/certifications/expert/certified-red-teamer-expert/"
       }
     },
     {
@@ -23147,7 +23297,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -23173,7 +23323,12 @@
         "source_url": "https://cyberwarfare.live/certifications/red-team-specialist-crts-v2",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://cyberwarfare.live/certifications/red-team-specialist-crts-v2"
+      }
     },
     {
       "id": "certmap-crt-id",
@@ -23534,7 +23689,7 @@
         "offense"
       ],
       "roadmap_subcategories": {
-        "offense": "pentesting"
+        "offense": "red-team"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -23560,7 +23715,12 @@
         "source_url": "https://cyberwarfare.live/certifications/offensive-phishing-operator-copo",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://cyberwarfare.live/certifications/offensive-phishing-operator-copo"
+      }
     },
     {
       "id": "certmap-caisr",
@@ -23642,7 +23802,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -23690,6 +23850,11 @@
         "alt": "8kSec",
         "kind": "provider",
         "source_url": "https://www.8ksec.io/omse/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.8ksec.io/camre/"
       }
     },
     {
@@ -23707,7 +23872,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -23755,6 +23920,11 @@
         "alt": "8kSec",
         "kind": "provider",
         "source_url": "https://www.8ksec.io/omse/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.8ksec.io/cimre/"
       }
     },
     {
@@ -23772,7 +23942,7 @@
         "defense"
       ],
       "roadmap_subcategories": {
-        "defense": "forensics"
+        "defense": "malware"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -23820,6 +23990,11 @@
         "alt": "8kSec",
         "kind": "provider",
         "source_url": "https://www.8ksec.io/omse/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.8ksec.io/cmmre/"
       }
     },
     {
@@ -24286,7 +24461,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -24333,6 +24508,11 @@
         "alt": "Practical DevSecOps Logo",
         "kind": "provider",
         "source_url": "https://www.practical-devsecops.com/certified-devsecops-professional/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.practical-devsecops.com/certified-security-champion/"
       }
     },
     {
@@ -24350,7 +24530,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -24383,6 +24563,11 @@
         "alt": "Practical DevSecOps Logo",
         "kind": "provider",
         "source_url": "https://www.practical-devsecops.com/certified-devsecops-professional/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.practical-devsecops.com/certified-devsecops-expert/"
       }
     },
     {
@@ -24400,7 +24585,7 @@
         "appsec"
       ],
       "roadmap_subcategories": {
-        "appsec": "general"
+        "appsec": "devsecops"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -24431,6 +24616,11 @@
         "alt": "Practical DevSecOps Logo",
         "kind": "provider",
         "source_url": "https://www.practical-devsecops.com/certified-devsecops-professional/"
+      },
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.practical-devsecops.com/certified-software-supply-chain-security-expert/"
       }
     },
     {
@@ -26794,10 +26984,10 @@
       "summary": "Specialist certification for the Tenable One Vulnerability Management product. Requires a proctored written exam (60 multiple-choice questions, 120 minutes) and then a practical exam (up to 30 tasks, 240 minutes), each with an 80% pass mark; recertification repeats both exams.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "defense"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "assessment": "vulnerability"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -26822,7 +27012,12 @@
         "source_url": "https://www.tenable.com/education/certification-program",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.tenable.com/education/certification-program"
+      }
     },
     {
       "id": "certmap-tenable-sc-specialist",
@@ -26836,10 +27031,10 @@
       "summary": "Specialist certification for the Tenable Security Center product. Requires a proctored written exam (60 multiple-choice questions, 120 minutes) and then a practical exam (up to 30 tasks, 240 minutes), each with an 80% pass mark; recertification repeats both exams.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "defense"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "assessment": "vulnerability"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -26864,7 +27059,12 @@
         "source_url": "https://www.tenable.com/education/certification-program",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://www.tenable.com/education/certification-program"
+      }
     },
     {
       "id": "certmap-tenable-ot-specialist",
@@ -26920,10 +27120,10 @@
       "summary": "Vendor certification for administrators of the Rapid7 InsightVM vulnerability management product. Online open-book exam of two hours with a passing score of 80%, awarded as a digital badge.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "defense"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "defense": "general"
+        "assessment": "vulnerability"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -26949,10 +27149,27 @@
         "source_url": "https://academy.rapid7.com/insightvm-certified-administrator-exam",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Editorial primary-focus placement using the issuer scope; not an official ranking.",
+        "source_url": "https://academy.rapid7.com/insightvm-certified-administrator-exam"
+      }
     }
   ],
   "roadmap_categories": [
+    {
+      "id": "foundations",
+      "name": "IT Foundations",
+      "full_name": "IT Foundations and Systems Administration",
+      "color": "#B0BDC9",
+      "subcategories": [
+        {
+          "id": "general",
+          "name": ""
+        }
+      ]
+    },
     {
       "id": "network",
       "name": "Network Security",
@@ -27021,7 +27238,11 @@
       "subcategories": [
         {
           "id": "general",
-          "name": ""
+          "name": "Secure Development"
+        },
+        {
+          "id": "devsecops",
+          "name": "DevSecOps"
         }
       ]
     },
@@ -27049,7 +27270,11 @@
       "subcategories": [
         {
           "id": "general",
-          "name": ""
+          "name": "Assurance"
+        },
+        {
+          "id": "vulnerability",
+          "name": "Vulnerability Management"
         }
       ]
     },
@@ -27073,7 +27298,11 @@
       "subcategories": [
         {
           "id": "general",
-          "name": ""
+          "name": "Security Operations"
+        },
+        {
+          "id": "detection",
+          "name": "Detection & Hunting"
         },
         {
           "id": "forensics",
@@ -27082,6 +27311,10 @@
         {
           "id": "incident",
           "name": "Incident Handling"
+        },
+        {
+          "id": "malware",
+          "name": "Malware Analysis"
         },
         {
           "id": "intel",
@@ -27100,8 +27333,8 @@
       "full_name": "Offensive Security Operations",
       "subcategories": [
         {
-          "id": "general",
-          "name": ""
+          "id": "red-team",
+          "name": "Red Team Operations"
         },
         {
           "id": "pentesting",

@@ -1,0 +1,9 @@
+# Domain glossary
+
+- **Realm:** One of the five broad cybersecurity domains on the Domains page.
+- **Specialty:** A field of work within a realm; a specialty can contain narrower specialties.
+- **Purple Teaming:** A collaborative practice connecting offensive and defensive work.
+- **Certification focus:** The catalog’s editorial primary-focus placement. It is distinct from a realm and does not claim an official industry taxonomy or exhaustive skill coverage.
+- **Learning level:** An editorial guide to difficulty, not an issuer ranking or an experience requirement.
+- **Confirmed price:** A dated issuer-sourced price eligible for the planning subtotal. It can cover only part of a qualification; required extras are identified separately. Reference and unavailable prices are excluded from confirmed-price sorting.
+- **Matrix sorting:** Name and price order credentials within their existing focus and level. Level sorting changes the band order. The matrix preserves its category columns and empty cells.

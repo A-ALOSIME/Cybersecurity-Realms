@@ -1,4 +1,4 @@
-import {CURRENCIES, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-sar1';
+import {CURRENCIES, SORT_MODES, matrixLevels, sortCredentials, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-focus1';
 const $ = selector => document.querySelector(selector);
 const make = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -44,6 +44,7 @@ function focusNames(cert) {
 }
 function readFilters() {
   const params = new URLSearchParams(location.search);
+  $('#cert-sort').value = SORT_MODES.includes(params.get('sort')) ? params.get('sort') : 'name-asc';
   for (const id of fields) {
     const key = id === 'search' ? 'q' : id, value = params.get(key);
     if (id === 'search') $('#search').value = value || '';
@@ -52,6 +53,8 @@ function readFilters() {
 }
 function writeFilters() {
   const url = new URL(location.href);
+  const sort = $('#cert-sort').value;
+  if (sort !== 'name-asc') url.searchParams.set('sort', sort); else url.searchParams.delete('sort');
   for (const id of fields) {
     const value = $(`#${id}`).value, key = id === 'search' ? 'q' : id;
     if (value && !(id === 'availability' && value === 'all')) url.searchParams.set(key, value);
@@ -92,17 +95,12 @@ function renderCatalog() {
   $('#cert-empty').hidden = filtered.length > 0;
   $('#matrix-container').hidden = viewMode !== 'matrix' || !filtered.length;
   $('#cert-list').hidden = viewMode !== 'list' || !filtered.length;
-  $('#sort-control').hidden = viewMode !== 'list';
   document.querySelectorAll('[data-cert-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.certView === viewMode)));
   if (viewMode === 'matrix') renderMatrix(); else renderList(filtered);
 }
 function renderList(filtered) {
   const root = $('#cert-list'); root.replaceChildren();
-  const sort = $('#cert-sort').value, ranks = {Beginner:0,Intermediate:1,Advanced:2,Expert:3};
-  const sorted = [...filtered].sort((a,b) => {
-    const order = sort === 'price' ? (priceCents(a) ?? Infinity) - (priceCents(b) ?? Infinity) : sort === 'level' ? (ranks[a.level] ?? 4) - (ranks[b.level] ?? 4) : 0;
-    return (Number.isNaN(order) ? 0 : order) || acronym(a).localeCompare(acronym(b),undefined,{numeric:true});
-  });
+  const sorted = sortCredentials(filtered, $('#cert-sort').value);
   for (const cert of sorted) {
     const item = make('article','cert-list-item');
     const title = make('button','cert-list-title'); title.type='button'; title.setAttribute('aria-label',`${cert.name}, ${cert.provider}`);
@@ -120,7 +118,7 @@ function renderList(filtered) {
   updateSelection();
 }
 function renderMatrix() {
-  const results = $('#cert-results'), filtered = certs.filter(matches);
+  const results = $('#cert-results'), sort = $('#cert-sort').value, filtered = sortCredentials(certs.filter(matches), sort);
   $('#result-count').textContent = `${filtered.length} of ${certs.length} credentials`;
   $('#cert-empty').hidden = filtered.length !== 0;
   results.replaceChildren();
@@ -142,7 +140,7 @@ function renderMatrix() {
     }
   }
   let firstRow = 3;
-  for (const band of ['Expert', 'Advanced', 'Intermediate', 'Beginner', null]) {
+  for (const band of matrixLevels(sort)) {
     const sets = tracks.map(track => filtered.filter(cert => (cert.level || null) === band
       && cert.roadmap_categories.includes(track.category.id)
       && (cert.roadmap_subcategories?.[track.category.id] || 'general') === track.subcategory.id));
@@ -339,7 +337,7 @@ for (const id of fields) $(`#${id}`).addEventListener(id === 'search' ? 'input' 
 function clearFilters() { for (const id of fields) $(`#${id}`).value = id === 'availability' ? 'all' : ''; writeFilters(); renderCatalog(); }
 $('#reset').addEventListener('click', clearFilters);
 $('#clear-active').addEventListener('click', () => { clearFilters(); $('#search').focus(); });
-$('#cert-sort').addEventListener('change', () => renderCatalog());
+$('#cert-sort').addEventListener('change', () => { writeFilters(); renderCatalog(); });
 for (const button of document.querySelectorAll('[data-cert-view]')) button.addEventListener('click', () => { viewMode=button.dataset.certView; try {localStorage.setItem('realms-cert-view',viewMode);} catch {} const url=new URL(location.href);url.searchParams.set('view',viewMode);history.replaceState(null,'',url);renderCatalog(); });
 $('#compare-reset').addEventListener('click', () => {comparison.clear(); updateSelection(); $('#search').focus();});
 $('#compare-open').addEventListener('click', () => { if (comparison.size !== 2) return; renderCompare(); openPanel('#compare-panel'); });
@@ -357,7 +355,7 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-Promise.all(['certifications.json?v=20261130-audit1', 'domains.json'].map(async url => {
+Promise.all(['certifications.json?v=20261130-focus1', 'domains.json?v=20261130-details1'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
 })).then(([catalog, roadmap]) => {
   certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;

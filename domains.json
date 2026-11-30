@@ -5,7 +5,7 @@
       "name": "Offensive Security",
       "color": "#E36B72",
       "icon": "target",
-      "description": "Identifying and validating security weaknesses through authorized testing and adversary simulation.",
+      "description": "Tests whether an attacker could compromise an organization, using an agreed scope and permission. Work ranges from finding application flaws to simulating an adversary across people, identities and infrastructure. The outcome is evidence of business impact and a clear route to fixing weaknesses.",
       "related_certs": [
         "htb-cpts",
         "oscp",
@@ -100,40 +100,176 @@
               "id": "web-api-testing",
               "name": "Web & API Testing",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Examines how a website or API handles identity, authorization, input and business rules. Typical findings include one user accessing another user's records, unsafe file uploads or a workflow that bypasses a required check. Testing follows requests and application state, beyond running a scanner.",
+              "work": [
+                "Test access controls across accounts, roles and API endpoints.",
+                "Validate injection and business-logic issues, then produce actionable reports."
+              ],
+              "tools": [
+                {
+                  "name": "Burp Suite",
+                  "url": "https://portswigger.net/burp/documentation",
+                  "purpose": "Intercept and modify web or API requests."
+                },
+                {
+                  "name": "CodeQL",
+                  "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning",
+                  "purpose": "Trace suspicious data flows in available source code."
+                }
+              ],
+              "certification_focus": "offense:pentesting"
             },
             {
               "id": "network-cloud-testing",
               "name": "Network & Cloud Testing",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Tests reachable services, identity permissions and trust relationships across enterprise networks and cloud environments. The goal is to demonstrate which exposures can combine into an attack path, including directory misconfiguration or excessive cloud permissions, within an approved scope.",
+              "work": [
+                "Enumerate services and validate access between network segments.",
+                "Review identity and cloud permission paths, then confirm their impact."
+              ],
+              "tools": [
+                {
+                  "name": "Nmap",
+                  "url": "https://nmap.org/book/man.html",
+                  "purpose": "Identify hosts, ports and service versions."
+                },
+                {
+                  "name": "BloodHound",
+                  "url": "https://bloodhound.specterops.io/",
+                  "purpose": "Analyze directory and cloud identity attack paths."
+                }
+              ],
+              "certification_focus": "offense:pentesting"
             }
           ],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Assesses a defined application, network or environment for exploitable weaknesses. A penetration tester combines discovery, manual validation and controlled exploitation, then gives the owner reproducible findings and remediation advice. Coverage and reporting matter as much as obtaining access.",
+          "work": [
+            "Map the in-scope attack surface and prioritize likely weaknesses.",
+            "Demonstrate impact safely, document evidence and verify remediation."
+          ],
+          "tools": [
+            {
+              "name": "Nmap",
+              "url": "https://nmap.org/book/man.html",
+              "purpose": "Discover exposed services in the agreed scope."
+            },
+            {
+              "name": "Burp Suite",
+              "url": "https://portswigger.net/burp/documentation",
+              "purpose": "Test application behavior and inspect HTTP traffic."
+            }
+          ],
+          "certification_focus": "offense:pentesting"
         },
         {
           "id": "red-team-operations",
           "name": "Red Team Operations",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Runs objective-driven adversary simulations to test whether an organization can prevent, detect and respond to a realistic intrusion. Engagements often connect several techniques over time and evaluate people and processes alongside technology. The final debrief identifies gaps that defenders can improve.",
+          "work": [
+            "Build an emulation plan from relevant threat behavior and agreed objectives.",
+            "Coordinate a controlled engagement and review detection and response with defenders."
+          ],
+          "tools": [
+            {
+              "name": "MITRE ATT&CK Navigator",
+              "url": "https://mitre-attack.github.io/attack-navigator/",
+              "purpose": "Plan and communicate the techniques to emulate."
+            },
+            {
+              "name": "BloodHound",
+              "url": "https://bloodhound.specterops.io/",
+              "purpose": "Identify identity paths relevant to the engagement."
+            }
+          ],
+          "certification_focus": "offense:red-team"
         },
         {
           "id": "vulnerability-research",
           "name": "Vulnerability Research",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Investigates how software, protocols or devices fail at a deeper technical level, including previously undocumented weaknesses. Researchers inspect implementation details, reproduce unusual behavior and determine whether a fault creates a security issue. Results may include a root-cause analysis, a minimal reproducer and a coordinated disclosure.",
+          "work": [
+            "Review code or binaries and narrow down the cause of a failure.",
+            "Build a reproducible test case and work with maintainers on a fix."
+          ],
+          "tools": [
+            {
+              "name": "Ghidra",
+              "url": "https://github.com/NationalSecurityAgency/ghidra",
+              "purpose": "Inspect compiled code and program structure."
+            },
+            {
+              "name": "WinDbg",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/",
+              "purpose": "Observe execution and analyze crashes."
+            }
+          ],
+          "certification_focus": "offense:exploitation"
         },
         {
           "id": "exploit-development",
           "name": "Exploit Development",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Develops a reliable way to demonstrate the security impact of a software flaw. The work combines debugging, program internals and an understanding of platform mitigations. It turns a crash or logic weakness into a controlled proof of impact that helps researchers and defenders assess the risk.",
+          "work": [
+            "Analyze memory corruption or logic errors and their exploitability.",
+            "Develop and test a proof of concept against the relevant mitigations."
+          ],
+          "tools": [
+            {
+              "name": "WinDbg",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/",
+              "purpose": "Inspect memory, registers and crash state."
+            },
+            {
+              "name": "Ghidra",
+              "url": "https://github.com/NationalSecurityAgency/ghidra",
+              "purpose": "Understand binary behavior and vulnerable code paths."
+            }
+          ],
+          "certification_focus": "offense:exploitation"
         },
         {
           "id": "social-engineering",
           "name": "Social Engineering",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Evaluates how an organization handles attempts to manipulate people into exposing information or taking unsafe actions. Authorized exercises can assess phishing, impersonation and reporting procedures. The useful result is improved verification, reporting and process design, with agreed boundaries for participants and data.",
+          "work": [
+            "Agree exercise scenarios, participant protections and success criteria.",
+            "Measure reporting and response, then recommend practical process improvements."
+          ],
+          "tools": [
+            {
+              "name": "Gophish",
+              "url": "https://getgophish.com/",
+              "purpose": "Run and measure an approved phishing simulation."
+            }
+          ]
+        }
+      ],
+      "work": [
+        "Plan the engagement scope and rules with the system owner.",
+        "Validate findings, explain impact and retest the fixes."
+      ],
+      "tools": [
+        {
+          "name": "Burp Suite",
+          "url": "https://portswigger.net/burp/documentation",
+          "purpose": "Inspect application requests and validate web vulnerabilities."
+        },
+        {
+          "name": "BloodHound",
+          "url": "https://bloodhound.specterops.io/",
+          "purpose": "Explore identity relationships and attack paths."
         }
       ]
     },
@@ -142,7 +278,7 @@
       "name": "Defense & Response",
       "color": "#6DAFE5",
       "icon": "shield",
-      "description": "Monitoring for threats, investigating suspicious activity, and responding to security incidents.",
+      "description": "Finds signs of compromise, investigates what happened and limits damage to the organization. Work includes monitoring, detection, threat hunting, intelligence, forensics and incident response. Teams use evidence from systems and networks to make decisions, contain threats and improve protection after an incident.",
       "related_certs": [
         "isc2-cc",
         "sscp",
@@ -296,49 +432,208 @@
           "id": "security-operations-soc",
           "name": "Security Operations (SOC)",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Operates the day-to-day monitoring and triage function, often in a security operations center. Analysts investigate alerts, distinguish malicious activity from expected behavior and escalate cases that need response. Clear handovers, useful telemetry and consistent incident records keep the operation effective.",
+          "work": [
+            "Triage alerts using endpoint, identity, network and cloud evidence.",
+            "Document decisions, escalate incidents and improve recurring noisy alerts."
+          ],
+          "tools": [
+            {
+              "name": "Microsoft Sentinel",
+              "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+              "purpose": "Investigate correlated alerts and incident timelines."
+            },
+            {
+              "name": "Microsoft Defender for Endpoint",
+              "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint",
+              "purpose": "Review endpoint activity and respond to device threats."
+            }
+          ],
+          "certification_focus": "defense:general"
         },
         {
           "id": "detection-engineering",
           "name": "Detection Engineering",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Builds and maintains the logic that turns security telemetry into actionable alerts. Detection engineers decide what evidence is needed, write and test rules, and measure coverage and false positives. Their output is a maintained detection with a clear purpose, not simply a query that matches events.",
+          "work": [
+            "Translate relevant attacker behaviors into testable detection logic.",
+            "Validate telemetry, test rules and tune them using analyst feedback."
+          ],
+          "tools": [
+            {
+              "name": "Sigma",
+              "url": "https://sigmahq.io/docs/",
+              "purpose": "Express portable log-based detection rules."
+            },
+            {
+              "name": "Microsoft Sentinel",
+              "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+              "purpose": "Develop and test analytics against collected telemetry."
+            }
+          ],
+          "certification_focus": "defense:detection"
         },
         {
           "id": "threat-hunting",
           "name": "Threat Hunting",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Searches proactively for adversary activity that existing alerts may have missed. A hunt starts with a hypothesis or a concerning observation, follows evidence across data sources and ends with a documented conclusion. A useful hunt can produce a new detection or expose a logging gap even when no intrusion is found.",
+          "work": [
+            "Form a hypothesis from threat behavior and available telemetry.",
+            "Pivot across hosts and identities, then turn findings into repeatable detections."
+          ],
+          "tools": [
+            {
+              "name": "Velociraptor",
+              "url": "https://docs.velociraptor.app/",
+              "purpose": "Query endpoint artifacts across a fleet."
+            },
+            {
+              "name": "Microsoft Sentinel",
+              "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+              "purpose": "Search and correlate logs across systems."
+            }
+          ],
+          "certification_focus": "defense:detection"
         },
         {
           "id": "threat-intelligence",
           "name": "Threat Intelligence",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Turns information about adversaries, campaigns and attack behavior into decisions that matter to an organization. Analysts assess sources, relevance and confidence, then explain what defenders or leaders should do. A useful intelligence product provides context and uncertainty alongside indicators.",
+          "work": [
+            "Collect and evaluate information against defined intelligence requirements.",
+            "Link observed activity to behaviors and communicate defensive priorities."
+          ],
+          "tools": [
+            {
+              "name": "MISP",
+              "url": "https://www.misp-project.org/",
+              "purpose": "Organize and share contextual threat indicators."
+            },
+            {
+              "name": "MITRE ATT&CK Navigator",
+              "url": "https://mitre-attack.github.io/attack-navigator/",
+              "purpose": "Map observed techniques and identify defensive gaps."
+            }
+          ],
+          "certification_focus": "defense:intel"
         },
         {
           "id": "incident-response",
           "name": "Incident Response",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Coordinates the investigation, containment and recovery from a security incident. Responders establish what is affected, stop ongoing harm and help restore trusted operations. Decisions balance evidence, operational impact and communication with system owners and other stakeholders.",
+          "work": [
+            "Scope the incident, preserve relevant evidence and contain affected assets.",
+            "Coordinate recovery and record lessons for prevention and detection."
+          ],
+          "tools": [
+            {
+              "name": "Velociraptor",
+              "url": "https://docs.velociraptor.app/",
+              "purpose": "Collect incident evidence from endpoints."
+            },
+            {
+              "name": "Microsoft Defender for Endpoint",
+              "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint",
+              "purpose": "Investigate devices and apply endpoint response actions."
+            }
+          ],
+          "certification_focus": "defense:incident"
         },
         {
           "id": "digital-forensics",
           "name": "Digital Forensics",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Reconstructs activity from digital evidence such as disk artifacts, memory, logs and network captures. Investigators preserve provenance and explain what the evidence supports, including its limits. The deliverable is a defensible timeline or analysis that can support incident response, internal investigations or legal processes.",
+          "work": [
+            "Acquire and preserve evidence with documented handling and integrity checks.",
+            "Analyze artifacts, build timelines and explain the findings and uncertainty."
+          ],
+          "tools": [
+            {
+              "name": "Volatility 3",
+              "url": "https://volatility3.readthedocs.io/en/latest/",
+              "purpose": "Examine captured memory for processes and other artifacts."
+            },
+            {
+              "name": "Wireshark",
+              "url": "https://www.wireshark.org/docs/",
+              "purpose": "Analyze captured network traffic."
+            }
+          ],
+          "certification_focus": "defense:forensics"
         },
         {
           "id": "malware-analysis",
           "name": "Malware Analysis",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Determines what suspicious software does, how it operates and which systems or data it may affect. Analysts combine static inspection with controlled behavioral analysis in an isolated environment. Results support incident scoping, detection logic and remediation, rather than relying only on a file's antivirus label.",
+          "work": [
+            "Inspect code and observe behavior in a controlled analysis environment.",
+            "Extract relevant behaviors and indicators, then describe defensive actions."
+          ],
+          "tools": [
+            {
+              "name": "Ghidra",
+              "url": "https://github.com/NationalSecurityAgency/ghidra",
+              "purpose": "Reverse engineer executable code."
+            },
+            {
+              "name": "YARA",
+              "url": "https://yara.readthedocs.io/en/stable/",
+              "purpose": "Describe file patterns for identifying related samples."
+            }
+          ],
+          "certification_focus": "defense:malware"
         },
         {
           "id": "email-security",
           "name": "Email Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects email identities and message flows against phishing, impersonation and malicious content. Work combines mail authentication, gateway policy and investigation of suspicious messages. Analysts trace headers, links and attachments and verify whether mailbox access or forwarding rules were abused.",
+          "work": [
+            "Review suspicious messages and investigate affected accounts or mail rules.",
+            "Tune authentication and filtering, and improve user reporting workflows."
+          ],
+          "tools": [
+            {
+              "name": "Microsoft Defender for Office 365",
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-about",
+              "purpose": "Investigate phishing campaigns and protect supported mail collaboration services."
+            },
+            {
+              "name": "Gophish",
+              "url": "https://getgophish.com/",
+              "purpose": "Validate phishing reporting and response through approved simulations."
+            }
+          ]
+        }
+      ],
+      "work": [
+        "Triage suspicious activity and establish its scope and business impact.",
+        "Contain incidents, preserve evidence and feed lessons into better detections."
+      ],
+      "tools": [
+        {
+          "name": "Microsoft Sentinel",
+          "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+          "purpose": "Correlate security events and investigate incidents."
+        },
+        {
+          "name": "Velociraptor",
+          "url": "https://docs.velociraptor.app/",
+          "purpose": "Collect and query endpoint evidence."
         }
       ]
     },
@@ -347,7 +642,7 @@
       "name": "Security Engineering",
       "color": "#B7A2E8",
       "icon": "gear",
-      "description": "Designing, building, and maintaining secure systems, applications, and protective controls.",
+      "description": "Builds security into systems and services throughout their lifecycle. Engineers turn requirements and threats into architecture, access controls, secure delivery pipelines and protective configurations. They work with developers and operators to make controls effective, maintainable and testable in the actual environment.",
       "related_certs": [
         "cissp",
         "ccsp",
@@ -471,37 +766,144 @@
           "id": "security-architecture",
           "name": "Security Architecture",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Designs how security controls fit together across an enterprise, platform or application. Architects examine trust boundaries, data flows, identity and failure scenarios before selecting patterns. Their work produces decisions and requirements that delivery teams can implement and review.",
+          "work": [
+            "Create threat models and assess trade-offs for proposed designs.",
+            "Define control requirements and review whether implementations meet them."
+          ],
+          "tools": [
+            {
+              "name": "OWASP Threat Dragon",
+              "url": "https://owasp.org/projects/threat-dragon",
+              "purpose": "Document threats around system components and data flows."
+            },
+            {
+              "name": "OSCAL",
+              "url": "https://pages.nist.gov/OSCAL/",
+              "purpose": "Represent control requirements and implementation information."
+            }
+          ]
         },
         {
           "id": "network-security",
           "name": "Network Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Controls how systems communicate and which traffic can cross trust boundaries. Work includes segmentation, firewall policy, secure remote access and visibility into network activity. Engineers validate that allowed flows support the business while unnecessary exposure is reduced.",
+          "work": [
+            "Design and review segmentation and firewall rules.",
+            "Investigate unexpected traffic and test whether controls enforce intended access."
+          ],
+          "tools": [
+            {
+              "name": "Wireshark",
+              "url": "https://www.wireshark.org/docs/",
+              "purpose": "Inspect packets and diagnose protocol behavior."
+            },
+            {
+              "name": "Nmap",
+              "url": "https://nmap.org/book/man.html",
+              "purpose": "Validate reachable services from an approved network position."
+            }
+          ],
+          "certification_focus": "network:general"
         },
         {
           "id": "cloud-security",
           "name": "Cloud Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects workloads, identities and data on shared cloud platforms. The work focuses on provider configuration, permissions, network exposure, logging and workload protection within the shared responsibility model. Engineers automate checks and coordinate fixes with the teams that own cloud services.",
+          "work": [
+            "Review cloud identities, exposed resources and service configurations.",
+            "Implement guardrails and logging, and validate infrastructure changes."
+          ],
+          "tools": [
+            {
+              "name": "AWS IAM Access Analyzer",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+              "purpose": "Find unintended access and evaluate IAM policies."
+            },
+            {
+              "name": "Trivy",
+              "url": "https://trivy.dev/docs/latest/guide/",
+              "purpose": "Inspect infrastructure definitions and workload images."
+            }
+          ],
+          "certification_focus": "architecture:cloud"
         },
         {
           "id": "application-api-security",
           "name": "Application & API Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Helps development teams prevent and fix security weaknesses in applications and APIs. Work spans threat modeling, secure design, source review and security testing. The focus is on repeatable fixes and development practices, including authorization and business logic that automated tools may miss.",
+          "work": [
+            "Review sensitive data flows and authorization decisions with developers.",
+            "Validate findings, support fixes and add useful checks to the delivery process."
+          ],
+          "tools": [
+            {
+              "name": "CodeQL",
+              "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning",
+              "purpose": "Identify vulnerable code patterns and data flows."
+            },
+            {
+              "name": "Burp Suite",
+              "url": "https://portswigger.net/burp/documentation",
+              "purpose": "Test application behavior and API access controls."
+            }
+          ],
+          "certification_focus": "appsec:general"
         },
         {
           "id": "product-security",
           "name": "Product Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Owns security risks across the life of a product, from early design to updates and vulnerability response. Product security teams coordinate engineering, testing and disclosure so that issues are prevented or resolved for customers. The scope may include software, cloud services, devices and their dependencies.",
+          "work": [
+            "Define product security requirements and review high-risk design changes.",
+            "Triage reported vulnerabilities and coordinate fixes and customer communication."
+          ],
+          "tools": [
+            {
+              "name": "OWASP Threat Dragon",
+              "url": "https://owasp.org/projects/threat-dragon",
+              "purpose": "Model threats to product features and trust boundaries."
+            },
+            {
+              "name": "OWASP Dependency-Track",
+              "url": "https://dependencytrack.org/",
+              "purpose": "Track vulnerable third-party components used in releases."
+            }
+          ],
+          "certification_focus": "appsec:general"
         },
         {
           "id": "devsecops",
           "name": "DevSecOps",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Integrates security work into the processes that build, test and deploy software. Engineers automate useful checks, protect build credentials and make findings easy for developers to act on. The aim is dependable delivery with timely security feedback, supported by clear ownership and sensible release policies.",
+          "work": [
+            "Add and maintain security checks in CI/CD pipelines.",
+            "Secure build permissions and secrets, and tune checks to actionable findings."
+          ],
+          "tools": [
+            {
+              "name": "CodeQL",
+              "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning",
+              "purpose": "Run source-code security analysis in development workflows."
+            },
+            {
+              "name": "Trivy",
+              "url": "https://trivy.dev/docs/latest/guide/",
+              "purpose": "Check images, dependencies and infrastructure configuration."
+            }
+          ],
+          "certification_focus": "appsec:devsecops"
         },
         {
           "id": "vulnerability-management",
@@ -511,22 +913,94 @@
               "id": "vulnerability-assessment",
               "name": "Vulnerability Assessment",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Examines a defined environment for weaknesses and reports their likely impact. Assessors validate automated findings and explain coverage, severity and limitations. Unlike a full exploitation-led engagement, the primary deliverable is an accurate assessment that owners can use to plan remediation.",
+              "work": [
+                "Select assessment coverage and perform appropriate scanning and manual checks.",
+                "Remove false positives and explain severity using asset and business context."
+              ],
+              "tools": [
+                {
+                  "name": "Tenable Nessus",
+                  "url": "https://docs.tenable.com/nessus/Content/GettingStarted.htm",
+                  "purpose": "Run vulnerability and configuration assessments."
+                },
+                {
+                  "name": "Nmap",
+                  "url": "https://nmap.org/book/man.html",
+                  "purpose": "Confirm which services are exposed in the assessment scope."
+                }
+              ],
+              "certification_focus": "assessment:vulnerability"
             }
           ],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Runs the ongoing process of discovering, prioritizing and reducing known weaknesses across an asset estate. The job combines asset context, scanning, exposure and business impact with remediation ownership. Success is verified risk reduction, rather than a growing list of scanner findings.",
+          "work": [
+            "Validate findings and prioritize exposed or business-critical assets.",
+            "Coordinate remediation, track exceptions and rescan to verify closure."
+          ],
+          "tools": [
+            {
+              "name": "Tenable Nessus",
+              "url": "https://docs.tenable.com/nessus/Content/GettingStarted.htm",
+              "purpose": "Assess supported hosts and services for vulnerabilities."
+            },
+            {
+              "name": "Trivy",
+              "url": "https://trivy.dev/docs/latest/guide/",
+              "purpose": "Identify vulnerable packages and misconfigurations in workloads."
+            }
+          ],
+          "certification_focus": "assessment:vulnerability"
         },
         {
           "id": "ai-ml-security",
           "name": "AI/ML Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Examines risks introduced by machine learning models and the applications around them. Work can include prompt injection, sensitive data leakage, unsafe tool permissions, model or data manipulation and dependency risks. Engineers evaluate the whole system and test controls against realistic misuse scenarios.",
+          "work": [
+            "Threat-model model inputs, data flows and connected tools.",
+            "Evaluate unwanted behavior and improve access, validation and monitoring controls."
+          ],
+          "tools": [
+            {
+              "name": "garak",
+              "url": "https://docs.garak.ai/garak",
+              "purpose": "Probe language models for unwanted or vulnerable behavior."
+            },
+            {
+              "name": "OWASP Threat Dragon",
+              "url": "https://owasp.org/projects/threat-dragon",
+              "purpose": "Map trust boundaries around an AI application."
+            }
+          ],
+          "certification_focus": "ai:general"
         },
         {
           "id": "software-supply-chain-security",
           "name": "Software Supply Chain Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects the software components and delivery systems that a product depends on. Teams track dependencies, build provenance and artifact integrity so that a trusted source leads to a verifiable release. Work includes responding to vulnerable libraries and reducing opportunities to tamper with the build or distribution process.",
+          "work": [
+            "Maintain component inventories and triage dependency risk.",
+            "Protect build workflows and verify signatures or provenance before release."
+          ],
+          "tools": [
+            {
+              "name": "OWASP Dependency-Track",
+              "url": "https://dependencytrack.org/",
+              "purpose": "Analyze SBOMs and component vulnerability exposure."
+            },
+            {
+              "name": "Sigstore / Cosign",
+              "url": "https://docs.sigstore.dev/",
+              "purpose": "Sign and verify software artifacts and associated attestations."
+            }
+          ],
+          "certification_focus": "appsec:devsecops"
         },
         {
           "id": "identity-data-security",
@@ -536,46 +1010,199 @@
               "id": "identity-access-management",
               "name": "Identity & Access Management",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Manages digital identities and their access throughout joining, changing roles and leaving an organization. IAM teams implement authentication, federation and access governance, and review whether users and services have appropriate privileges. Reliable provisioning and prompt removal of unnecessary access are central tasks.",
+              "work": [
+                "Automate account provisioning and deprovisioning with clear ownership.",
+                "Review roles, entitlements and access approval processes."
+              ],
+              "tools": [
+                {
+                  "name": "Microsoft Entra ID",
+                  "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+                  "purpose": "Manage identities, sign-in policies and access."
+                },
+                {
+                  "name": "Keycloak",
+                  "url": "https://www.keycloak.org/",
+                  "purpose": "Provide application federation and single sign-on."
+                }
+              ],
+              "certification_focus": "iam:general"
             },
             {
               "id": "privileged-access-management",
               "name": "Privileged Access Management",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Controls accounts and credentials that can make high-impact changes, such as administrators and service identities. Work reduces standing privileges, protects secrets and makes elevated access accountable. Teams manage approval, time limits, credential rotation and evidence of privileged activity.",
+              "work": [
+                "Identify privileged identities and reduce unnecessary permanent access.",
+                "Manage elevated access workflows and rotate sensitive credentials."
+              ],
+              "tools": [
+                {
+                  "name": "HashiCorp Vault",
+                  "url": "https://developer.hashicorp.com/vault/docs",
+                  "purpose": "Manage and rotate supported application or infrastructure secrets."
+                },
+                {
+                  "name": "Microsoft Entra ID",
+                  "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+                  "purpose": "Govern privileged identity access using the available tenant capabilities."
+                }
+              ],
+              "certification_focus": "iam:general"
             },
             {
               "id": "authentication-authorization",
               "name": "Authentication & Authorization",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Designs how a system proves an identity and decides which actions that identity may take. Authentication and authorization solve different problems: a successful sign-in must still be followed by correct access decisions. Engineers handle sessions, tokens, federation and server-side permission enforcement.",
+              "work": [
+                "Design sign-in and session flows with suitable authentication controls.",
+                "Test role and object-level permissions at every sensitive operation."
+              ],
+              "tools": [
+                {
+                  "name": "Keycloak",
+                  "url": "https://www.keycloak.org/",
+                  "purpose": "Integrate identity federation and application authentication."
+                },
+                {
+                  "name": "Burp Suite",
+                  "url": "https://portswigger.net/burp/documentation",
+                  "purpose": "Verify whether requests enforce the intended permissions."
+                }
+              ],
+              "certification_focus": "iam:general"
             },
             {
               "id": "data-security",
               "name": "Data Security",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Protects information wherever it is stored, processed or shared. Work starts with knowing which data exists and who needs it, then applies access controls, classification, encryption and retention. Engineers verify that protection follows the data across systems and workflows.",
+              "work": [
+                "Discover and classify sensitive datasets and review access paths.",
+                "Apply encryption, handling and retention controls appropriate to the data."
+              ],
+              "tools": [
+                {
+                  "name": "Microsoft Purview",
+                  "url": "https://learn.microsoft.com/en-us/purview/purview",
+                  "purpose": "Discover, classify and apply supported information protection policies."
+                },
+                {
+                  "name": "HashiCorp Vault",
+                  "url": "https://developer.hashicorp.com/vault/docs",
+                  "purpose": "Manage secrets and encryption-related services for applications."
+                }
+              ],
+              "certification_focus": "data:general"
             },
             {
               "id": "privacy-engineering",
               "name": "Privacy Engineering",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Builds privacy requirements into system design and data processing. Engineers reduce unnecessary collection, limit linkability and retention, and support user rights without breaking legitimate functionality. The work connects technical choices with the organization's defined privacy requirements and risk assessments.",
+              "work": [
+                "Map personal-data flows and identify opportunities for minimization.",
+                "Implement deletion, masking and controlled access, then validate the results."
+              ],
+              "tools": [
+                {
+                  "name": "Presidio",
+                  "url": "https://presidio.dataprivacystack.org/",
+                  "purpose": "Detect and transform supported sensitive data in processing workflows."
+                },
+                {
+                  "name": "OWASP Threat Dragon",
+                  "url": "https://owasp.org/projects/threat-dragon",
+                  "purpose": "Model privacy threats using supported modeling approaches."
+                }
+              ],
+              "certification_focus": "data:general"
             },
             {
               "id": "cryptography-key-management",
               "name": "Cryptography & Key Management",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Uses established cryptographic protocols and manages the keys and certificates they depend on. The practical work is selecting suitable implementations, protecting key access and handling rotation, expiry and recovery. A strong algorithm cannot compensate for exposed keys or a poorly managed certificate lifecycle.",
+              "work": [
+                "Review encryption and certificate use against system requirements.",
+                "Manage key access, rotation and certificate expiry with tested recovery procedures."
+              ],
+              "tools": [
+                {
+                  "name": "OpenSSL",
+                  "url": "https://docs.openssl.org/master/",
+                  "purpose": "Inspect certificates and validate supported TLS configurations."
+                },
+                {
+                  "name": "HashiCorp Vault",
+                  "url": "https://developer.hashicorp.com/vault/docs",
+                  "purpose": "Manage cryptographic keys and application secrets."
+                }
+              ]
             },
             {
               "id": "data-loss-prevention",
               "name": "Data Loss Prevention",
               "children": [],
-              "related_certs": []
+              "related_certs": [],
+              "description": "Detects and controls unwanted sharing of sensitive information through endpoints, applications or communication channels. Teams define which data needs protection and tune policies so that risky actions are blocked or reviewed without overwhelming users. Investigation and policy exceptions are part of normal operations.",
+              "work": [
+                "Translate data-handling rules into practical monitoring and prevention policies.",
+                "Investigate policy matches and tune false positives with data owners."
+              ],
+              "tools": [
+                {
+                  "name": "Microsoft Purview",
+                  "url": "https://learn.microsoft.com/en-us/purview/purview",
+                  "purpose": "Apply supported data loss prevention policies across organizational services."
+                }
+              ],
+              "certification_focus": "data:general"
             }
           ],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Connects controls over who can access a system with controls over the information inside it. The work covers identity lifecycle, privileged access, classification, encryption and handling of sensitive data. Engineers follow a person's or service's access from authentication through the actions it can perform.",
+          "work": [
+            "Review identity privileges alongside the sensitivity of accessible data.",
+            "Implement least privilege and protective handling for sensitive information."
+          ],
+          "tools": [
+            {
+              "name": "Microsoft Entra ID",
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+              "purpose": "Manage organizational identities and access controls."
+            },
+            {
+              "name": "Microsoft Purview",
+              "url": "https://learn.microsoft.com/en-us/purview/purview",
+              "purpose": "Classify and protect sensitive organizational data."
+            }
+          ]
+        }
+      ],
+      "work": [
+        "Model threats and select controls that fit the system and business needs.",
+        "Implement, automate and test controls as systems change."
+      ],
+      "tools": [
+        {
+          "name": "OWASP Threat Dragon",
+          "url": "https://owasp.org/projects/threat-dragon",
+          "purpose": "Model data flows, threats and mitigations."
+        },
+        {
+          "name": "CodeQL",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning",
+          "purpose": "Identify security issues during software development."
         }
       ]
     },
@@ -584,7 +1211,7 @@
       "name": "Governance, Risk & Compliance",
       "color": "#68C8B4",
       "icon": "scale",
-      "description": "Aligning security with organizational objectives, managing risk, and meeting relevant obligations.",
+      "description": "Directs how an organization manages cybersecurity risk, accountability and obligations. Work connects business priorities with policies, control ownership, assurance and reporting. Evidence supports decisions about what to improve, accept or fund; compliance alone does not show that every security risk is controlled.",
       "related_certs": [
         "isc2-cc",
         "cissp",
@@ -668,43 +1295,179 @@
           "id": "security-governance",
           "name": "Security Governance",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Establishes who makes security decisions and how those decisions support organizational goals. Governance work defines accountability, policy direction and reporting so that leaders can oversee risk and performance. Practitioners connect security initiatives with owners, funding and measurable outcomes.",
+          "work": [
+            "Define security roles, decision rights and policy ownership.",
+            "Report meaningful risk and control performance to leadership."
+          ],
+          "tools": [
+            {
+              "name": "ServiceNow IRM",
+              "url": "https://www.servicenow.com/products/integrated-risk-management.html",
+              "purpose": "Coordinate governance, risk and control workflows."
+            },
+            {
+              "name": "eramba",
+              "url": "https://www.eramba.org/",
+              "purpose": "Maintain policies, controls and program evidence."
+            }
+          ],
+          "certification_focus": "grc:general"
         },
         {
           "id": "cyber-risk-management",
           "name": "Cyber Risk Management",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Assesses how cyber events could affect business objectives and helps owners choose a response. Practitioners describe scenarios, evaluate likelihood and impact, and track treatment or acceptance. A useful risk assessment makes assumptions and uncertainty visible instead of relying on a severity label alone.",
+          "work": [
+            "Develop business-relevant risk scenarios with system and process owners.",
+            "Evaluate treatment options and record ownership, acceptance and review dates."
+          ],
+          "tools": [
+            {
+              "name": "eramba",
+              "url": "https://www.eramba.org/",
+              "purpose": "Maintain risk assessments and treatment plans."
+            },
+            {
+              "name": "ServiceNow IRM",
+              "url": "https://www.servicenow.com/products/integrated-risk-management.html",
+              "purpose": "Track risk ownership and enterprise remediation workflows."
+            }
+          ],
+          "certification_focus": "grc:governance"
         },
         {
           "id": "security-compliance",
           "name": "Security Compliance",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Demonstrates how security practices meet an organization's applicable requirements and commitments. Work translates obligations into controls, collects evidence and manages gaps and exceptions. Practitioners coordinate with control owners so that compliance remains an ongoing process rather than a one-time document exercise.",
+          "work": [
+            "Map requirements to control owners and usable evidence.",
+            "Review gaps and exceptions, then track corrective actions."
+          ],
+          "tools": [
+            {
+              "name": "OSCAL",
+              "url": "https://pages.nist.gov/OSCAL/",
+              "purpose": "Structure control catalogs, implementations and assessment information."
+            },
+            {
+              "name": "eramba",
+              "url": "https://www.eramba.org/",
+              "purpose": "Manage requirement mappings and compliance evidence."
+            }
+          ],
+          "certification_focus": "grc:governance"
         },
         {
           "id": "security-audit-assurance",
           "name": "Security Audit & Assurance",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Independently evaluates whether controls are designed appropriately and operating as intended. Auditors define criteria, test evidence and explain findings with a clear basis. Assurance gives stakeholders confidence about a defined scope while making exclusions and limitations explicit.",
+          "work": [
+            "Plan a risk-based review and test control design and operation.",
+            "Document evidence, communicate findings and follow up corrective actions."
+          ],
+          "tools": [
+            {
+              "name": "OSCAL",
+              "url": "https://pages.nist.gov/OSCAL/",
+              "purpose": "Exchange structured assessment and control information."
+            },
+            {
+              "name": "OpenSCAP",
+              "url": "https://www.open-scap.org/tools/openscap-base/",
+              "purpose": "Collect technical evidence against supported configuration policies."
+            }
+          ],
+          "certification_focus": "grc:governance"
         },
         {
           "id": "third-party-risk",
           "name": "Third-Party Risk",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Assesses the security risk of relying on suppliers, service providers and other external parties. Practitioners examine access, data handling, critical dependencies and assurance evidence across onboarding and ongoing reviews. Contract requirements, remediation and exit planning help manage risks that remain outside direct control.",
+          "work": [
+            "Tier suppliers by criticality, data access and service dependencies.",
+            "Review evidence and track contractual controls, issues and reassessments."
+          ],
+          "tools": [
+            {
+              "name": "ServiceNow IRM",
+              "url": "https://www.servicenow.com/products/integrated-risk-management.html",
+              "purpose": "Coordinate supported third-party and enterprise risk workflows."
+            },
+            {
+              "name": "eramba",
+              "url": "https://www.eramba.org/",
+              "purpose": "Record third-party risks and related controls."
+            }
+          ],
+          "certification_focus": "grc:governance"
         },
         {
           "id": "security-policy-controls",
           "name": "Security Policy & Controls",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Turns security expectations into clear policies, standards and implementable controls. Practitioners work with technical and business owners to define what must happen, who is accountable and how exceptions are handled. Controls need evidence of operation and a practical review cycle.",
+          "work": [
+            "Write policies and standards with clear ownership and exceptions.",
+            "Map controls to implementation evidence and review them when systems change."
+          ],
+          "tools": [
+            {
+              "name": "OSCAL",
+              "url": "https://pages.nist.gov/OSCAL/",
+              "purpose": "Represent control definitions and implementation information."
+            },
+            {
+              "name": "eramba",
+              "url": "https://www.eramba.org/",
+              "purpose": "Maintain policy versions, controls and review activity."
+            }
+          ],
+          "certification_focus": "grc:governance"
         },
         {
           "id": "business-continuity",
           "name": "Business Continuity",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Plans how critical business services will continue during disruption, including cyber incidents. Work covers people, suppliers, facilities and technology dependencies, with priorities based on business impact. Exercising alternative processes and communication is as important as restoring IT systems.",
+          "work": [
+            "Run business impact analysis and agree service recovery priorities.",
+            "Exercise continuity plans and close gaps found in realistic scenarios."
+          ],
+          "tools": [
+            {
+              "name": "ServiceNow Business Continuity Management",
+              "url": "https://www.servicenow.com/products/business-continuity-management.html",
+              "purpose": "Coordinate business impact analysis, continuity plans and exercises."
+            }
+          ]
+        }
+      ],
+      "work": [
+        "Define responsibilities and maintain a risk and control program.",
+        "Assess evidence, report gaps and track decisions and remediation."
+      ],
+      "tools": [
+        {
+          "name": "eramba",
+          "url": "https://www.eramba.org/",
+          "purpose": "Maintain risks, policies, controls and compliance activities."
+        },
+        {
+          "name": "ServiceNow IRM",
+          "url": "https://www.servicenow.com/products/integrated-risk-management.html",
+          "purpose": "Coordinate enterprise risk and assurance workflows."
         }
       ]
     },
@@ -713,7 +1476,7 @@
       "name": "Systems & Infrastructure",
       "color": "#DCB866",
       "icon": "server",
-      "description": "Protecting the devices, operational technology, and infrastructure that systems rely on.",
+      "description": "Secures the devices and infrastructure on which applications and business processes depend. The work includes operating systems, endpoints, mobile devices, industrial and embedded equipment, and recovery capability. Practitioners balance hardening and visibility with reliability, physical constraints and operational needs.",
       "related_certs": [
         "ccsp",
         "sscp",
@@ -784,43 +1547,175 @@
           "id": "endpoint-security",
           "name": "Endpoint Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects workstations and servers against compromise and unauthorized changes. Engineers manage hardening, patching, endpoint protection and device telemetry, while responders investigate affected machines. Good coverage depends on healthy agents, sensible policy and visibility into unmanaged devices.",
+          "work": [
+            "Maintain endpoint policies and review protection coverage and health.",
+            "Investigate device threats and coordinate containment or remediation."
+          ],
+          "tools": [
+            {
+              "name": "Microsoft Defender for Endpoint",
+              "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint",
+              "purpose": "Monitor supported endpoints and perform response actions."
+            },
+            {
+              "name": "OpenSCAP",
+              "url": "https://www.open-scap.org/tools/openscap-base/",
+              "purpose": "Assess operating-system configuration against supported policies."
+            }
+          ]
         },
         {
           "id": "mobile-security",
           "name": "Mobile Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects mobile devices and the applications and data they handle. Work includes application storage, permissions, authentication, network communication and device management controls. Testing must consider platform behavior and the risk of lost, unmanaged or compromised devices.",
+          "work": [
+            "Review application permissions, sensitive storage and communication.",
+            "Validate mobile controls and investigate exposure in the relevant device context."
+          ],
+          "tools": [
+            {
+              "name": "MobSF",
+              "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+              "purpose": "Perform supported static and dynamic mobile application analysis."
+            },
+            {
+              "name": "Burp Suite",
+              "url": "https://portswigger.net/burp/documentation",
+              "purpose": "Inspect mobile application HTTP traffic in an approved test setup."
+            }
+          ]
         },
         {
           "id": "ot-ics-security",
           "name": "OT / ICS Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Protects industrial control environments that interact with physical processes. Engineers prioritize safe and reliable operation while managing segmentation, remote access, asset visibility and change constraints. Work is coordinated with operations and engineering teams because routine IT security actions can disrupt a process.",
+          "work": [
+            "Map operational assets and approved communication paths with plant teams.",
+            "Review remote access and segmentation, and plan changes around safety and uptime."
+          ],
+          "tools": [
+            {
+              "name": "Wireshark",
+              "url": "https://www.wireshark.org/docs/",
+              "purpose": "Inspect approved captures of industrial network traffic."
+            },
+            {
+              "name": "MITRE ATT&CK Navigator",
+              "url": "https://mitre-attack.github.io/attack-navigator/",
+              "purpose": "Map relevant adversary behaviors using the ATT&CK for ICS knowledge base."
+            }
+          ],
+          "certification_focus": "architecture:ics"
         },
         {
           "id": "iot-embedded-security",
           "name": "IoT & Embedded Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Secures connected devices across firmware, hardware interfaces, local networks and backend services. Engineers examine provisioning, update integrity, exposed interfaces and device credentials, often under memory or processing constraints. Work follows the complete device lifecycle, including support and end-of-life handling.",
+          "work": [
+            "Review firmware, device interfaces and communication with backend services.",
+            "Validate secure updates, identity provisioning and handling of device secrets."
+          ],
+          "tools": [
+            {
+              "name": "Binwalk",
+              "url": "https://github.com/ReFirmLabs/binwalk",
+              "purpose": "Inspect firmware images and identify embedded components."
+            },
+            {
+              "name": "OpenOCD",
+              "url": "https://openocd.org/doc/html/",
+              "purpose": "Debug supported embedded targets through hardware interfaces."
+            }
+          ],
+          "certification_focus": "architecture:ics"
         },
         {
           "id": "hardware-firmware-security",
           "name": "Hardware & Firmware Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Examines the trust and protection of hardware components and the low-level code that starts or controls them. Work can include boot chains, firmware updates, debug access and storage of secrets. Engineers need knowledge of device architecture and physical interfaces alongside software analysis.",
+          "work": [
+            "Review boot and update trust boundaries and available debug interfaces.",
+            "Analyze firmware behavior and verify protection of sensitive material."
+          ],
+          "tools": [
+            {
+              "name": "OpenOCD",
+              "url": "https://openocd.org/doc/html/",
+              "purpose": "Inspect and debug supported processors via hardware adapters."
+            },
+            {
+              "name": "Ghidra",
+              "url": "https://github.com/NationalSecurityAgency/ghidra",
+              "purpose": "Reverse engineer firmware code and understand low-level behavior."
+            }
+          ]
         },
         {
           "id": "infrastructure-security",
           "name": "Infrastructure Security",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Hardens the shared systems that run services, including servers, virtualization, containers and management planes. Engineers reduce unnecessary privileges and exposure, maintain secure configurations and make changes repeatable. Visibility and reliable administration are essential because a weak management layer can affect many workloads.",
+          "work": [
+            "Maintain secure baselines for hosts and shared platforms.",
+            "Automate configuration changes and validate access to management services."
+          ],
+          "tools": [
+            {
+              "name": "Ansible",
+              "url": "https://docs.ansible.com/",
+              "purpose": "Apply and maintain repeatable system configurations."
+            },
+            {
+              "name": "OpenSCAP",
+              "url": "https://www.open-scap.org/tools/openscap-base/",
+              "purpose": "Check supported systems against defined security baselines."
+            }
+          ]
         },
         {
           "id": "disaster-recovery",
           "name": "Disaster Recovery",
           "children": [],
-          "related_certs": []
+          "related_certs": [],
+          "description": "Restores IT services and data after a serious failure or cyber incident. Engineers design backups, recovery environments and restoration procedures around agreed recovery time and data-loss objectives. A backup is useful only when it can be restored to a trustworthy, working service.",
+          "work": [
+            "Design protected backups and recovery procedures for critical dependencies.",
+            "Test restoration and validate service integrity against recovery objectives."
+          ],
+          "tools": [
+            {
+              "name": "Veeam Data Platform",
+              "url": "https://www.veeam.com/products/veeam-data-platform",
+              "purpose": "Manage supported backups and test or perform workload recovery."
+            }
+          ]
+        }
+      ],
+      "work": [
+        "Maintain secure configurations and reduce unnecessary services and privileges.",
+        "Validate device protections and test recovery of critical infrastructure."
+      ],
+      "tools": [
+        {
+          "name": "Ansible",
+          "url": "https://docs.ansible.com/",
+          "purpose": "Apply repeatable infrastructure configurations."
+        },
+        {
+          "name": "OpenSCAP",
+          "url": "https://www.open-scap.org/tools/openscap-base/",
+          "purpose": "Assess supported systems against configuration policies."
         }
       ]
     }
@@ -829,13 +1724,42 @@
     {
       "id": "purple-teaming",
       "name": "Purple Teaming",
-      "description": "A collaborative practice connecting offensive and defensive teams to improve detection and response.",
+      "description": "Brings offensive and defensive practitioners together to improve security through shared testing and feedback. Teams agree a relevant attacker behavior, execute a controlled test, observe the evidence and improve detection or response. It is a collaborative way of working, rather than a separate side that replaces either team.",
       "connects": [
         "offensive",
         "defense"
       ],
-      "related_certs": []
+      "related_certs": [],
+      "work": [
+        "Plan an emulation exercise with clear defensive objectives.",
+        "Compare expected and observed telemetry, tune controls and retest gaps."
+      ],
+      "tools": [
+        {
+          "name": "Atomic Red Team",
+          "url": "https://www.atomicredteam.io/",
+          "purpose": "Run focused technique tests in an approved environment."
+        },
+        {
+          "name": "MITRE ATT&CK Navigator",
+          "url": "https://mitre-attack.github.io/attack-navigator/",
+          "purpose": "Map and communicate technique coverage across the exercise."
+        }
+      ]
     }
-  ]
+  ],
+  "content_review": {
+    "checked_at": "2026-11-30",
+    "scope": "Practical editorial descriptions, representative work and tool examples. Tools are examples, not a required stack or endorsement.",
+    "framework_sources": [
+      {
+        "name": "NIST NICE Framework",
+        "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"
+      },
+      {
+        "name": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      }
+    ]
+  }
 }
-
