@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
 import {convertCents, priceCents, summarizeBudget, restorePreferences} from '../cert-model.js';
 const catalog = JSON.parse(await readFile(new URL('../certifications.json', import.meta.url)));
 const c = (id, usd, extra = {}) => ({id, availability:'active', price:{usd,status:'verified',...extra}});
@@ -61,4 +62,25 @@ test('reported classification and factual regressions remain corrected',()=>{
  assert.equal(get('certmap-a-plus').price.quantity,2);
  assert.equal(get('certmap-pcnse').availability,'retired');
  assert.equal(get('certmap-apisec-casa').facts.duration.value,'Two hours; 100 questions');
+});
+
+test('credential images fall back safely when absent or invalid', async () => {
+ const source = await readFile(new URL('../certifications.js', import.meta.url), 'utf8');
+ const functionSource = name => source.slice(source.indexOf(`function ${name}(`), source.indexOf('\nfunction ', source.indexOf(`function ${name}(`) + 1));
+ const context = vm.createContext({URL, location:{href:'https://example.test/certifications.html'},
+  fallback: cert => ({fallback:cert.id}),
+  make: () => ({addEventListener(){}})});
+ vm.runInContext(functionSource('safeURL') + '\n' + functionSource('imageElement'), context);
+ for (const value of [undefined,null,'','  ',{},7,'javascript:alert(1)']) {
+  assert.equal(context.safeURL(value),null);
+  assert.equal(context.imageElement({url:value},'icon',{id:'missing'}).fallback,'missing');
+ }
+ assert.equal(context.imageElement(undefined,'icon',{id:'missing'}).fallback,'missing');
+ assert.equal(context.imageElement(null,'icon',{id:'missing'}).fallback,'missing');
+ for (const cert of catalog.certifications) {
+  const image = cert.image?.kind === 'preview' ? cert.provider_image : cert.image || cert.provider_image;
+  assert.doesNotThrow(()=>context.imageElement(image,'icon',cert),cert.id);
+ }
+ const image=context.imageElement({url:'https://example.test/logo.png'},'icon',{provider:'Issuer'});
+ assert.equal(image.src,'https://example.test/logo.png');
 });

@@ -20,6 +20,7 @@ const fields = ['search', 'domain', 'focus', 'provider', 'level', 'availability'
 const byId = id => certs.find(cert => cert.id === id);
 const acronym = cert => cert.abbreviation || cert.name;
 function safeURL(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
   try { const url = new URL(value, location.href); return /^https?:$/.test(url.protocol) ? url.href : null; }
   catch { return null; }
 }
