@@ -1,7 +1,7 @@
 /* Monetary values are handled in cents; SAR conversion uses SAMA's USD peg.
    https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx */
 export const USD_TO_SAR = 3.75;
-export const CURRENCIES = ['USD', 'SAR'];
+export const CURRENCIES = ['SAR', 'USD'];
 export function convertCents(usdCents, currency = 'USD') {
   if (!CURRENCIES.includes(currency)) throw new RangeError('Unsupported currency');
   if (!Number.isSafeInteger(usdCents) || usdCents < 0) throw new RangeError('Invalid amount');
@@ -37,12 +37,12 @@ export function summarizeBudget(certs, ids, currency = 'USD', includeEstimates =
   };
 }
 export function restorePreferences(raw) {
-  const defaults = {currency: 'USD', selected: [], includeEstimates: false};
+  const defaults = {currency: 'SAR', selected: [], includeEstimates: false};
   try {
     const value = JSON.parse(raw);
     if (!value || typeof value !== 'object') return defaults;
     return {
-      currency: CURRENCIES.includes(value.currency) ? value.currency : 'USD',
+      currency: CURRENCIES.includes(value.currency) ? value.currency : defaults.currency,
       selected: Array.isArray(value.selected) ? [...new Set(value.selected.filter(id => typeof id === 'string'))].slice(0, 600) : [],
       includeEstimates: value.includeEstimates === true
     };

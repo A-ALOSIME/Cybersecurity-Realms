@@ -1,4 +1,4 @@
-import {CURRENCIES, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261129-c1';
+import {CURRENCIES, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-sar1';
 const $ = selector => document.querySelector(selector);
 const make = (tag, className, text) => {
   const element = document.createElement(tag);

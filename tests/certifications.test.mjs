@@ -29,8 +29,11 @@ test('all required exams count, duplicate selections do not, and line rounding m
  assert.equal(result.totalCents,result.entries.reduce((n,e)=>n+(e.cents??0),0));
 });
 test('preferences survive malformed data and allow only supported currencies',()=>{
- assert.deepEqual(restorePreferences('oops'),{currency:'USD',selected:[],includeEstimates:false});
- assert.deepEqual(restorePreferences('{"currency":"EUR","selected":["a","a",7],"includeEstimates":true}'),{currency:'USD',selected:['a'],includeEstimates:true});
+ assert.deepEqual(restorePreferences(null),{currency:'SAR',selected:[],includeEstimates:false});
+ assert.deepEqual(restorePreferences('oops'),{currency:'SAR',selected:[],includeEstimates:false});
+ assert.deepEqual(restorePreferences('{"currency":"EUR","selected":["a","a",7],"includeEstimates":true}'),{currency:'SAR',selected:['a'],includeEstimates:true});
+ assert.equal(restorePreferences('{"currency":"USD"}').currency,'USD');
+ assert.equal(restorePreferences('{"currency":"SAR"}').currency,'SAR');
 });
 test('every catalog record has a valid unique position and field provenance',()=>{
  assert.equal(new Set(catalog.roadmap_categories.map(x=>x.id)).size,catalog.roadmap_categories.length);
