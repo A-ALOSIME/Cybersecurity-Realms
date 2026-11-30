@@ -30184,10 +30184,6 @@
       "full_name": "Security Assessment and Testing",
       "subcategories": [
         {
-          "id": "general",
-          "name": "Assurance"
-        },
-        {
           "id": "vulnerability",
           "name": "Vulnerability Management"
         }

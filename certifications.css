@@ -2,7 +2,7 @@
 .cert-intro{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin:0 0 14px}
 .cert-intro p{margin:0}.catalog-count{color:var(--muted);font-size:.8rem;margin:14px 0}
 .roadmap-controls{flex-wrap:wrap}.roadmap-search input{width:250px}.currency-control select{height:44px;background:#1b1b1b;color:var(--text);border:1px solid #414141;border-radius:4px;font:inherit;font-size:.85rem;padding:0 10px}
-.roadmap-grid{min-width:1820px;grid-template-columns:72px repeat(var(--roadmap-columns,25),minmax(66px,1fr));grid-template-rows:48px 40px repeat(var(--roadmap-rows,9),36px)}
+.roadmap-grid{min-width:1820px;grid-template-columns:72px repeat(var(--roadmap-columns,24),minmax(66px,1fr));grid-template-rows:48px 40px repeat(var(--roadmap-rows,9),36px)}
 .roadmap-category{font-size:.78rem;color:#c3c6ca;font-weight:500;background:#1d1d1d;border-color:#363636;border-radius:3px}
 .roadmap-subcategory{font-size:.72rem;color:#a7adb4}
 .roadmap-slot{position:relative;border-radius:3px}.roadmap-chip{padding:3px 21px 3px 4px;text-align:left;font-size:.72rem;line-height:1.25;border-radius:2px}

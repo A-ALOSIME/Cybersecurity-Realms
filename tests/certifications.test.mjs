@@ -37,7 +37,7 @@ test('preferences survive malformed data and allow only supported currencies',()
 });
 test('every catalog record has a valid unique position and field provenance',()=>{
  assert.equal(new Set(catalog.roadmap_categories.map(x=>x.id)).size,catalog.roadmap_categories.length);
- assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),25);
+ assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),24);
  const all=catalog.certifications;
  assert.equal(all.length,493);assert.equal(new Set(all.map(c=>c.id)).size,493);
  for(const c of all){
@@ -239,6 +239,9 @@ test('all current cert/map IDs are covered once with source order and clear mult
  }
  for(const cat of catalog.roadmap_categories.filter(c=>c.subcategories.length>1))
   for(const sub of cat.subcategories)assert.ok(sub.name.trim(),cat.id+':'+sub.id);
+ for(const cat of catalog.roadmap_categories)for(const sub of cat.subcategories){
+  assert.ok(catalog.certifications.some(c=>c.roadmap_categories.includes(cat.id)&&c.roadmap_subcategories[cat.id]===sub.id),`Empty focus track: ${cat.id}:${sub.id}`);
+ }
 });
 
 test('new users start at Beginner and level ties retain cert/map matrix priority',()=>{

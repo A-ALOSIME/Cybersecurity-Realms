@@ -61,3 +61,7 @@ Primary shared pricing source: [GIAC pricing](https://www.giac.org/pricing). PMP
 ## Validation
 
 All 18 automated checks pass, including reference ID parity, unique source positions, labels on all multi-track sections, all 493 detail renderers, source-priority ordering, Beginner-first defaults, explicit URL overrides, price sorting and budget exclusions. Interactive browser checks passed for the initial Beginner-first value in Matrix and List, all 493 visible entries without filters, corrected subheadings, the reference-priority option, PMPA pricing and practical exam details, and explicit GAIPT presale / CAIPM beta states. Explicit sort URLs continue to override the default.
+
+## Empty-track correction
+
+Removed the unused Assurance focus under Assessment & Testing after confirming it had zero assigned credentials. Vulnerability Management retains its three entries. The matrix now has 24 populated focus columns, while preserving empty cells within its learning-level bands. The catalog still contains all 493 source records. A regression check now requires every configured focus to contain at least one credential.
