@@ -7,3 +7,7 @@
 - **Learning level:** An editorial guide to difficulty, not an issuer ranking or an experience requirement.
 - **Confirmed price:** A dated issuer-sourced price eligible for the planning subtotal. It can cover only part of a qualification; required extras are identified separately. Reference and unavailable prices are excluded from confirmed-price sorting.
 - **Matrix sorting:** Name and price order credentials within their existing focus and level. Level sorting changes the band order. The matrix preserves its category columns and empty cells.
+
+- **Default catalog order:** Beginner to Expert, with source matrix priority within a level. Explicit sort choices in a URL take precedence.
+- **Reference matrix priority:** cert/map’s descending editorial weight, then its source acronym. This preserves a comparison order without overriding reviewed local placements or facts.
+- **Reference coverage:** All source IDs in the pinned 30 November 2026 cert/map snapshot; this is not a promise of worldwide completeness or automatic future synchronization.

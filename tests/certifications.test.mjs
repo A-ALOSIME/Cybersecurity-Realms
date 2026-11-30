@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {convertCents, formatMoney, priceCents, summarizeBudget, restorePreferences, SORT_MODES, sortCredentials, matrixLevels} from '../cert-model.js';
+import {convertCents, formatMoney, priceCents, summarizeBudget, restorePreferences, DEFAULT_SORT, SORT_MODES, sortCredentials, matrixLevels} from '../cert-model.js';
 const catalog = JSON.parse(await readFile(new URL('../certifications.json', import.meta.url)));
 const c = (id, usd, extra = {}) => ({id, availability:'active', price:{usd,status:'verified',...extra}});
 test('USD and SAR conversion uses cents and rejects other currencies', () => {
@@ -39,7 +39,7 @@ test('every catalog record has a valid unique position and field provenance',()=
  assert.equal(new Set(catalog.roadmap_categories.map(x=>x.id)).size,catalog.roadmap_categories.length);
  assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),25);
  const all=catalog.certifications;
- assert.equal(all.length,478);assert.equal(new Set(all.map(c=>c.id)).size,478);
+ assert.equal(all.length,493);assert.equal(new Set(all.map(c=>c.id)).size,493);
  for(const c of all){
   assert.ok(c.url.startsWith('https://'));
   assert.ok(c.audit.checked_at);assert.ok(c.price.status);
@@ -56,7 +56,7 @@ test('every catalog record has a valid unique position and field provenance',()=
 
 test('practical examinations are not inferred as multiple choice from a negated sentence',()=>{
  const practical=catalog.certifications.filter(c=>['Hack The Box','TCM Security'].includes(c.provider));
- assert.equal(practical.length,20);
+ assert.equal(practical.length,21);
  for(const c of practical){
   assert.match(c.facts.format.value,/Practical/ ,c.id);
   assert.doesNotMatch(c.facts.format.value,/multiple.choice/i,c.id);
@@ -92,7 +92,7 @@ test('real catalog budgets include every required exam and expose partial qualif
  assert.equal(priceCents(get('RHCE'),true),null);
 });
 
-test('all 478 credential detail bodies render without missing-data exceptions',async()=>{
+test('all 493 credential detail bodies render without missing-data exceptions',async()=>{
  // A small DOM adapter tests the production data-to-detail renderer, not browser layout.
  class Element {
   constructor(tag){this.tagName=tag;this.children=[];this.textContent='';this.attributes={};}
@@ -175,7 +175,7 @@ test('sorting supports six directions and keeps unconfirmed prices last',()=>{
  assert.equal(input[0].id,'z','sorting must not mutate the catalog');
  assert.deepEqual(matrixLevels('level-asc'),['Beginner','Intermediate','Advanced','Expert',null]);
  assert.deepEqual(matrixLevels('level-desc'),['Expert','Advanced','Intermediate','Beginner',null]);
- for(const mode of SORT_MODES) assert.equal(sortCredentials(catalog.certifications,mode).length,478);
+ for(const mode of SORT_MODES) assert.equal(sortCredentials(catalog.certifications,mode).length,493);
 });
 
 test('matrix uses the chosen sort within each focus and preserves level bands and empty slots',async()=>{
@@ -213,16 +213,55 @@ test('sort URL round trip preserves search, focus, view and an open credential',
  controls['#cert-sort']={value:'name-asc'};
  const location={href:'https://example.test/certifications.html?q=AI&focus=ai%3Ageneral&level=Advanced&sort=price-desc&view=matrix&cert=example'};
  Object.defineProperty(location,'search',{get(){return new URL(location.href).search;}});
- const context=vm.createContext({URL,URLSearchParams,SORT_MODES,fields,location,$:id=>controls[id],history:{replaceState(a,b,url){location.href=String(url);}}});
+ const context=vm.createContext({URL,URLSearchParams,SORT_MODES,DEFAULT_SORT,fields,location,$:id=>controls[id],history:{replaceState(a,b,url){location.href=String(url);}}});
  for(const name of ['readFilters','writeFilters']){
   const start=source.indexOf(`function ${name}(`),end=source.indexOf('\nfunction ',start+1);
   vm.runInContext(source.slice(start,end),context);
  }
  context.readFilters();assert.equal(controls['#cert-sort'].value,'price-desc');assert.equal(controls['#focus'].value,'ai:general');
- controls['#cert-sort'].value='level-asc';context.writeFilters();
+ controls['#cert-sort'].value='level-desc';context.writeFilters();
  const params=new URL(location.href).searchParams;
- assert.equal(params.get('sort'),'level-asc');assert.equal(params.get('q'),'AI');assert.equal(params.get('focus'),'ai:general');
+ assert.equal(params.get('sort'),'level-desc');assert.equal(params.get('q'),'AI');assert.equal(params.get('focus'),'ai:general');
  assert.equal(params.get('view'),'matrix');assert.equal(params.get('cert'),'example');
- location.href='https://example.test/certifications.html?sort=invalid';context.readFilters();assert.equal(controls['#cert-sort'].value,'name-asc');
+ location.href='https://example.test/certifications.html?sort=invalid';context.readFilters();assert.equal(controls['#cert-sort'].value,'level-asc');
  context.writeFilters();assert.equal(new URL(location.href).searchParams.has('sort'),false);
+});
+
+test('all current cert/map IDs are covered once with source order and clear multi-track labels',async()=>{
+ const snapshot=JSON.parse(await readFile(new URL('../docs/certmap-reference-2026-11-30.json',import.meta.url)));
+ const ids=catalog.certifications.map(c=>c.source_id);
+ assert.equal(ids.length,snapshot.count);assert.equal(new Set(ids).size,snapshot.count);
+ assert.deepEqual([...ids].sort(),[...snapshot.ordered_source_ids].sort());
+ for(const cert of catalog.certifications){
+  assert.equal(snapshot.ordered_source_ids[cert.source_order],cert.source_id);
+  assert.equal(typeof cert.source_weight,'number');assert.ok(Number.isFinite(cert.source_weight));
+  assert.ok(cert.source_domain);assert.ok(cert.source_acronym);
+ }
+ for(const cat of catalog.roadmap_categories.filter(c=>c.subcategories.length>1))
+  for(const sub of cat.subcategories)assert.ok(sub.name.trim(),cat.id+':'+sub.id);
+});
+
+test('new users start at Beginner and level ties retain cert/map matrix priority',()=>{
+ const input=[
+  {id:'alphabetic',name:'Alpha',level:'Beginner',source_weight:1,source_acronym:'Alpha'},
+  {id:'important',name:'Zulu',level:'Beginner',source_weight:9,source_acronym:'Zulu'},
+  {id:'senior',name:'Expert',level:'Expert',source_weight:10,source_acronym:'Expert'}
+ ];
+ assert.equal(DEFAULT_SORT,'level-asc');
+ assert.equal(matrixLevels()[0],'Beginner');
+ assert.deepEqual(sortCredentials(input).map(c=>c.id),['important','alphabetic','senior']);
+ assert.deepEqual(sortCredentials(input,'reference').map(c=>c.id),['senior','important','alphabetic']);
+ assert.deepEqual(sortCredentials(input,'name-asc').map(c=>c.id),['alphabetic','senior','important']);
+ assert.equal(matrixLevels('reference')[0],'Expert');
+});
+
+test('new entries keep presale, beta, missing prices and package requirements explicit',()=>{
+ const get=id=>catalog.certifications.find(c=>c.source_id===id);
+ for(const id of ['ggrcl','gaipt']){assert.equal(get(id).availability,'presale');assert.equal(priceCents(get(id),true),null);}
+ assert.equal(get('caipm').availability,'beta');assert.equal(priceCents(get('caipm'),true),null);
+ assert.match(get('caipm').price.note,/application fee is not the exam/);
+ assert.equal(get('gpyc').price.status,'reference');assert.equal(priceCents(get('gpyc')),null);
+ assert.equal(priceCents(get('pmpa')),24900);assert.match(get('pmpa').facts.format.value,/Practical/);
+ assert.equal(get('eais').price.incomplete,true);assert.equal(get('eeda').price.incomplete,true);
+ assert.equal(get('gced').price.status,'verified');
 });

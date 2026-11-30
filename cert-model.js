@@ -2,22 +2,28 @@
    https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx */
 export const USD_TO_SAR = 3.75;
 export const CURRENCIES = ['SAR', 'USD'];
-export const SORT_MODES = ['name-asc', 'name-desc', 'level-asc', 'level-desc', 'price-asc', 'price-desc'];
+export const SORT_MODES = ['name-asc', 'name-desc', 'level-asc', 'level-desc', 'price-asc', 'price-desc', 'reference'];
+export const DEFAULT_SORT = 'level-asc';
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
-export function matrixLevels(sort) {
+export function matrixLevels(sort = DEFAULT_SORT) {
   return [...(sort === 'level-asc' ? LEVELS : [...LEVELS].reverse()), null];
 }
-export function sortCredentials(certs, sort = 'name-asc') {
+export function sortCredentials(certs, sort = DEFAULT_SORT) {
   const nameOrder = (a, b) => (a.abbreviation || a.name).localeCompare(b.abbreviation || b.name, 'en', {numeric:true, sensitivity:'base'}) || a.id.localeCompare(b.id);
+  // cert/map prioritizes matrix entries by weight, then its source acronym.
+  const referenceOrder = (a, b) => (b.source_weight ?? 0) - (a.source_weight ?? 0)
+    || (a.source_acronym || a.abbreviation || a.name).localeCompare(b.source_acronym || b.abbreviation || b.name)
+    || nameOrder(a, b);
   const descending = sort.endsWith('-desc');
   return [...certs].sort((a, b) => {
+    if (sort === 'reference') return referenceOrder(a, b);
     if (sort.startsWith('price-') || sort.startsWith('level-')) {
       const price = sort.startsWith('price-');
       const av = price ? priceCents(a) : LEVELS.includes(a.level) ? LEVELS.indexOf(a.level) : null;
       const bv = price ? priceCents(b) : LEVELS.includes(b.level) ? LEVELS.indexOf(b.level) : null;
       // Missing and reference prices remain last in either direction.
       if (av === null || bv === null) return av === bv ? nameOrder(a, b) : av === null ? 1 : -1;
-      return (av - bv) * (descending ? -1 : 1) || nameOrder(a, b);
+      return (av - bv) * (descending ? -1 : 1) || (price ? nameOrder(a, b) : referenceOrder(a, b));
     }
     return nameOrder(a, b) * (descending ? -1 : 1);
   });

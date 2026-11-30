@@ -1,4 +1,4 @@
-import {CURRENCIES, SORT_MODES, matrixLevels, sortCredentials, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-focus1';
+import {CURRENCIES, SORT_MODES, DEFAULT_SORT, matrixLevels, sortCredentials, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-parity1';
 const $ = selector => document.querySelector(selector);
 const make = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -44,7 +44,7 @@ function focusNames(cert) {
 }
 function readFilters() {
   const params = new URLSearchParams(location.search);
-  $('#cert-sort').value = SORT_MODES.includes(params.get('sort')) ? params.get('sort') : 'name-asc';
+  $('#cert-sort').value = SORT_MODES.includes(params.get('sort')) ? params.get('sort') : DEFAULT_SORT;
   for (const id of fields) {
     const key = id === 'search' ? 'q' : id, value = params.get(key);
     if (id === 'search') $('#search').value = value || '';
@@ -54,7 +54,7 @@ function readFilters() {
 function writeFilters() {
   const url = new URL(location.href);
   const sort = $('#cert-sort').value;
-  if (sort !== 'name-asc') url.searchParams.set('sort', sort); else url.searchParams.delete('sort');
+  if (sort !== DEFAULT_SORT) url.searchParams.set('sort', sort); else url.searchParams.delete('sort');
   for (const id of fields) {
     const value = $(`#${id}`).value, key = id === 'search' ? 'q' : id;
     if (value && !(id === 'availability' && value === 'all')) url.searchParams.set(key, value);
@@ -170,7 +170,7 @@ function renderMatrix() {
   results.style.setProperty('--roadmap-rows', String(firstRow - 3)); results.setAttribute('aria-busy', 'false'); updateSelection();
 }
 function availabilityLabel(cert) {
-  return ({retired: 'Retired', not_listed: 'Not listed in the current provider catalog', unconfirmed: 'Current availability not confirmed', scheduled: 'Not yet available'})[cert.availability] || 'Current catalog';
+  return ({retired: 'Retired', not_listed: 'Not listed in the current provider catalog', unconfirmed: 'Current availability not confirmed', scheduled: 'Not yet available', presale: 'Presale — confirm general availability', beta: 'Beta exam — confirm enrollment'})[cert.availability] || 'Current catalog';
 }
 function priceDisplay(cert) {
   const amount = priceCents(cert, true);
@@ -355,7 +355,7 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-Promise.all(['certifications.json?v=20261130-focus1', 'domains.json?v=20261130-details1'].map(async url => {
+Promise.all(['certifications.json?v=20261130-parity1', 'domains.json?v=20261130-details1'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
 })).then(([catalog, roadmap]) => {
   certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;
