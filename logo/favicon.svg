@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 50 52"><style>svg{color:#151515}@media(prefers-color-scheme:dark){svg{color:#fff}}</style><g xmlns="http://www.w3.org/2000/svg">
+    <polygon points="17.0,17.0 53.0,17.0 51.0,40.5 35.0,56.0 19.0,40.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+    <line x1="35.0" y1="33.5" x2="17.0" y2="17.0" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45" />
+    <line x1="35.0" y1="33.5" x2="53.0" y2="17.0" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45" />
+    <line x1="35.0" y1="33.5" x2="35.0" y2="56.0" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45" />
+    <circle cx="17.0" cy="17.0" r="3.1" fill="currentColor" />
+    <circle cx="53.0" cy="17.0" r="3.1" fill="currentColor" />
+    <circle cx="51.0" cy="40.5" r="3.1" fill="currentColor" />
+    <circle cx="35.0" cy="56.0" r="3.1" fill="currentColor" />
+    <circle cx="19.0" cy="40.5" r="3.1" fill="currentColor" />
+    <circle cx="35.0" cy="33.5" r="3.6" fill="currentColor" />
+  </g>
+  </svg>
