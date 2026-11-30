@@ -58,3 +58,11 @@
 @media(max-width:1100px){.cert-list-item{grid-template-columns:minmax(0,1fr) 180px 28px;gap:16px}.catalog-toolbar{align-items:flex-start}.catalog-status{gap:8px}.catalog-view-controls{gap:8px}}
 @media(max-width:700px){.catalog-toolbar{flex-direction:column;align-items:stretch}.catalog-view-controls{justify-content:space-between}.catalog-view-controls select{max-width:190px}.cert-list-item{grid-template-columns:minmax(0,1fr) 28px;gap:10px;padding:18px 8px}.cert-list-main{grid-column:1;grid-row:1}.cert-list-price{grid-column:1;text-align:left;grid-row:2;font-size:.8rem}.cert-list-item .cert-select{grid-column:2;grid-row:1 / span 2;width:18px;height:18px}.cert-list-name{font-size:.8rem}.cert-list-title{gap:4px}.cert-list-title strong{width:100%}.cert-list-meta{font-size:.74rem}.cert-detail .drawer-top,.budget-panel .drawer-top{top:-22px}.active-filter{max-width:220px}}
 @media(max-width:380px){.catalog-view-controls{flex-wrap:wrap}.catalog-view-controls #sort-control{order:2;width:100%}.catalog-view-controls select{width:100%;max-width:none}.cert-view-switch{margin-left:auto}}
+
+/* Keep the count centered independently of filters and view controls. */
+.cert-guide{font-size:.8rem;line-height:1.7;color:var(--muted);margin:0 0 12px;text-align:left}
+.catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.catalog-toolbar>.catalog-count{grid-column:2;grid-row:1;text-align:center}
+.catalog-status{grid-column:1;grid-row:1}
+.catalog-view-controls{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:700px){.catalog-toolbar{grid-template-columns:minmax(0,1fr);gap:12px}.catalog-toolbar>.catalog-count{grid-column:1;grid-row:1}.catalog-status{grid-column:1;grid-row:2}.catalog-status:has(.cert-active-filters:empty):has(#clear-active[hidden]){display:none}.catalog-view-controls{grid-column:1;grid-row:3;justify-self:stretch}.cert-view-switch{margin-left:auto}}

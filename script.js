@@ -72,7 +72,8 @@ function renderGraph(){
   for(const {domain,entries,height:groupHeight}of side){
    const y=top+groupHeight/2,left=sideIndex===0,domainX=left?650:1520,leafX=left?30:1950,leafEdge=left?530:1930;
    locations.set(domain.id,{x:domainX+150,y});
-   path(left?1110:1350,center,left?domainX+300:domainX,y,domain.color,'mindmap-trunk');
+   if(domain.id==='offensive') paths.append(node('path',{d:`M1110,${center} C1110,${y} 1110,${y} ${domainX+300},${y}`,stroke:domain.color,'class':'mindmap-trunk'}));
+   else path(left?1110:1350,center,left?domainX+300:domainX,y,domain.color,'mindmap-trunk');
    const group=node('g',{'class':'map-node mindmap-domain',transform:`translate(${domainX},${y-30})`});activate(group,domain,domain.color);
    group.append(node('rect',{width:300,height:60,rx:4,stroke:domain.color}));
    const titleLines=wrap(domain.name,24);titleLines.forEach((line,i)=>group.append(node('text',{x:150,y:titleLines.length>1?25+i*23:37,'text-anchor':'middle',fill:domain.color},line)));nodes.append(group);
@@ -88,8 +89,8 @@ function renderGraph(){
  });
  const a=locations.get('offensive'),b=locations.get('defense');
  if(a&&b){
-  const x=590,y=(a.y+b.y)/2;
-  paths.append(node('path',{d:`M${a.x},${a.y-30} V${a.y-55} H${x} V${b.y+55} H${b.x} V${b.y+30}`,stroke:'#B7A2E8','class':'mindmap-bridge'}));
+  const x=985,y=(a.y+b.y)/2;
+  paths.append(node('path',{d:`M${a.x+150},${a.y+20} H${x} V${b.y-20} H${b.x+150}`,stroke:'#B7A2E8','class':'mindmap-bridge'}));
   const bridge=node('g',{'class':'map-node mindmap-purple',transform:`translate(${x},${y})`});activate(bridge,data.bridges[0],'#B7A2E8');bridge.append(node('rect',{x:-85,y:-18,width:170,height:36,rx:4}),node('text',{'text-anchor':'middle',y:6},'Purple Teaming'));nodes.append(bridge);
  }
 }
