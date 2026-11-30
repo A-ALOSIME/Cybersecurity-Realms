@@ -2866,7 +2866,14 @@
         "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://lwfiles.mycourse.app/66e95234fe489daea7060790-public/02e9f431dd5b2a05ab6f3f4085f78e7b.png",
+        "alt": "Zero-Point Security logo",
+        "kind": "provider",
+        "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-crte",
@@ -4071,7 +4078,14 @@
         "source_url": "https://iapp.org/certify/cipm/",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://iapp.org/logoTransparentBg.png",
+        "alt": "IAPP logo",
+        "kind": "provider",
+        "source_url": "https://iapp.org/certify/cipm/",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-itil-f",
@@ -5524,7 +5538,14 @@
         "source_url": "https://iapp.org/certify/cipt/",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://iapp.org/logoTransparentBg.png",
+        "alt": "IAPP logo",
+        "kind": "provider",
+        "source_url": "https://iapp.org/certify/cipm/",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-splunk-core",
@@ -8760,7 +8781,14 @@
         "source_url": "https://www.fortinet.com/training-certification",
         "checked_at": "2026-06-08"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-fcp-nse5",
@@ -8805,7 +8833,14 @@
       },
       "reference_requirements": [
         "certmap-fcp-nse4"
-      ]
+      ],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-ccsa",
@@ -10540,7 +10575,14 @@
         "source_url": "https://iapp.org/certify/aigp/",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://iapp.org/logoTransparentBg.png",
+        "alt": "IAPP logo",
+        "kind": "provider",
+        "source_url": "https://iapp.org/certify/cipm/",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-cpent",
@@ -11414,7 +11456,14 @@
         "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops-ii",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "provider_image": {
+        "url": "https://lwfiles.mycourse.app/66e95234fe489daea7060790-public/02e9f431dd5b2a05ab6f3f4085f78e7b.png",
+        "alt": "Zero-Point Security logo",
+        "kind": "provider",
+        "source_url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-crtm",
@@ -25539,7 +25588,14 @@
         "source_url": "https://developer.hashicorp.com/certifications/vault-advanced",
         "checked_at": "2026-11-10"
       },
-      "reference_requirements": []
+      "reference_requirements": [],
+      "image": {
+        "url": "https://developer.hashicorp.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fvault-advanced-light.7dfd7387.png&w=2048&q=75&dpl=dpl_CdZaZjzsSRY46TSHw82SA3jXZLRq",
+        "alt": "Vault Operations Advanced certification badge",
+        "kind": "credential",
+        "source_url": "https://developer.hashicorp.com/certifications/vault-advanced",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-nse7-secure-networking",
@@ -25584,7 +25640,14 @@
       "reference_requirements": [
         "certmap-fcp-nse4",
         "certmap-fcp-nse5"
-      ]
+      ],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-nse7-sase",
@@ -25628,7 +25691,14 @@
       },
       "reference_requirements": [
         "certmap-fcp-nse4"
-      ]
+      ],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-nse8",
@@ -25684,7 +25754,14 @@
       "reference_requirements": [
         "certmap-fcp-nse4",
         "certmap-fcp-nse5"
-      ]
+      ],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-fortinet-ot-security",
@@ -25729,7 +25806,14 @@
       "reference_requirements": [
         "certmap-fcp-nse4",
         "certmap-fcp-nse5"
-      ]
+      ],
+      "provider_image": {
+        "url": "https://training.fortinet.com/theme/image.php/training/theme_training/1795713619/fortinet-brand",
+        "alt": "Fortinet logo",
+        "kind": "provider",
+        "source_url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_8",
+        "checked_at": "2026-11-30"
+      }
     },
     {
       "id": "certmap-f5-cts-ltm",
