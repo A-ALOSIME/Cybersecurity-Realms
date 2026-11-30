@@ -329,7 +329,7 @@ function renderBudget() {
   if (budget.unknown) notes.push(`${budget.unknown} excluded because a current confirmed price is unavailable, the credential is inactive, or reference estimates are switched off. They are not treated as free.`);
   if (budget.estimates) notes.push(`${budget.estimates} included prices are reference estimates, not independently verified quotes.`);
   if (budget.incomplete) notes.push('Some selections require separately priced training, prerequisites or fees. The subtotal is not the full qualification cost.');
-  notes.push('Taxes, annual maintenance, travel, payment fees and optional training are not included. 1 USD = 3.75 SAR; local checkout prices may differ.'); root.append(make('p', 'budget-notice', notes.join(' ')));
+  notes.push('Each credential is priced independently; shared exams and prerequisites are not deduplicated across selections. Taxes, annual maintenance, travel, payment fees and optional training are not included. 1 USD = 3.75 SAR; local checkout prices may differ.'); root.append(make('p', 'budget-notice', notes.join(' ')));
   const clear = make('button', 'budget-clear', 'Clear selection'); clear.type = 'button'; clear.addEventListener('click', () => { selected.clear(); savePreferences(); updateSelection(); renderBudget(); $('#budget-close').focus(); }); root.append(clear);
 }
 $('#filter-panel').addEventListener('submit', event => event.preventDefault());
@@ -357,7 +357,7 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-Promise.all(['certifications.json?v=20261130-i1', 'domains.json'].map(async url => {
+Promise.all(['certifications.json?v=20261130-audit1', 'domains.json'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
 })).then(([catalog, roadmap]) => {
   certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;

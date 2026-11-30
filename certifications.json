@@ -614,7 +614,7 @@
         "offensive"
       ],
       "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
-      "summary": "Hands-on penetration testing certification with 7-day exam and report.",
+      "summary": "Practical network and Active Directory penetration-testing assessment with a professional report, both due within ten days of starting the exam.",
       "level": "Advanced",
       "roadmap_categories": [
         "offense"
@@ -629,9 +629,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "10-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the Penetration Tester job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -655,7 +667,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -694,9 +707,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "7-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the SOC Analyst job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -720,7 +745,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -971,14 +997,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -1035,14 +1062,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/certified-forensic-examiner-gcfe/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/certified-forensic-examiner-gcfe/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -1099,14 +1127,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/certified-incident-handler-gcih/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/certified-incident-handler-gcih/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -1163,14 +1192,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/security-essentials-gsec/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/security-essentials-gsec/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -1578,7 +1608,7 @@
         "engineering"
       ],
       "url": "https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert/",
-      "summary": "Microsoft cybersecurity architect expert certification (exam SC-100); requires one associate prerequisite such as AZ-500, SC-200 or SC-300.",
+      "summary": "Expert Microsoft security architecture credential; earning it requires SC-100 plus at least one designated associate certification.",
       "level": "Expert",
       "roadmap_categories": [
         "architecture"
@@ -1591,13 +1621,20 @@
       "source_id": "sc-100",
       "credential_type": "Certification",
       "availability": "active",
-      "facts": {},
+      "facts": {
+        "eligibility": {
+          "value": "Earn at least one prerequisite associate certification: Identity and Access Administrator, Security Operations Analyst, or Cloud and AI Security Engineer",
+          "source_url": "https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert/",
+          "checked_at": "2026-11-30",
+          "note": "The prerequisite credential is separate from passing SC-100."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
+        "checked_at": "2026-11-30",
         "page_status": "readable",
         "http_status": 200,
-        "resolved_url": "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/",
+        "resolved_url": "https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert/",
         "classification": "editorial",
         "description": "reference"
       },
@@ -1605,10 +1642,11 @@
         "usd": 165,
         "status": "reference",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "SC-100 examination only",
+        "note": "An eligible associate certification is also required unless already held; its exam fees are separate. Microsoft sets fees by the country or region where the exam is proctored.",
         "source_url": "https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "sc200"
@@ -2267,14 +2305,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/penetration-tester-gpen/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/penetration-tester-gpen/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -2337,14 +2376,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/web-application-penetration-tester-gwapt/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/web-application-penetration-tester-gwapt/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -2401,14 +2441,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/reverse-engineering-malware-grem/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/reverse-engineering-malware-grem/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -2471,14 +2512,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -2600,9 +2642,10 @@
           "checked_at": "2026-11-29"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "125 multiple-choice questions; the separate CEH Practical exam is optional",
           "source_url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Passing both the knowledge and practical exams leads to CEH Master."
         }
       },
       "official_links": [
@@ -2963,15 +3006,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report; live debrief required",
           "source_url": "https://certifications.tcm-sec.com/pnpt/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pnpt/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "5 days for the assessment plus 2 days for the report; 15-minute live debrief after report review",
+          "source_url": "https://certifications.tcm-sec.com/pnpt/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -2995,7 +3043,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pnpt/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -3036,13 +3084,19 @@
         "format": {
           "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "eligibility": {
-          "value": "Complete the corresponding HTB job-role path before the exam",
+          "value": "Complete 100% of the Web Penetration Tester job-role path before starting the exam",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist",
-          "checked_at": "2026-11-29",
-          "note": "Path access is separate from the exam voucher."
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
+        },
+        "duration": {
+          "value": "7-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
         }
       },
       "official_links": [
@@ -3291,18 +3345,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-saa",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "130 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 150,
         "status": "verified",
@@ -3310,7 +3374,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -3334,18 +3398,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-scs",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "170 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-security-specialty/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-security-specialty/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-security-specialty/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "verified",
@@ -3353,7 +3427,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -3431,26 +3505,36 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-pca",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-architect",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-select questions",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-architect",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/cloud-architect",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 200,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/cloud-architect",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -3474,18 +3558,17 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccna",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "reference",
@@ -3517,26 +3600,30 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccnp-sec",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
-      "official_links": [],
+      "official_links": [
+        {
+          "label": "Required certification exams",
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/professional/index.html"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccnp-security/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
-        "usd": 400,
-        "status": "reference",
+        "usd": 700,
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Core exam; plus $300 concentration exam",
-        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccnp-security/index.html",
-        "checked_at": "2026-11-10"
+        "scope": "Required core exam + one concentration exam",
+        "note": "USD 400 core exam plus USD 300 concentration exam; one attempt each, before tax. Shared exams are not deduplicated across selected credentials.",
+        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html",
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -3560,26 +3647,30 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccie-sec",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
-      "official_links": [],
+      "official_links": [
+        {
+          "label": "Required certification exams",
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/expert/exams-training.html"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccie-security/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
-        "usd": 1600,
-        "status": "reference",
+        "usd": 2000,
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Lab exam; plus $400 core exam (350-701 SCOR)",
-        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccie-security/index.html",
-        "checked_at": "2026-11-10"
+        "scope": "Required core exam + standard in-person lab exam",
+        "note": "USD 400 core exam plus USD 1,600 lab at a Cisco testing facility or BYOD mobile lab. Cisco-kit mobile labs cost USD 1,900 for the lab alone. Travel, taxes and retakes are excluded. Shared exams are not deduplicated across selected credentials.",
+        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html",
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -3654,14 +3745,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/global-industrial-cyber-security-professional-gicsp/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/global-industrial-cyber-security-professional-gicsp/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -3726,7 +3818,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/response-industrial-defense-grid/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -4396,18 +4488,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-clf",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "90 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 100,
         "status": "verified",
@@ -4415,7 +4517,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -4439,18 +4541,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-sap",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "180 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "verified",
@@ -4458,7 +4570,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [
         "certmap-aws-saa"
@@ -4484,18 +4596,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-ans",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "170 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "verified",
@@ -4503,7 +4625,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -4527,26 +4649,42 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-ace",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-select questions",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+          "checked_at": "2026-11-30",
+          "note": "Recommended experience is separate from mandatory eligibility."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/cloud-engineer",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 125,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/cloud-engineer",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -4570,26 +4708,42 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-pse",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice questions",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+          "checked_at": "2026-11-30",
+          "note": "Recommended experience is separate from mandatory eligibility."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 200,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -4613,18 +4767,17 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccst-cyber",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/support-technician/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 125,
         "status": "reference",
@@ -4656,18 +4809,17 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "cyberops-asc",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "reference",
@@ -4948,18 +5100,23 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "rhcsa",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Performance-based Linux system-administration examination",
+          "source_url": "https://www.redhat.com/en/services/certification/rhcsa",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.redhat.com/en/services/certification/rhcsa",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 500,
         "status": "reference",
@@ -4980,7 +5137,7 @@
         "engineering"
       ],
       "url": "https://www.redhat.com/en/services/certification/red-hat-certified-engineer-in-enterprise-linux",
-      "summary": "Advanced RHEL automation with Ansible certification.",
+      "summary": "Red Hat Certified Engineer in Enterprise Linux validates advanced Linux administration and troubleshooting skills. The current credential page specifies RHCSA plus the EX342 exam.",
       "level": "Advanced",
       "roadmap_categories": [
         "architecture"
@@ -4991,26 +5148,33 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "rhce",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "eligibility": {
+          "value": "Hold RHCSA and pass the EX342 examination for the Enterprise Linux credential",
+          "source_url": "https://www.redhat.com/en/services/certification/red-hat-certified-engineer-in-enterprise-linux",
+          "checked_at": "2026-11-30",
+          "note": "This describes the route on the linked Enterprise Linux credential page; check Red Hat for other tracks and transition rules."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.redhat.com/en/services/certification/red-hat-certified-engineer-in-enterprise-linux",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
-        "usd": 500,
-        "status": "reference",
+        "usd": null,
+        "status": "unavailable",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "Current required exam price not confirmed",
+        "note": "The current Enterprise Linux credential route specifies RHCSA plus EX342. Confirm region-specific exam fees with Red Hat; the older catalog estimate is not used.",
         "source_url": "https://www.redhat.com/en/services/certification/red-hat-certified-engineer-in-enterprise-linux",
-        "checked_at": "2026-06-08"
+        "checked_at": "2026-11-30",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-rhcsa"
@@ -5048,6 +5212,10 @@
         {
           "label": "Exam and eligibility details",
           "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"
+        },
+        {
+          "label": "Required exams and certification rules",
+          "url": "https://www.lpi.org/about-lpi/frequently-asked-questions/"
         }
       ],
       "audit": {
@@ -5061,9 +5229,9 @@
       "price": {
         "usd": 200,
         "status": "reference",
-        "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Per exam (2 required)",
+        "quantity": 2,
+        "scope": "Two required exams; source estimate is per exam",
+        "note": "Both exams are required. Regional exam fees vary; confirm the country price with LPI.",
         "source_url": "https://www.lpi.org/our-certifications/lpic-1-overview/",
         "checked_at": "2026-11-10"
       },
@@ -5113,6 +5281,10 @@
         {
           "label": "Exam and eligibility details",
           "url": "https://www.lpi.org/our-certifications/lpic-2-overview/"
+        },
+        {
+          "label": "Required exams and certification rules",
+          "url": "https://www.lpi.org/about-lpi/frequently-asked-questions/"
         }
       ],
       "audit": {
@@ -5126,11 +5298,12 @@
       "price": {
         "usd": 200,
         "status": "reference",
-        "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Per exam (2 required)",
+        "quantity": 2,
+        "scope": "Two required exams; source estimate is per exam",
+        "note": "Both exams are required. Regional exam fees vary; confirm the country price with LPI.",
         "source_url": "https://www.lpi.org/our-certifications/lpic-2-overview/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-lpic-1"
@@ -5171,15 +5344,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pjpt/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pjpt/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "2 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pjpt/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5203,7 +5381,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pjpt/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -5242,15 +5420,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/porp/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/porp/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "Three days total for the assessment and report",
+          "source_url": "https://certifications.tcm-sec.com/porp/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5274,7 +5457,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/porp/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -5313,15 +5496,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pwpa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pwpa/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "2 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pwpa/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5345,7 +5533,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pwpa/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -5386,13 +5574,19 @@
         "format": {
           "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-expert",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "eligibility": {
-          "value": "Complete the corresponding HTB job-role path before the exam",
+          "value": "Complete 100% of the Senior Web Penetration Tester job-role path before starting the exam",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-expert",
-          "checked_at": "2026-11-29",
-          "note": "Path access is separate from the exam voucher."
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
+        },
+        "duration": {
+          "value": "10-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-expert",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
         }
       },
       "official_links": [
@@ -5456,9 +5650,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "10-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the Active Directory Penetration Tester job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -5482,7 +5688,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -5730,14 +5937,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/network-forensic-analyst-gnfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/network-forensic-analyst-gnfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5794,14 +6002,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/continuous-monitoring-certification-gmon",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/continuous-monitoring-certification-gmon",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5864,14 +6073,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/cyber-threat-intelligence-gcti/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/cyber-threat-intelligence-gcti/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5930,7 +6140,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/defending-advanced-threats-gdat/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -5989,7 +6199,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cloud-security-essentials-gcld/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -6054,7 +6264,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/public-cloud-security-gpcs/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -6113,7 +6323,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/foundational-cybersecurity-technologies-gfact/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -6934,7 +7144,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/open-source-intelligence-gosi/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -8963,9 +9173,14 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice and performance-based questions",
-          "source_url": "https://www.cncf.io/training/certification/cka/",
-          "checked_at": "2026-11-29"
+          "value": "Performance-based tasks in a live command-line environment",
+          "source_url": "https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad",
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "Two hours",
+          "source_url": "https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -9020,7 +9235,14 @@
       "credential_type": "Certification",
       "source_id": "cks",
       "availability": "active",
-      "facts": {},
+      "facts": {
+        "eligibility": {
+          "value": "Pass the CKA exam before attempting CKS; the CKA credential does not have to be active",
+          "source_url": "https://www.cncf.io/training/certification/cks/",
+          "checked_at": "2026-11-30",
+          "note": "The CKA exam is separately priced unless already passed."
+        }
+      },
       "official_links": [],
       "audit": {
         "checked_at": "2026-11-29",
@@ -9037,7 +9259,8 @@
         "scope": "One exam attempt, list price",
         "note": "Performance-based exam, two attempts",
         "source_url": "https://www.cncf.io/training/certification/cks/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-29",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-cka"
@@ -9634,18 +9857,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-doe",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "180 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 300,
         "status": "verified",
@@ -9653,7 +9886,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [
         "certmap-aws-saa"
@@ -9729,26 +9962,42 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-pcne",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice questions",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
+          "checked_at": "2026-11-30",
+          "note": "Recommended experience is separate from mandatory eligibility."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 200,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -9772,26 +10021,42 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-pcde",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice questions",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+          "checked_at": "2026-11-30",
+          "note": "Recommended experience is separate from mandatory eligibility."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 200,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -9986,9 +10251,14 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical threat-hunting assessment in a live corporate-network environment",
           "source_url": "https://ine.com/security/certifications/ecthp-certification",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "renewal": {
+          "value": "Three years from the award date",
+          "source_url": "https://ine.com/security/certifications/ecthp-certification",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -10012,7 +10282,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only; bundle with 3 months of training $599",
         "source_url": "https://ine.com/security/certifications/ecthp-certification",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -10053,7 +10324,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/mobile-device-security-analyst-gmob/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -10222,7 +10493,7 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "secot-plus",
-      "availability": "active",
+      "availability": "unconfirmed",
       "facts": {},
       "official_links": [],
       "audit": {
@@ -10254,7 +10525,8 @@
         "alt": "CompTIA Logo",
         "kind": "provider",
         "source_url": "https://www.comptia.org/en-us/certifications/security/v8/"
-      }
+      },
+      "availability_note": "Current exam availability is not confirmed. The source catalog describes SOT-001 as a pre-order exam expected in December 2026; confirm launch and booking with CompTIA."
     },
     {
       "id": "certmap-cloudnetx",
@@ -10657,7 +10929,7 @@
         "defense"
       ],
       "url": "https://www.eccouncil.org/train-certify/certified-cybersecurity-technician-certification/",
-      "summary": "Entry-level cybersecurity technician certification (exam 212-82). The exam has 60 questions, 50 multiple choice and 10 practical, in 3 hours.",
+      "summary": "Entry-level cybersecurity technician certification (exam 212-82), assessed through multiple-choice questions and hands-on practical tasks.",
       "level": "Beginner",
       "roadmap_categories": [
         "defense"
@@ -10671,14 +10943,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "3 hours",
+          "value": "Confirm with issuer",
           "source_url": "https://www.eccouncil.org/train-certify/certified-cybersecurity-technician-certification/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "The official exam-details table lists three hours, while the FAQ lists 185 minutes. Confirm the time allowed for your booking."
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "50 multiple-choice questions and 10 hands-on practical questions",
           "source_url": "https://www.eccouncil.org/train-certify/certified-cybersecurity-technician-certification/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11127,9 +11400,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "5-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the Junior Cybersecurity Analyst job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -11153,7 +11438,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -11194,7 +11480,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/security-operations-certified-gsoc",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11251,14 +11537,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/red-team-professional-grtp",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/red-team-professional-grtp",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11317,7 +11604,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cloud-penetration-tester-gcpn",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11683,9 +11970,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-wi-fi-pentesting-expert",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "7-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-wi-fi-pentesting-expert",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the Wi-Fi Penetration Tester job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-wi-fi-pentesting-expert",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -11709,7 +12008,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-wi-fi-pentesting-expert",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -11748,9 +12048,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "7-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the AI Red Teamer job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -11774,7 +12086,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -11813,9 +12126,21 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "10-day window for both the assessment and report submission",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal",
+          "checked_at": "2026-11-30",
+          "note": "The report deadline runs from exam start; it is not an additional reporting period."
+        },
+        "eligibility": {
+          "value": "Complete 100% of the Detection Engineer job-role path before starting the exam",
+          "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal",
+          "checked_at": "2026-11-30",
+          "note": "Job-role path access is separate from the exam voucher."
         }
       },
       "official_links": [
@@ -11839,7 +12164,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam voucher only, two attempts; job-role path access sold separately",
         "source_url": "https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -11878,15 +12204,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/psaa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/psaa/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "2 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/psaa/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11910,7 +12241,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/psaa/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -11949,15 +12280,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pwpp/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pwpp/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "3 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pwpp/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -11981,7 +12317,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pwpp/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -12020,15 +12356,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pmrp/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pmrp/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "5 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pmrp/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12052,7 +12393,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pmrp/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -12091,15 +12432,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/papa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/papa/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "2 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/papa/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12123,7 +12469,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/papa/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -12162,15 +12508,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pipa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pipa/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "2 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pipa/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12194,7 +12545,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pipa/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -12233,14 +12584,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/cloud-forensics-responder-gcfr",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/cloud-forensics-responder-gcfr",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12299,7 +12651,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cloud-security-automation-gcsa",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12356,14 +12708,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-penetration-tester-gxpt",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-penetration-tester-gxpt",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -12655,6 +13008,11 @@
           "value": "Practical assessment",
           "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-penetration-tester/",
           "checked_at": "2026-11-29"
+        },
+        "eligibility": {
+          "value": "Hold a valid CREST Practitioner Security Analyst (CPSA) credential before booking and sitting CRT",
+          "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-penetration-tester/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -12664,7 +13022,7 @@
         }
       ],
       "audit": {
-        "checked_at": "2026-11-29",
+        "checked_at": "2026-11-30",
         "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-penetration-tester/",
@@ -12676,9 +13034,10 @@
         "status": "reference",
         "quantity": 1,
         "scope": "Exam or package estimate from the source catalog",
-        "note": "Price excluding tax via Pearson VUE",
+        "note": "A valid CPSA credential is required before booking CRT; CPSA exam fees are separate unless already held. Reference amount excludes tax.",
         "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-penetration-tester/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-cpsa"
@@ -12806,26 +13165,42 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "gcp-psoe",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "Two hours for the standard exam",
+          "source_url": "https://cloud.google.com/learn/certification/security-operations-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice questions",
+          "source_url": "https://cloud.google.com/learn/certification/security-operations-engineer",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://cloud.google.com/learn/certification/security-operations-engineer",
+          "checked_at": "2026-11-30",
+          "note": "Recommended experience is separate from mandatory eligibility."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://cloud.google.com/learn/certification/security-operations-engineer",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 200,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "",
+        "scope": "One standard exam attempt, before tax",
+        "note": "Standard initial-certification fee; renewal exams and local checkout taxes may differ.",
         "source_url": "https://cloud.google.com/learn/certification/security-operations-engineer",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -12849,26 +13224,30 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccnp-cyber",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
-      "official_links": [],
+      "official_links": [
+        {
+          "label": "Required certification exams",
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/professional/index.html"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccnp-cybersecurity/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
-        "usd": 400,
-        "status": "reference",
+        "usd": 700,
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Core exam; plus $300 concentration exam",
-        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccnp-cybersecurity/index.html",
-        "checked_at": "2026-11-10"
+        "scope": "Required core exam + one concentration exam",
+        "note": "USD 400 core exam plus USD 300 concentration exam; one attempt each, before tax. Shared exams are not deduplicated across selected credentials.",
+        "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html",
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -12881,7 +13260,7 @@
         "offensive"
       ],
       "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/ethical-hacker/index.html",
-      "summary": "Certificate earned by completing the Cisco Networking Academy Ethical Hacker course and one capture the flag challenge in Cisco U. It has no traditional exam and is valid for life.",
+      "summary": "Certificate earned by completing the Cisco Networking Academy Ethical Hacker course and at least one Cisco U. capture-the-flag challenge.",
       "level": "Beginner",
       "roadmap_categories": [
         "offense"
@@ -12890,20 +13269,30 @@
         "offense": "pentesting"
       },
       "source": "certmap",
-      "credential_type": "Certification",
+      "credential_type": "Course and practical challenge certificate",
       "source_id": "cisco-eh",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Required Ethical Hacker course plus a Cisco U. capture-the-flag challenge",
+          "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/ethical-hacker/index.html",
+          "checked_at": "2026-11-30"
+        },
+        "eligibility": {
+          "value": "No formal prerequisites",
+          "source_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/ethical-hacker/index.html",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/ethical-hacker/index.html",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": null,
         "status": "unavailable",
@@ -13378,18 +13767,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "aws-soa",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "duration": {
+          "value": "130 minutes",
+          "source_url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+          "checked_at": "2026-11-30"
+        },
+        "format": {
+          "value": "Multiple-choice and multiple-response questions",
+          "source_url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 150,
         "status": "verified",
@@ -13397,7 +13796,7 @@
         "scope": "One exam attempt, list price",
         "note": "AWS standard USD exam fee; regional checkout and taxes can differ.",
         "source_url": "https://aws.amazon.com/certification/faqs/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -13548,7 +13947,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "US price; lower in other pricing tiers",
         "source_url": "https://www.lpi.org/our-certifications/lpic-3-303-overview/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-lpic-2"
@@ -13958,7 +14358,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Requires an active Burp Suite Professional subscription, sold separately",
         "source_url": "https://portswigger.net/web-security/certification",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -14264,7 +14665,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "List price $349.99 (exam CWSP-208); requires a current CWNA",
         "source_url": "https://www.cwnp.com/certifications/cwsp",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-cwna"
@@ -14507,9 +14909,14 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice and performance-based questions",
+          "value": "Performance-based tasks in a live command-line environment",
           "source_url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "Two hours",
+          "source_url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -14857,18 +15264,17 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "cbcp",
-      "availability": "unconfirmed",
+      "availability": "active",
       "facts": {},
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 500,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://drii.org/certification/cbcp",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": null,
         "status": "unavailable",
@@ -15101,9 +15507,10 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "Peer review, practical examination and a 100-question knowledge test",
           "source_url": "https://www.iacis.com/certification/cfce/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "The knowledge test includes true/false, multiple-choice, matching and short written responses."
         }
       },
       "official_links": [
@@ -17448,14 +17855,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/strategic-osint-analyst-gsoa",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/strategic-osint-analyst-gsoa",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -17952,14 +18360,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/machine-learning-engineer-gmle/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/machine-learning-engineer-gmle/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18016,14 +18425,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/ai-security-automation-engineer-gasae/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/ai-security-automation-engineer-gasae/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18080,14 +18490,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/ai-security-platform-security-gaips",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/ai-security-platform-security-gaips",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18146,7 +18557,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/certified-detection-analyst-gcda/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18203,14 +18614,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-forensics-examiner-gxfe",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-forensics-examiner-gxfe",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -18267,14 +18679,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-forensics-analyst-gxfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-forensics-analyst-gxfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -18333,7 +18746,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/battlefield-forensics-acquisition-gbfa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18390,14 +18803,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-incident-handler-gxih/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-incident-handler-gxih/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -18454,14 +18868,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/enterprise-incident-responder-geir",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/enterprise-incident-responder-geir",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18518,14 +18933,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/linux-incident-responder-glir/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/linux-incident-responder-glir/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18584,7 +19000,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/advanced-smartphone-forensics-gasf/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18649,7 +19065,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/ios-macos-examiner-gime/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18706,14 +19122,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/certified-intrusion-analyst-gcia/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/certified-intrusion-analyst-gcia/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18772,7 +19189,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/assessing-auditing-wireless-networks-gawn/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18829,14 +19246,15 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/offensive-ai-analyst-goaa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         },
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/offensive-ai-analyst-goaa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18895,7 +19313,7 @@
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/critical-infrastructure-protection-gcip/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -18960,7 +19378,7 @@
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/security-leadership-gslc/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19019,7 +19437,7 @@
         "duration": {
           "value": "3 hours",
           "source_url": "https://www.giac.org/certifications/strategic-planning-policy-leadership-gstrt/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19078,7 +19496,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cyber-incident-leader-gcil/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19137,7 +19555,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/defensible-security-architecture-gdsa/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19202,7 +19620,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cloud-security-architecture-design-gcad/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19261,7 +19679,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/cloud-threat-detection-gctd/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19320,7 +19738,7 @@
         "duration": {
           "value": "2 hours",
           "source_url": "https://www.giac.org/certifications/security-operations-manager-gsom/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19383,14 +19801,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-cyber-security-gxcs/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-cyber-security-gxcs/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -19447,14 +19866,15 @@
       "availability": "active",
       "facts": {
         "duration": {
-          "value": "4 hour",
+          "value": "4 hours",
           "source_url": "https://www.giac.org/certifications/experienced-intrusion-analyst-gxia/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "format": {
-          "value": "Practical assessment",
+          "value": "CyberLive performance-based assessment",
           "source_url": "https://www.giac.org/certifications/experienced-intrusion-analyst-gxia/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Consult your GIAC account for the exact format and question count for your scheduled attempt."
         }
       },
       "official_links": [
@@ -19655,9 +20075,14 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Performance-based practical examination and professional report",
           "source_url": "https://training.whiteknightlabs.com/certifications/entry-level-penetration-tester-certification/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "48 hours for the practical exam plus 48 hours for the report",
+          "source_url": "https://training.whiteknightlabs.com/certifications/entry-level-penetration-tester-certification/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19762,9 +20187,14 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Performance-based practical examination and professional report",
           "source_url": "https://training.whiteknightlabs.com/certifications/offensive-development-practitioner-certification/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
+        },
+        "duration": {
+          "value": "48 hours for the practical exam plus 48 hours for the report",
+          "source_url": "https://training.whiteknightlabs.com/certifications/offensive-development-practitioner-certification/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19821,15 +20251,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/psap/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/psap/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "3 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/psap/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19853,7 +20288,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/psap/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -19892,15 +20327,20 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Multiple-choice examination",
+          "value": "Practical assessment and professional report",
           "source_url": "https://certifications.tcm-sec.com/pwpe/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30"
         },
         "renewal": {
           "value": "Does not expire",
           "source_url": "https://certifications.tcm-sec.com/pwpe/",
           "checked_at": "2026-11-29",
           "note": "Voucher access and course access may have separate expiry dates."
+        },
+        "duration": {
+          "value": "3 days for the assessment plus 2 days for the report",
+          "source_url": "https://certifications.tcm-sec.com/pwpe/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -19924,7 +20364,7 @@
         "scope": "Training + certification package",
         "note": "Standard list price; promotional discounts are not applied. Confirm lab duration and included attempts on the official page.",
         "source_url": "https://certifications.tcm-sec.com/pwpe/",
-        "checked_at": "2026-11-29"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": [],
       "image": {
@@ -20177,9 +20617,26 @@
       "availability": "active",
       "facts": {
         "format": {
-          "value": "Practical assessment",
+          "value": "Invigilated multiple-choice assessment; 150 questions",
           "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
-          "checked_at": "2026-11-29"
+          "checked_at": "2026-11-30",
+          "note": "Uses supplied analysis tools and evidence, but answers are submitted as multiple-choice responses."
+        },
+        "eligibility": {
+          "value": "Hold CREST Practitioner status by passing the CPIA examination",
+          "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
+          "checked_at": "2026-11-30",
+          "note": "Relevant professional experience is recommended separately."
+        },
+        "duration": {
+          "value": "Two and a half hours",
+          "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
+          "checked_at": "2026-11-30"
+        },
+        "renewal": {
+          "value": "Three years",
+          "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
+          "checked_at": "2026-11-30"
         }
       },
       "official_links": [
@@ -20189,7 +20646,7 @@
         }
       ],
       "audit": {
-        "checked_at": "2026-11-29",
+        "checked_at": "2026-11-30",
         "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
@@ -20201,9 +20658,10 @@
         "status": "reference",
         "quantity": 1,
         "scope": "Exam or package estimate from the source catalog",
-        "note": "Price excluding tax via Pearson VUE",
+        "note": "CREST Practitioner status obtained by passing CPIA is required; CPIA exam fees are separate unless already held. Reference amount excludes tax.",
         "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-registered-intrusion-analyst/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-cpia"
@@ -20235,18 +20693,24 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ccim",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Multiple-choice section plus written long-form and scenario questions",
+          "source_url": "https://www.crest-approved.org/skills-certifications-careers/crest-certified-incident-manager/",
+          "checked_at": "2026-11-30",
+          "note": "Both parts must be passed; part two must be taken within three months of part one."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://www.crest-approved.org/skills-certifications-careers/crest-certified-incident-manager/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": null,
         "status": "unavailable",
@@ -20479,7 +20943,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "External certification fee (certification only, training not included); external candidates must show 36 hours of relevant training; fee is waived for students of the matching IACIS course; 2026 registration closes December 15",
         "source_url": "https://www.iacis.com/certification/cawfe/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "image": {
@@ -20544,7 +21009,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "External certification fee (certification only, training not included); external candidates must show 36 hours of relevant training; fee is waived for students of the matching IACIS course",
         "source_url": "https://www.iacis.com/certification/mobile-cert/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "provider_image": {
@@ -20574,18 +21040,28 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "13cubed-iwe",
-      "availability": "unconfirmed",
-      "facts": {},
-      "official_links": [],
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Knowledge assessment with multiple-choice and hands-on practical components",
+          "source_url": "https://training.13cubed.com/certifications",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "official_links": [
+        {
+          "label": "Certification assessment rules",
+          "url": "https://training.13cubed.com/certifications"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://training.13cubed.com/investigating-windows-endpoints",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 795,
         "status": "reference",
@@ -20617,26 +21093,36 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "13cubed-iwm",
-      "availability": "unconfirmed",
-      "facts": {},
-      "official_links": [],
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Knowledge assessment with multiple-choice and hands-on practical components",
+          "source_url": "https://training.13cubed.com/certifications",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "official_links": [
+        {
+          "label": "Certification assessment rules",
+          "url": "https://training.13cubed.com/certifications"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://training.13cubed.com/investigating-windows-memory",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 795,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Course price with 365-day access; one certification attempt (Knowledge Assessment) is included and is not sold separately",
+        "scope": "Full course with one certification assessment attempt",
+        "note": "365-day course access. One certification attempt is included; repeat course access and additional attempts may cost extra.",
         "source_url": "https://training.13cubed.com/investigating-windows-memory",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -20660,26 +21146,36 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "13cubed-ild",
-      "availability": "unconfirmed",
-      "facts": {},
-      "official_links": [],
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Knowledge assessment with multiple-choice and hands-on practical components",
+          "source_url": "https://training.13cubed.com/certifications",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "official_links": [
+        {
+          "label": "Certification assessment rules",
+          "url": "https://training.13cubed.com/certifications"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://training.13cubed.com/investigating-linux-devices",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 895,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Course price with 365-day access; one certification attempt (Knowledge Assessment) is included and is not sold separately",
+        "scope": "Full course with one certification assessment attempt",
+        "note": "365-day course access. One certification attempt is included; repeat course access and additional attempts may cost extra.",
         "source_url": "https://training.13cubed.com/investigating-linux-devices",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -20703,26 +21199,36 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "13cubed-ime",
-      "availability": "unconfirmed",
-      "facts": {},
-      "official_links": [],
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Knowledge assessment with multiple-choice and hands-on practical components",
+          "source_url": "https://training.13cubed.com/certifications",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "official_links": [
+        {
+          "label": "Certification assessment rules",
+          "url": "https://training.13cubed.com/certifications"
+        }
+      ],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://training.13cubed.com/investigating-macos-endpoints",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 895,
-        "status": "reference",
+        "status": "verified",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Course price with 365-day access; one certification attempt (Knowledge Assessment) is included and is not sold separately",
+        "scope": "Full course with one certification assessment attempt",
+        "note": "365-day course access. One certification attempt is included; repeat course access and additional attempts may cost extra.",
         "source_url": "https://training.13cubed.com/investigating-macos-endpoints",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30"
       },
       "reference_requirements": []
     },
@@ -24700,18 +25206,23 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ex415",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "format": {
+          "value": "Performance-based security tasks on Red Hat Enterprise Linux systems",
+          "source_url": "https://www.redhat.com/en/services/training/ex415-red-hat-certified-specialist-security-linux-exam",
+          "checked_at": "2026-11-30"
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
-        "http_status": 403,
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
+        "http_status": 200,
         "resolved_url": "https://www.redhat.com/en/services/training/ex415-red-hat-certified-specialist-security-linux-exam",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": null,
         "status": "unavailable",
@@ -25250,18 +25761,24 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ctprp",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "eligibility": {
+          "value": "Complete the required instructor-led or self-study bootcamp before taking the exam",
+          "source_url": "https://sharedassessments.org/ctprp/",
+          "checked_at": "2026-11-30",
+          "note": "Professional experience requirements also apply; consult the certification guide."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
-        "resolved_url": "https://sharedassessments.org/oidc/entra/login/?prompt=none&redirect_to=https%3A%2F%2Fsharedassessments.org%2Fctprp%2F&silent_sso=1",
+        "resolved_url": "https://sharedassessments.org/ctprp/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": 695,
         "status": "reference",
@@ -25293,24 +25810,30 @@
       "source": "certmap",
       "credential_type": "Certification",
       "source_id": "ctpra",
-      "availability": "unconfirmed",
-      "facts": {},
+      "availability": "active",
+      "facts": {
+        "eligibility": {
+          "value": "Attend the required live bootcamp before taking the exam",
+          "source_url": "https://sharedassessments.org/ctpra/",
+          "checked_at": "2026-11-30",
+          "note": "Professional experience requirements also apply; consult the certification guide."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
-        "page_status": "restricted_or_unavailable",
+        "checked_at": "2026-11-30",
+        "page_status": "readable",
         "http_status": 200,
-        "resolved_url": "https://sharedassessments.org/oidc/entra/login/?prompt=none&redirect_to=https%3A%2F%2Fsharedassessments.org%2Fctpra%2F&silent_sso=1",
+        "resolved_url": "https://sharedassessments.org/ctpra/",
         "classification": "editorial",
         "description": "reference"
       },
-      "availability_note": "The official page could not be fully checked. Current availability and details need confirmation; an inaccessible page does not imply retirement.",
       "price": {
         "usd": null,
         "status": "unavailable",
         "quantity": 1,
         "scope": "Exam or package estimate from the source catalog",
-        "note": "Exam is bundled with the live CTPRA bootcamp; the public page could not be opened and indexed prices conflict. Annual maintenance fee $100",
+        "note": "Required live bootcamp and exam package; confirm the current package price with Shared Assessments. Maintenance fees are separate.",
         "source_url": "https://sharedassessments.org/ctpra/",
         "checked_at": ""
       },
@@ -25433,10 +25956,17 @@
       "credential_type": "Certification",
       "source_id": "itil4-ism",
       "availability": "active",
-      "facts": {},
+      "facts": {
+        "eligibility": {
+          "value": "Complete any ITIL v3 certification, ITIL 4 Foundation or ITIL 4 Managing Professional, plus accredited training or ITIL Official eLearning",
+          "source_url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-information-security-management-3873",
+          "checked_at": "2026-11-30",
+          "note": "Exam results are not released without proof of the required completion."
+        }
+      },
       "official_links": [],
       "audit": {
-        "checked_at": "2026-11-29",
+        "checked_at": "2026-11-30",
         "page_status": "readable",
         "http_status": 200,
         "resolved_url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-information-security-management-3873",
@@ -25444,13 +25974,14 @@
         "description": "reference"
       },
       "price": {
-        "usd": 504,
-        "status": "reference",
+        "usd": null,
+        "status": "unavailable",
         "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
-        "note": "Cheapest bundle including the exam voucher (eLearning); the $222 exam-only bundle is for retakes",
+        "scope": "Initial certification package price needs local confirmation",
+        "note": "Requires a prior eligible ITIL credential plus accredited training. The current public storefront varies by region and includes advertised VAT. Confirm the initial training-and-exam package with PeopleCert; the exam-only bundle is for retakes.",
         "source_url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-information-security-management-3873",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-30",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-itil-f"
@@ -25849,11 +26380,12 @@
       "price": {
         "usd": 180,
         "status": "reference",
-        "quantity": 1,
-        "scope": "Exam or package estimate from the source catalog",
+        "quantity": 2,
+        "scope": "Two required specialist exams, 301a and 301b",
         "note": "Per exam; two exams required (301a and 301b) after the F5 Certified Administrator, BIG-IP",
         "source_url": "https://education.f5.com/learning-path/view/11",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "provider_image": {
@@ -25901,7 +26433,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Exam 303; requires the F5 Certified Administrator, BIG-IP first",
         "source_url": "https://education.f5.com/learning-path/view/16",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [],
       "provider_image": {
@@ -25949,7 +26482,8 @@
         "scope": "Exam or package estimate from the source catalog",
         "note": "Application fee; there is no CWNE exam, the prerequisite certification exams are paid separately",
         "source_url": "https://www.cwnp.com/certifications/cwne/",
-        "checked_at": "2026-11-10"
+        "checked_at": "2026-11-10",
+        "incomplete": true
       },
       "reference_requirements": [
         "certmap-cwna",
