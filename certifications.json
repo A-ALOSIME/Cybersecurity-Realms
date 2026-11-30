@@ -882,10 +882,10 @@
       "summary": "Information systems audit certification; the standard for IT auditors.",
       "level": "Expert",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "abbreviation": "CISA",
       "source": "certmap",
@@ -922,7 +922,12 @@
       "source_order": 15,
       "source_weight": 8,
       "source_domain": "GRC",
-      "source_acronym": "CISA"
+      "source_acronym": "CISA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Information systems auditing and evaluation of security controls.",
+        "source_url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      }
     },
     {
       "id": "cism",
@@ -2732,10 +2737,10 @@
       "summary": "Technical IT audit certification. Now in abeyance: no longer offered to new candidates; existing holders maintain it through CPE renewal.",
       "level": "Advanced",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -2782,7 +2787,12 @@
       "source_order": 32,
       "source_weight": 5,
       "source_domain": "GRC",
-      "source_acronym": "GSNA"
+      "source_acronym": "GSNA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Technical information-system and network auditing; legacy credential in abeyance.",
+        "source_url": "https://www.giac.org/certifications/systems-network-auditor-gsna/"
+      }
     },
     {
       "id": "certmap-ceh",
@@ -7913,10 +7923,10 @@
       "summary": "Cloud auditing certificate jointly issued by CSA and ISACA. Discontinued for new purchases as of October 2025 when the CSA/ISACA partnership ended; existing holders keep their credential.",
       "level": "Advanced",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -7959,7 +7969,12 @@
       "source_order": 122,
       "source_weight": 5,
       "source_domain": "GRC",
-      "source_acronym": "CCAK"
+      "source_acronym": "CCAK",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Cloud auditing knowledge; legacy credential no longer available for new purchase.",
+        "source_url": "https://labs.cloudsecurityalliance.org/ccak/"
+      }
     },
     {
       "id": "certmap-cczt",
@@ -11455,10 +11470,10 @@
       "summary": "Credential on auditing AI systems, covering AI governance and risk, AI operations and AI auditing tools. Requires an active CISA or another qualifying audit designation (for example CIA or CPA).",
       "level": "Advanced",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -11496,7 +11511,12 @@
       "source_order": 180,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "AAIA"
+      "source_acronym": "AAIA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Audit and advisory work on AI governance, operations and auditing techniques.",
+        "source_url": "https://www.isaca.org/credentialing/aaia"
+      }
     },
     {
       "id": "certmap-aaism",
@@ -15834,10 +15854,10 @@
       "summary": "Certification for professionals who plan and perform audits of information security management systems against ISO/IEC 27001. Valid for three years with maintenance fees.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -15872,7 +15892,12 @@
       "source_order": 249,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "ISO 27001 LA"
+      "source_acronym": "ISO 27001 LA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Planning and performing internal and external information security management system audits.",
+        "source_url": "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor"
+      }
     },
     {
       "id": "certmap-vault-associate",
@@ -27416,10 +27441,10 @@
       "summary": "Certification on auditing governance, risk and compliance capabilities. Online open-book exam of 100 scored multiple-choice questions in 120 minutes with a pass mark of 70; it renews yearly with the membership and 8 CPE credits from the second year.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -27454,7 +27479,12 @@
       "source_order": 447,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "GRCA"
+      "source_acronym": "GRCA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Audit and assurance of organizational GRC capabilities.",
+        "source_url": "https://www.oceg.org/certifications/grc-audit-certification/"
+      }
     },
     {
       "id": "certmap-mbcp",
@@ -27692,10 +27722,10 @@
       "summary": "Internal audit certification earned by passing three exam parts (125 questions in 150 minutes, then 100 questions in 120 minutes each) and meeting degree and internal audit experience requirements. Holders attest to continuing education every year.",
       "level": "Advanced",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -27741,7 +27771,12 @@
       "source_order": 452,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "CIA"
+      "source_acronym": "CIA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Broad internal-audit qualification; it is not restricted to cybersecurity.",
+        "source_url": "https://www.theiia.org/en/certifications/cia/"
+      }
     },
     {
       "id": "certmap-ctprp",
@@ -27808,10 +27843,10 @@
       "summary": "Certification for assessors of third-party IT risk controls, requiring five years of related experience and attendance at a live bootcamp. The remotely proctored exam has 120 multiple-choice scenario questions and a 70% pass mark.",
       "level": "Advanced",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "source": "certmap",
       "credential_type": "Certification",
@@ -27847,7 +27882,12 @@
       "source_order": 454,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "CTPRA"
+      "source_acronym": "CTPRA",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Third-party IT risk and control assessment.",
+        "source_url": "https://education.sharedassessments.org/"
+      }
     },
     {
       "id": "certmap-ccsfp",
@@ -29216,10 +29256,10 @@
       "summary": "Focuses on implementing and auditing the CIS Critical Security Controls to prioritize practical improvements to an organization’s defenses.",
       "level": "Intermediate",
       "roadmap_categories": [
-        "grc"
+        "assessment"
       ],
       "roadmap_subcategories": {
-        "grc": "governance"
+        "assessment": "general"
       },
       "credential_type": "Certification",
       "availability": "active",
@@ -29267,7 +29307,12 @@
       "source_order": 480,
       "source_weight": 0,
       "source_domain": "GRC",
-      "source_acronym": "GCCC"
+      "source_acronym": "GCCC",
+      "classification_review": {
+        "checked_at": "2026-11-30",
+        "basis": "Implementation and auditing of the CIS Critical Security Controls.",
+        "source_url": "https://www.giac.org/certifications/critical-controls-certification-gccc/"
+      }
     },
     {
       "id": "certmap-gisp",
@@ -30183,6 +30228,10 @@
       "color": "#DB9C93",
       "full_name": "Security Assessment and Testing",
       "subcategories": [
+        {
+          "id": "general",
+          "name": "Audit & Assurance"
+        },
         {
           "id": "vulnerability",
           "name": "Vulnerability Management"

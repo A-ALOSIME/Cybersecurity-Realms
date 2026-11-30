@@ -11,3 +11,5 @@
 - **Default catalog order:** Beginner to Expert, with source matrix priority within a level. Explicit sort choices in a URL take precedence.
 - **Reference matrix priority:** cert/map’s descending editorial weight, then its source acronym. This preserves a comparison order without overriding reviewed local placements or facts.
 - **Reference coverage:** All source IDs in the pinned 30 November 2026 cert/map snapshot; this is not a promise of worldwide completeness or automatic future synchronization.
+
+- **Audit & Assurance:** The certification focus for audits and control evaluation. Its credentials can still belong to the GRC realm; a realm filter and a catalog focus answer different navigation questions.

@@ -60,8 +60,24 @@ Primary shared pricing source: [GIAC pricing](https://www.giac.org/pricing). PMP
 
 ## Validation
 
-All 18 automated checks pass, including reference ID parity, unique source positions, labels on all multi-track sections, all 493 detail renderers, source-priority ordering, Beginner-first defaults, explicit URL overrides, price sorting and budget exclusions. Interactive browser checks passed for the initial Beginner-first value in Matrix and List, all 493 visible entries without filters, corrected subheadings, the reference-priority option, PMPA pricing and practical exam details, and explicit GAIPT presale / CAIPM beta states. Explicit sort URLs continue to override the default.
+All 19 automated checks pass, including reference ID parity, unique source positions, labels on all multi-track sections, all 493 detail renderers, source-priority ordering, Beginner-first defaults, explicit URL overrides, price sorting and budget exclusions. Interactive browser checks passed for the initial Beginner-first value in Matrix and List, all 493 visible entries without filters, corrected subheadings, the reference-priority option, PMPA pricing and practical exam details, and explicit GAIPT presale / CAIPM beta states. Explicit sort URLs continue to override the default.
 
-## Empty-track correction
+## Audit & Assurance focus
 
-Removed the unused Assurance focus under Assessment & Testing after confirming it had zero assigned credentials. Vulnerability Management retains its three entries. The matrix now has 24 populated focus columns, while preserving empty cells within its learning-level bands. The catalog still contains all 493 source records. A regression check now requires every configured focus to contain at least one credential.
+The Assurance track was empty because audit-focused credentials were assigned to GRC. After checking issuer scope, the populated **Audit & Assurance** focus groups seven current and two legacy credentials under Assessment & Testing. Each credential retains one primary position; no duplicate records were created. Their related realm remains GRC, so they remain discoverable through the GRC domain filter. The catalog still covers all 493 reference IDs and now has 25 populated focus columns.
+
+The Security Audit & Assurance specialty links directly to this focus. Broader governance, risk, compliance and program-management credentials remain in their existing focuses. Prices, levels, exam facts, source priority, eligibility and availability were not changed by this placement update. CIA is a broad internal-audit credential, not a cybersecurity-only qualification.
+
+| Credential | Focus evidence | Availability | Source |
+|---|---|---|---|
+| CISA | Information systems auditing and evaluation of security controls. | active | [Issuer](https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline) |
+| AAIA | Audit and advisory work on AI governance, operations and auditing techniques. | active | [Issuer](https://www.isaca.org/credentialing/aaia) |
+| ISO 27001 LA | Planning and performing internal and external information security management system audits. | active | [Issuer](https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor) |
+| GRCA | Audit and assurance of organizational GRC capabilities. | active | [Issuer](https://www.oceg.org/certifications/grc-audit-certification/) |
+| CIA | Broad internal-audit qualification; it is not restricted to cybersecurity. | active | [Issuer](https://www.theiia.org/en/certifications/cia/) |
+| CTPRA | Third-party IT risk and control assessment. | active | [Issuer](https://education.sharedassessments.org/) |
+| GCCC | Implementation and auditing of the CIS Critical Security Controls. | active | [Issuer](https://www.giac.org/certifications/critical-controls-certification-gccc/) |
+| GSNA | Technical information-system and network auditing; legacy credential in abeyance. | retired | [Issuer](https://www.giac.org/certifications/systems-network-auditor-gsna/) |
+| CCAK | Cloud auditing knowledge; legacy credential no longer available for new purchase. | retired | [Issuer](https://labs.cloudsecurityalliance.org/ccak/) |
+
+GSNA is in GIAC abeyance; CCAK is no longer available for new purchase. Their existing legacy status and budget exclusions are preserved. The regression check requiring every configured focus to have entries remains in place.

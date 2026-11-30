@@ -37,7 +37,7 @@ test('preferences survive malformed data and allow only supported currencies',()
 });
 test('every catalog record has a valid unique position and field provenance',()=>{
  assert.equal(new Set(catalog.roadmap_categories.map(x=>x.id)).size,catalog.roadmap_categories.length);
- assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),24);
+ assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),25);
  const all=catalog.certifications;
  assert.equal(all.length,493);assert.equal(new Set(all.map(c=>c.id)).size,493);
  for(const c of all){
@@ -267,4 +267,14 @@ test('new entries keep presale, beta, missing prices and package requirements ex
  assert.equal(priceCents(get('pmpa')),24900);assert.match(get('pmpa').facts.format.value,/Practical/);
  assert.equal(get('eais').price.incomplete,true);assert.equal(get('eeda').price.incomplete,true);
  assert.equal(get('gced').price.status,'verified');
+});
+
+test('Audit & Assurance is populated with issuer-supported audit qualifications and clear legacy status',()=>{
+ const ids=['cisa','certmap-aaia','certmap-pecb-27001-la','certmap-grca','certmap-iia-cia','certmap-ctpra','certmap-gccc','certmap-gsna','certmap-ccak'];
+ const actual=catalog.certifications.filter(c=>c.roadmap_categories.includes('assessment')&&c.roadmap_subcategories.assessment==='general');
+ assert.deepEqual(actual.map(c=>c.id).sort(),ids.sort());
+ assert.equal(actual.filter(c=>c.availability==='active').length,7);
+ assert.equal(actual.filter(c=>c.availability==='retired').length,2);
+ assert.equal(catalog.certifications.find(c=>c.id==='cism').roadmap_categories[0],'grc');
+ for(const cert of actual){assert.ok(cert.classification_review.source_url);assert.ok(cert.domains.includes('grc'));}
 });

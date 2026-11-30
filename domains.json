@@ -1367,7 +1367,15 @@
           "id": "security-audit-assurance",
           "name": "Security Audit & Assurance",
           "children": [],
-          "related_certs": [],
+          "related_certs": [
+            "cisa",
+            "certmap-aaia",
+            "certmap-pecb-27001-la",
+            "certmap-grca",
+            "certmap-iia-cia",
+            "certmap-ctpra",
+            "certmap-gccc"
+          ],
           "description": "Independently evaluates whether controls are designed appropriately and operating as intended. Auditors define criteria, test evidence and explain findings with a clear basis. Assurance gives stakeholders confidence about a defined scope while making exclusions and limitations explicit.",
           "work": [
             "Plan a risk-based review and test control design and operation.",
@@ -1385,7 +1393,7 @@
               "purpose": "Collect technical evidence against supported configuration policies."
             }
           ],
-          "certification_focus": "grc:governance"
+          "certification_focus": "assessment:general"
         },
         {
           "id": "third-party-risk",

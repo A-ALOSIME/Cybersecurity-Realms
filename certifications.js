@@ -355,7 +355,7 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-Promise.all(['certifications.json?v=20261130-tracks1', 'domains.json?v=20261130-details1'].map(async url => {
+Promise.all(['certifications.json?v=20261130-assurance1', 'domains.json?v=20261130-assurance1'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
 })).then(([catalog, roadmap]) => {
   certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;

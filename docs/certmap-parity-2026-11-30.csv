@@ -14,7 +14,7 @@ cc,Certified in Cybersecurity,isc2-cc,CC,ISC2,beginner,Beginner,Security & Risk 
 cgrc,Certified in Governance Risk and Compliance,cgrc,CGRC,ISC2,advanced,Advanced,GRC,grc,governance,7,12,active,verified,https://www.isc2.org/Certifications/CGRC
 csslp,Certified Secure Software Lifecycle Professional,csslp,CSSLP,ISC2,expert,Expert,Software Security,appsec,general,8,13,active,verified,https://www.isc2.org/Certifications/CSSLP
 cism,Certified Information Security Manager,cism,CISM,ISACA,expert,Expert,GRC,grc,governance,9,14,active,verified,https://www.isaca.org/credentialing/cism
-cisa,Certified Information Systems Auditor,cisa,CISA,ISACA,expert,Expert,GRC,grc,governance,8,15,active,verified,https://www.isaca.org/credentialing/cisa
+cisa,Certified Information Systems Auditor,cisa,CISA,ISACA,expert,Expert,GRC,assessment,general,8,15,active,verified,https://www.isaca.org/credentialing/cisa
 crisc,Certified in Risk and Information Systems Control,crisc,CRISC,ISACA,expert,Expert,GRC,grc,governance,7,16,active,verified,https://www.isaca.org/credentialing/crisc
 cgeit,Certified in the Governance of Enterprise IT,certmap-cgeit,CGEIT,ISACA,expert,Expert,GRC,grc,governance,10,17,active,verified,https://www.isaca.org/credentialing/cgeit
 oscp,OffSec Certified Professional (OSCP+),oscp,OSCP+,OffSec,advanced,Advanced,Penetration Testing,offense,pentesting,10,18,active,verified,https://www.offsec.com/courses/pen-200/
@@ -31,7 +31,7 @@ gcfa,GIAC Certified Forensic Analyst,giac-gcfa,GCFA,GIAC,advanced,Advanced,Foren
 gcfe,GIAC Certified Forensic Examiner,giac-gcfe,GCFE,GIAC,intermediate,Intermediate,Forensics,defense,forensics,8,29,active,verified,https://www.giac.org/certifications/certified-forensic-examiner-gcfe/
 grem,GIAC Reverse Engineering Malware,certmap-grem,GREM,GIAC,expert,Expert,Forensics,defense,malware,10,30,active,verified,https://www.giac.org/certifications/reverse-engineering-malware-grem/
 gxpn,GIAC Exploit Researcher and Advanced Penetration Tester,certmap-gxpn,GXPN,GIAC,expert,Expert,Exploitation,offense,exploitation,6,31,active,verified,https://www.giac.org/certifications/exploit-researcher-advanced-penetration-tester-gxpn/
-gsna,GIAC Systems and Network Auditor,certmap-gsna,GSNA,GIAC,advanced,Advanced,GRC,grc,governance,5,32,retired,unavailable,https://www.giac.org/certifications/systems-network-auditor-gsna/
+gsna,GIAC Systems and Network Auditor,certmap-gsna,GSNA,GIAC,advanced,Advanced,GRC,assessment,general,5,32,retired,unavailable,https://www.giac.org/certifications/systems-network-auditor-gsna/
 ceh,Certified Ethical Hacker,certmap-ceh,CEH,EC-Council,intermediate,Intermediate,Penetration Testing,offense,pentesting,8,33,active,reference,https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/
 chfi,Computer Hacking Forensic Investigator,certmap-chfi,CHFI,EC-Council,intermediate,Intermediate,Forensics,defense,forensics,7,34,active,reference,https://www.eccouncil.org/programs/computer-hacking-forensic-investigator-chfi/
 ecih,EC-Council Certified Incident Handler,certmap-ecih,ECIH,EC-Council,intermediate,Intermediate,Incident Handling,defense,incident,5,35,active,reference,https://www.eccouncil.org/programs/ec-council-certified-incident-handler-ecih/
@@ -121,7 +121,7 @@ gosi,GIAC Open Source Intelligence,certmap-gosi,GOSI,GIAC,intermediate,Intermedi
 arcx-cti,arcX Cyber Threat Intelligence 101,certmap-arcx-cti,CTI 101,arcX,beginner,Beginner,Cyber Threat Intelligence,defense,intel,5,119,active,reference,https://arcx.io/courses/cyber-threat-intelligence-101
 mcsi-cti,MCSI Certified Threat Intelligence Analyst,certmap-mcsi-cti,MTIA,MCSI,intermediate,Intermediate,Cyber Threat Intelligence,defense,intel,5,120,active,verified,https://www.mosse-institute.com/certifications/mtia-certified-threat-intelligence-analyst.html
 ccsk,Certificate of Cloud Security Knowledge,certmap-ccsk,CCSK,CSA,intermediate,Intermediate,Cloud/SysOps,architecture,cloud,5,121,active,verified,https://cloudsecurityalliance.org/education/ccsk
-ccak,Certificate of Cloud Auditing Knowledge,certmap-ccak,CCAK,CSA,advanced,Advanced,GRC,grc,governance,5,122,retired,unavailable,https://labs.cloudsecurityalliance.org/ccak/
+ccak,Certificate of Cloud Auditing Knowledge,certmap-ccak,CCAK,CSA,advanced,Advanced,GRC,assessment,general,5,122,retired,unavailable,https://labs.cloudsecurityalliance.org/ccak/
 cczt,Certificate of Competence in Zero Trust,certmap-cczt,CCZT,CSA,intermediate,Intermediate,Security Architecture & Engineering,architecture,general,5,123,active,verified,https://cloudsecurityalliance.org/education/cczt
 ccii,Certified Cyber Intelligence Investigator,certmap-ccii,CCII,McAfee Institute,intermediate,Intermediate,Cyber Threat Intelligence,defense,intel,8,124,active,verified,https://www.mcafeeinstitute.edu/products/certified-cyber-intelligence-investigator-ccii
 csmie,Certified Social Media Intelligence Expert,certmap-csmie,CSMIE,McAfee Institute,intermediate,Intermediate,OSINT,defense,osint,7,125,active,verified,https://www.mcafeeinstitute.edu/products/certified-social-media-intelligence-expert-csmie
@@ -179,7 +179,7 @@ secai-plus,CompTIA SecAI+,certmap-secai-plus,SecAI+,CompTIA,intermediate,Interme
 secot-plus,CompTIA SecOT+,certmap-secot-plus,SecOT+,CompTIA,intermediate,Intermediate,ICS/IoT,architecture,ics,0,177,unconfirmed,reference,https://www.comptia.org/en-us/certifications/secot/
 cloudnetx,CompTIA CloudNetX,certmap-cloudnetx,CloudNetX,CompTIA,advanced,Advanced,Communication & Network Security,network,general,0,178,active,reference,https://www.comptia.org/en-us/certifications/cloudnetx/
 ccoa,Certified Cybersecurity Operations Analyst,certmap-ccoa,CCOA,ISACA,intermediate,Intermediate,Security Operations,defense,general,0,179,active,verified,https://www.isaca.org/credentialing/ccoa
-aaia,Advanced in AI Audit,certmap-aaia,AAIA,ISACA,advanced,Advanced,GRC,grc,governance,0,180,active,verified,https://www.isaca.org/credentialing/aaia
+aaia,Advanced in AI Audit,certmap-aaia,AAIA,ISACA,advanced,Advanced,GRC,assessment,general,0,180,active,verified,https://www.isaca.org/credentialing/aaia
 aaism,Advanced in AI Security Management,certmap-aaism,AAISM,ISACA,advanced,Advanced,Security & Risk Management,grc,general,0,181,active,verified,https://www.isaca.org/credentialing/aaism
 aair,Advanced in AI Risk,certmap-aair,AAIR,ISACA,advanced,Advanced,GRC,grc,governance,0,182,active,verified,https://www.isaca.org/credentialing/aair
 aigp,Artificial Intelligence Governance Professional,certmap-aigp,AIGP,IAPP,intermediate,Intermediate,GRC,grc,governance,0,183,active,reference,https://iapp.org/certify/aigp/
@@ -248,7 +248,7 @@ capen,Certified AppSec Pentester,certmap-capen,CAPen,The SecOps Group,intermedia
 cwna,Certified Wireless Network Administrator,certmap-cwna,CWNA,CWNP,beginner,Beginner,Communication & Network Security,network,general,0,246,active,reference,https://www.cwnp.com/certifications/cwna
 cwsp,Certified Wireless Security Professional,certmap-cwsp,CWSP,CWNP,intermediate,Intermediate,Communication & Network Security,network,general,0,247,active,reference,https://www.cwnp.com/certifications/cwsp
 pecb-27001-li,PECB Certified ISO/IEC 27001 Lead Implementer,certmap-pecb-27001-li,ISO 27001 LI,PECB,intermediate,Intermediate,GRC,grc,governance,0,248,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer
-pecb-27001-la,PECB Certified ISO/IEC 27001 Lead Auditor,certmap-pecb-27001-la,ISO 27001 LA,PECB,intermediate,Intermediate,GRC,grc,governance,0,249,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor
+pecb-27001-la,PECB Certified ISO/IEC 27001 Lead Auditor,certmap-pecb-27001-la,ISO 27001 LA,PECB,intermediate,Intermediate,GRC,assessment,general,0,249,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor
 vault-associate,HashiCorp Certified: Vault Associate,certmap-vault-associate,Vault Associate,HashiCorp,beginner,Beginner,IAM,iam,general,0,250,active,reference,https://developer.hashicorp.com/certifications/vault-associate
 gh-advanced-security,GitHub Advanced Security,certmap-gh-advanced-security,GH-500,GitHub,intermediate,Intermediate,Software Security,appsec,devsecops,0,251,active,reference,https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/
 lfcs,Linux Foundation Certified System Administrator,certmap-lfcs,LFCS,Linux Foundation,intermediate,Intermediate,*nix,architecture,unix,0,252,active,verified,https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/
@@ -446,14 +446,14 @@ pecb-27001-f,PECB Certificate Holder in ISO/IEC 27001 Foundation,certmap-pecb-27
 pecb-31000-lrm,PECB Certified ISO 31000 Lead Risk Manager,certmap-pecb-31000-lrm,ISO 31000 LRM,PECB,advanced,Advanced,Security & Risk Management,grc,general,0,444,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/iso-31000/iso-31000-lead-risk-manager
 pecb-27005-lrm,PECB Certified ISO/IEC 27005 Lead Risk Manager,certmap-pecb-27005-lrm,ISO 27005 LRM,PECB,advanced,Advanced,Security & Risk Management,grc,general,0,445,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27005/iso-27005-lead-risk-manager
 pecb-lcm,PECB Certified Lead Cybersecurity Manager,certmap-pecb-lcm,PECB LCM,PECB,advanced,Advanced,Security & Risk Management,grc,general,0,446,active,unavailable,https://pecb.com/en/education-and-certification-for-individuals/cybersecurity-management/lead-cybersecurity-manager
-grca,GRC Auditor,certmap-grca,GRCA,OCEG,intermediate,Intermediate,GRC,grc,governance,0,447,active,unavailable,https://www.oceg.org/certifications/grc-audit-certification
+grca,GRC Auditor,certmap-grca,GRCA,OCEG,intermediate,Intermediate,GRC,assessment,general,0,447,active,unavailable,https://www.oceg.org/certifications/grc-audit-certification
 mbcp,Master Business Continuity Professional,certmap-mbcp,MBCP,DRI International,expert,Expert,Security & Risk Management,grc,general,0,448,active,unavailable,https://drii.org/certification/mbcp
 abcp,Associate Business Continuity Professional,certmap-abcp,ABCP,DRI International,beginner,Beginner,Security & Risk Management,grc,general,0,449,active,unavailable,https://drii.org/certification/abcp
 dri-ccrp,Certified Cyber Resilience Professional,certmap-dri-ccrp,CCRP,DRI International,intermediate,Intermediate,Security & Risk Management,grc,general,0,450,active,unavailable,https://drii.org/certification/ccrp
 cbci,Certificate of the Business Continuity Institute,certmap-cbci,CBCI,BCI,beginner,Beginner,Security & Risk Management,grc,general,0,451,active,unavailable,https://www.thebci.org/certification-training/cbci-exam.html
-iia-cia,Certified Internal Auditor,certmap-iia-cia,CIA,IIA,advanced,Advanced,GRC,grc,governance,0,452,active,reference,https://www.theiia.org/en/certifications/cia/
+iia-cia,Certified Internal Auditor,certmap-iia-cia,CIA,IIA,advanced,Advanced,GRC,assessment,general,0,452,active,reference,https://www.theiia.org/en/certifications/cia/
 ctprp,Certified Third Party Risk Professional,certmap-ctprp,CTPRP,Shared Assessments,advanced,Advanced,GRC,grc,governance,0,453,active,reference,https://sharedassessments.org/ctprp/
-ctpra,Certified Third Party Risk Assessor,certmap-ctpra,CTPRA,Shared Assessments,advanced,Advanced,GRC,grc,governance,0,454,active,unavailable,https://sharedassessments.org/ctpra/
+ctpra,Certified Third Party Risk Assessor,certmap-ctpra,CTPRA,Shared Assessments,advanced,Advanced,GRC,assessment,general,0,454,active,unavailable,https://sharedassessments.org/ctpra/
 ccsfp,HITRUST Certified CSF Practitioner,certmap-ccsfp,CCSFP,HITRUST,intermediate,Intermediate,GRC,grc,governance,0,455,active,verified,https://hitrustalliance.net/ccsfp
 fair-ccrp,FAIR Institute Certified Cyber Risk Professional,certmap-fair-ccrp,FAIR-CCRP,FAIR Institute,intermediate,Intermediate,Security & Risk Management,grc,general,0,456,active,unavailable,https://www.fairinstitute.org/fair-training-and-certification
 itil4-ism,ITIL 4 Practitioner: Information Security Management,certmap-itil4-ism,ITIL4-ISM,PeopleCert,intermediate,Intermediate,GRC,grc,governance,0,457,active,unavailable,https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-information-security-management-3873
@@ -479,7 +479,7 @@ tenable-ot-specialist,Tenable One OT Exposure Specialist,certmap-tenable-ot-spec
 insightvm-admin,InsightVM Certified Administrator,certmap-insightvm-admin,InsightVM Admin,Rapid7,intermediate,Intermediate,Security Operations,assessment,vulnerability,0,477,unconfirmed,reference,https://academy.rapid7.com/insightvm-certified-administrator-exam
 gpyc,GIAC Python Coder,certmap-gpyc,GPYC,GIAC,intermediate,Intermediate,Software Security,appsec,general,0,478,active,reference,https://www.giac.org/certifications/python-coder-gpyc/
 gced,GIAC Certified Enterprise Defender,certmap-gced,GCED,GIAC,advanced,Advanced,Security Operations,defense,general,0,479,active,verified,https://www.giac.org/certifications/certified-enterprise-defender-gced/
-gccc,GIAC Critical Controls Certification,certmap-gccc,GCCC,GIAC,intermediate,Intermediate,GRC,grc,governance,0,480,active,verified,https://www.giac.org/certifications/critical-controls-certification-gccc/
+gccc,GIAC Critical Controls Certification,certmap-gccc,GCCC,GIAC,intermediate,Intermediate,GRC,assessment,general,0,480,active,verified,https://www.giac.org/certifications/critical-controls-certification-gccc/
 gisp,GIAC Information Security Professional,certmap-gisp,GISP,GIAC,intermediate,Intermediate,Security & Risk Management,grc,general,0,481,active,verified,https://www.giac.org/certifications/information-security-professional-gisp/
 ggrcl,GIAC GRC Leader,certmap-ggrcl,GGRCL,GIAC,advanced,Advanced,GRC,grc,governance,0,482,presale,unavailable,https://www.giac.org/certifications/grc-leader-ggrcl/
 gaipt,GIAC AI Penetration Tester,certmap-gaipt,GAIPT,GIAC,advanced,Advanced,Penetration Testing,ai,general,0,483,presale,unavailable,https://www.giac.org/certifications/offensive-ai-penetration-tester-gaipt/
