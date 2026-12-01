@@ -39,7 +39,8 @@ export function formatMoney(cents, currency = 'USD') {
 }
 export function priceCents(cert, includeEstimates = false) {
   const price = cert.price;
-  if (!price || price.billing === 'variable' || (cert.availability && cert.availability !== 'active')) return null;
+  const available = !cert.availability || cert.availability === 'active' || (cert.availability === 'legacy' && cert.exam_available === true);
+  if (!price || price.billing === 'variable' || !available) return null;
   if (price.status !== 'verified' && !(includeEstimates && price.status === 'reference')) return null;
   if (typeof price.usd !== 'number' || !Number.isFinite(price.usd) || price.usd < 0) return null;
   const quantity = price.quantity ?? 1;

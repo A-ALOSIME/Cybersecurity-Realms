@@ -13,3 +13,8 @@
 - **Reference coverage:** All source IDs in the pinned 30 November 2026 cert/map snapshot; this is not a promise of worldwide completeness or automatic future synchronization.
 
 - **Audit & Assurance:** The certification focus for audits and control evaluation. Its credentials can still belong to the GRC realm; a realm filter and a catalog focus answer different navigation questions.
+
+- **Audit response (1 December):** The catalog contains 499 entries: 493 pinned source IDs plus six reviewed issuer additions. See `docs/audit-response-2026-12-01.md` for verified corrections, qualified findings, remaining research and validation limits.
+- **AI discovery:** Selecting AI Security includes tagged AI credentials in their original focus areas. Each credential still has one primary matrix position.
+- **Legacy availability:** A legacy credential counts toward budgets only when exam availability is explicitly confirmed. Retired and upcoming credentials do not count.
+- **Summary-derived facts:** Facts marked `catalog_summary` retain an issuer-confirmation note. Their presence does not claim a new primary-source check.

@@ -40,7 +40,7 @@
 @media(max-width:700px){#sort-control{flex:1;min-width:0}#sort-control select{width:100%;max-width:none}.roadmap-controls .roadmap-search{flex-basis:100%}.roadmap-controls{justify-content:flex-start}}
 .cert-active-filters{display:flex;gap:6px;flex-wrap:wrap;min-width:0}.active-filter{padding:5px 9px;background:#242327;color:#cbc7d4;border:1px solid #46424c;border-radius:3px;font-size:.75rem;cursor:pointer;max-width:280px;overflow-wrap:anywhere}
 #clear-active,#compare-reset{background:none;color:#bcb7c8;border:0;padding:6px 0;font-size:.77rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
-.matrix-scroll{max-height:none;min-height:0;height:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto;scroll-padding-top:82px;border-bottom:1px solid #363636}
+.matrix-scroll{max-height:none;min-height:0;height:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto;scroll-padding-top:82px;border-bottom:0}
 .roadmap-category{position:sticky;top:0;z-index:3;background:#202020}
 .roadmap-subcategory{position:sticky;top:50px;z-index:3;background:#181818;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
 .roadmap-corner{position:sticky;top:0;left:0;z-index:4;background:#151515}
@@ -72,3 +72,6 @@
 
 .roadmap-subcategory{overflow-wrap:anywhere;padding:2px 3px}
 @media(max-width:700px){.roadmap-controls #sort-control{flex-basis:100%}}
+
+/* End the directory without a trailing separator in either view. */
+.cert-list-item:last-child{border-bottom:0}

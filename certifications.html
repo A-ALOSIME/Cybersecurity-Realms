@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compare cybersecurity certifications, explore exam requirements, and estimate your certification budget in Saudi riyals or US dollars.">
 <title>Certifications - Cybersecurity Realms</title>
-<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261130-details1"><link rel="stylesheet" href="certifications.css?v=20261130-assurance1">
-<script type="module" src="certifications.js?v=20261130-assurance1"></script>
+<link rel="stylesheet" href="style.css?v=20261129-r1"><link rel="stylesheet" href="site.css?v=20261130-details1"><link rel="stylesheet" href="certifications.css?v=20261201-audit1">
+<script type="module" src="certifications.js?v=20261201-audit1"></script>
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://a-alosime.github.io/Cybersecurity-Realms/certifications.html">
 <meta name="theme-color" content="#151515">
@@ -42,7 +42,7 @@
 <label>Focus <select id="focus"><option value="">All focus areas</option></select></label>
 <label>Provider <select id="provider"><option value="">All providers</option></select></label>
 <label>Level <select id="level"><option value="">All levels</option></select></label>
-<label>Status <select id="availability"><option value="active">Current catalog</option><option value="all">Include legacy and unconfirmed</option></select></label>
+<label>Status <select id="availability"><option value="all" selected>All statuses</option><option value="active">Current catalog</option><option value="legacy">Available legacy exams</option><option value="scheduled">Upcoming</option><option value="presale">Presale</option><option value="beta">Beta</option><option value="retired">Retired</option><option value="not_listed">Not currently listed</option><option value="unconfirmed">Unconfirmed</option></select></label>
 <button id="reset" type="button">Clear filters</button></form>
 <p class="cert-guide">Select a name for details. Use its checkbox to add it to your budget. Levels are a guide to difficulty, not an official ranking.</p>
 <div class="catalog-toolbar"><p id="result-count" class="catalog-count" role="status" aria-live="polite">Loading certifications…</p><div class="catalog-status"><div id="cert-active-filters" class="cert-active-filters" aria-label="Active filters"></div><button type="button" id="clear-active" hidden>Clear filters</button></div><div class="catalog-view-controls"><div class="cert-view-switch" role="group" aria-label="Certification view"><button type="button" data-cert-view="matrix" aria-pressed="true">Matrix</button><button type="button" data-cert-view="list" aria-pressed="false">List</button></div></div></div>

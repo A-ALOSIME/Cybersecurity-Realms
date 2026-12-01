@@ -1,4 +1,4 @@
-import {CURRENCIES, SORT_MODES, DEFAULT_SORT, matrixLevels, sortCredentials, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261130-parity1';
+import {CURRENCIES, SORT_MODES, DEFAULT_SORT, matrixLevels, sortCredentials, convertCents, formatMoney, priceCents, restorePreferences, summarizeBudget} from './cert-model.js?v=20261201-audit1';
 const $ = selector => document.querySelector(selector);
 const make = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -64,13 +64,13 @@ function writeFilters() {
 }
 function matches(cert) {
   const query = $('#search').value.trim().toLowerCase();
-  const haystack = [cert.name, cert.abbreviation, cert.provider, cert.summary, ...(cert.aliases || [])].join(' ').toLowerCase();
+  const haystack = [cert.name, cert.abbreviation, cert.provider, cert.summary, ...(cert.aliases || []), ...(cert.topics || [])].join(' ').toLowerCase();
   const focus = $('#focus').value;
   return (!query || haystack.includes(query)) && (!$('#domain').value || cert.domains.includes($('#domain').value))
     && (!$('#provider').value || cert.provider === $('#provider').value)
     && (!$('#level').value || cert.level === $('#level').value)
-    && ($('#availability').value !== 'active' || cert.availability === 'active')
-    && (!focus || cert.roadmap_categories.some(id => focus === `${id}:${cert.roadmap_subcategories?.[id] || 'general'}`));
+    && ($('#availability').value === 'all' || cert.availability === $('#availability').value)
+    && (!focus || (focus === 'ai:general' && cert.topics?.includes('ai')) || cert.roadmap_categories.some(id => focus === `${id}:${cert.roadmap_subcategories?.[id] || 'general'}`));
 }
 function renderActiveFilters() {
   const root = $('#cert-active-filters'); root.replaceChildren();
@@ -155,7 +155,7 @@ function renderMatrix() {
         const cert = sets[index][row];
         if (cert && matches(cert)) {
           const chip = make('button', 'roadmap-chip', acronym(cert)); chip.type = 'button';
-          chip.title = `${cert.name}${cert.availability !== 'active' ? ' — ' + availabilityLabel(cert) : ''}`;
+          chip.title = `${cert.name} - ${cert.provider}${cert.availability !== 'active' ? ' — ' + availabilityLabel(cert) : ''}`;
           chip.setAttribute('aria-label', `${cert.name}, ${cert.provider}`); chip.addEventListener('click', () => openDetail(cert));
           const input = make('input', 'cert-select'); input.type = 'checkbox'; input.checked = selected.has(cert.id); input.dataset.certId = cert.id;
           input.setAttribute('aria-label', `Add ${acronym(cert)} to budget`);
@@ -170,7 +170,7 @@ function renderMatrix() {
   results.style.setProperty('--roadmap-rows', String(firstRow - 3)); results.setAttribute('aria-busy', 'false'); updateSelection();
 }
 function availabilityLabel(cert) {
-  return ({retired: 'Retired', not_listed: 'Not listed in the current provider catalog', unconfirmed: 'Current availability not confirmed', scheduled: 'Not yet available', presale: 'Presale — confirm general availability', beta: 'Beta exam — confirm enrollment'})[cert.availability] || 'Current catalog';
+  return ({active: 'Current catalog', legacy: 'Legacy exam - still available', retired: 'Retired', not_listed: 'Not listed in the current provider catalog', unconfirmed: 'Current availability not confirmed', scheduled: 'Upcoming - not yet available', presale: 'Presale - confirm general availability', beta: 'Beta exam - confirm enrollment'})[cert.availability] || 'Current availability not confirmed';
 }
 function priceDisplay(cert) {
   const amount = priceCents(cert, true);
@@ -204,10 +204,10 @@ function makeFacts(cert) {
   const missing = [];
   for (const [key, label] of [['format', 'Exam format'], ['duration', 'Exam time'], ['renewal', 'Renewal'], ['eligibility', 'Eligibility']]) {
     const fact = cert.facts?.[key];
-    if (fact) addFact(facts, label, fact.value, fact.note || '', fact.source_url || '', fact.checked_at || '');
+    if (fact) addFact(facts, label, fact.value, fact.note || '', fact.source_url || '', fact.provenance === 'catalog_summary' ? '' : fact.checked_at || '');
     else missing.push(label.toLowerCase());
   }
-  if (missing.length) addFact(facts, 'Not confirmed', missing.join(', '), 'These details need confirmation with the issuer.');
+  if (missing.length) addFact(facts, 'Details to check', missing.join(', '), 'These details need confirmation with the issuer.');
   return facts;
 }
 function fallback(cert) { return make('span', 'credential-fallback', cert.provider.split(/\s+/).map(word => word[0]).join('').slice(0, 3)); }
@@ -243,7 +243,7 @@ function openDetail(cert) {
   if (cert.image?.kind === 'preview') {
     const figure = make('figure', 'credential-preview'); figure.append(imageElement(cert.image, '', cert), make('figcaption', '', 'From the official credential page')); root.append(figure);
   }
-  if (cert.availability !== 'active') root.append(make('p', 'detail-status', cert.availability_note || availabilityLabel(cert)));
+  if (cert.availability !== 'active' || cert.availability_note) root.append(make('p', 'detail-status', cert.availability_note || availabilityLabel(cert)));
   const factContent = makeFacts(cert);
   root.append(factContent);
   const links = make('section', 'detail-section'); links.append(make('h3', '', 'Official resources'));
@@ -355,13 +355,13 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-Promise.all(['certifications.json?v=20261130-assurance1', 'domains.json?v=20261130-assurance1'].map(async url => {
+Promise.all(['certifications.json?v=20261201-audit1', 'domains.json?v=20261201-audit1'].map(async url => {
   const response = await fetch(url); if (!response.ok) throw Error('Unable to load catalog'); return response.json();
 })).then(([catalog, roadmap]) => {
   certs = catalog.certifications; categories = catalog.roadmap_categories; domains = roadmap.domains;
   for (const id of selected) if (!byId(id)) selected.delete(id);
   domains.forEach(item => option($('#domain'), item.id, item.name));
-  for (const category of categories) for (const sub of category.subcategories) option($('#focus'), `${category.id}:${sub.id}`, sub.name || category.name);
+  for (const category of categories) for (const sub of category.subcategories) option($('#focus'), `${category.id}:${sub.id}`, category.id === 'ai' ? 'AI Security (all focus areas)' : sub.name || category.name);
   [...new Set(certs.map(cert => cert.provider))].sort().forEach(value => option($('#provider'), value, value));
   ['Beginner', 'Intermediate', 'Advanced', 'Expert'].forEach(value => option($('#level'), value, value));
   $('#availability').value = 'all'; readFilters(); renderCatalog();

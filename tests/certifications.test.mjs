@@ -39,7 +39,7 @@ test('every catalog record has a valid unique position and field provenance',()=
  assert.equal(new Set(catalog.roadmap_categories.map(x=>x.id)).size,catalog.roadmap_categories.length);
  assert.equal(catalog.roadmap_categories.reduce((n,c)=>n+c.subcategories.length,0),25);
  const all=catalog.certifications;
- assert.equal(all.length,493);assert.equal(new Set(all.map(c=>c.id)).size,493);
+ assert.equal(all.length,499);assert.equal(new Set(all.map(c=>c.id)).size,499);
  for(const c of all){
   assert.ok(c.url.startsWith('https://'));
   assert.ok(c.audit.checked_at);assert.ok(c.price.status);
@@ -92,7 +92,7 @@ test('real catalog budgets include every required exam and expose partial qualif
  assert.equal(priceCents(get('RHCE'),true),null);
 });
 
-test('all 493 credential detail bodies render without missing-data exceptions',async()=>{
+test('all 499 credential detail bodies render without missing-data exceptions',async()=>{
  // A small DOM adapter tests the production data-to-detail renderer, not browser layout.
  class Element {
   constructor(tag){this.tagName=tag;this.children=[];this.textContent='';this.attributes={};}
@@ -175,7 +175,7 @@ test('sorting supports six directions and keeps unconfirmed prices last',()=>{
  assert.equal(input[0].id,'z','sorting must not mutate the catalog');
  assert.deepEqual(matrixLevels('level-asc'),['Beginner','Intermediate','Advanced','Expert',null]);
  assert.deepEqual(matrixLevels('level-desc'),['Expert','Advanced','Intermediate','Beginner',null]);
- for(const mode of SORT_MODES) assert.equal(sortCredentials(catalog.certifications,mode).length,493);
+ for(const mode of SORT_MODES) assert.equal(sortCredentials(catalog.certifications,mode).length,499);
 });
 
 test('matrix uses the chosen sort within each focus and preserves level bands and empty slots',async()=>{
@@ -229,10 +229,11 @@ test('sort URL round trip preserves search, focus, view and an open credential',
 
 test('all current cert/map IDs are covered once with source order and clear multi-track labels',async()=>{
  const snapshot=JSON.parse(await readFile(new URL('../docs/certmap-reference-2026-11-30.json',import.meta.url)));
- const ids=catalog.certifications.map(c=>c.source_id);
+ const reference=catalog.certifications.filter(c=>c.source==='certmap');
+ const ids=reference.map(c=>c.source_id);
  assert.equal(ids.length,snapshot.count);assert.equal(new Set(ids).size,snapshot.count);
  assert.deepEqual([...ids].sort(),[...snapshot.ordered_source_ids].sort());
- for(const cert of catalog.certifications){
+ for(const cert of reference){
   assert.equal(snapshot.ordered_source_ids[cert.source_order],cert.source_id);
   assert.equal(typeof cert.source_weight,'number');assert.ok(Number.isFinite(cert.source_weight));
   assert.ok(cert.source_domain);assert.ok(cert.source_acronym);
@@ -277,4 +278,59 @@ test('Audit & Assurance is populated with issuer-supported audit qualifications 
  assert.equal(actual.filter(c=>c.availability==='retired').length,2);
  assert.equal(catalog.certifications.find(c=>c.id==='cism').roadmap_categories[0],'grc');
  for(const cert of actual){assert.ok(cert.classification_review.source_url);assert.ok(cert.domains.includes('grc'));}
+});
+
+test('every status filter matches exactly and AI discovery preserves primary placements',async()=>{
+ const source=await readFile(new URL('../certifications.js',import.meta.url),'utf8');
+ const controls=Object.fromEntries(['search','domain','focus','provider','level','availability'].map(id=>['#'+id,{value:id==='availability'?'all':''}]));
+ const context=vm.createContext({$:id=>controls[id]});
+ for(const name of ['matches','availabilityLabel']){
+  const start=source.indexOf('function '+name+'('),end=source.indexOf('\nfunction ',start+1);
+  vm.runInContext(source.slice(start,end),context);
+ }
+ const statuses=new Set(catalog.certifications.map(c=>c.availability));
+ const html=await readFile(new URL('../certifications.html',import.meta.url),'utf8');
+ for(const status of statuses){
+  assert.ok(html.includes('value="'+status+'"'),status);
+  controls['#availability'].value=status;
+  assert.deepEqual(catalog.certifications.filter(context.matches).map(c=>c.id),catalog.certifications.filter(c=>c.availability===status).map(c=>c.id));
+  if(status!=='active')assert.notEqual(context.availabilityLabel({availability:status}),'Current catalog');
+ }
+ assert.notEqual(context.availabilityLabel({availability:'unexpected'}),'Current catalog');
+ controls['#availability'].value='all';assert.equal(catalog.certifications.filter(context.matches).length,499);
+ controls['#focus'].value='ai:general';
+ assert.ok(catalog.certifications.filter(context.matches).some(c=>c.id==='certmap-aaia'));
+ assert.ok(catalog.certifications.filter(context.matches).some(c=>c.id==='certmap-coasp'));
+ assert.deepEqual(catalog.certifications.find(c=>c.id==='certmap-aaia').roadmap_categories,['assessment']);
+ assert.ok(catalog.certifications.filter(context.matches).length>catalog.certifications.filter(c=>c.roadmap_categories.includes('ai')).length);
+});
+
+test('mixed budgets include available legacy exams and free credentials while excluding unavailable prices',()=>{
+ const legacy=catalog.certifications.find(c=>c.id==='certmap-splunk-esa');
+ const chosen=[legacy,c('free',0),c('unknown',null),{...c('upcoming',500),availability:'scheduled'},{...c('retired',500),availability:'retired'}];
+ const usd=summarizeBudget(chosen,chosen.map(c=>c.id),'USD');
+ const sar=summarizeBudget(chosen,chosen.map(c=>c.id),'SAR');
+ assert.equal(usd.totalCents,13000);assert.equal(usd.priced,2);assert.equal(usd.unknown,3);
+ assert.equal(sar.totalCents,48750);
+ assert.equal(priceCents({...legacy,exam_available:false}),null);
+ assert.equal(priceCents({...legacy,availability:'retired'}),null);
+});
+
+test('audit fixes preserve source evidence and remove broken placeholders and misleading facts',()=>{
+ const get=id=>catalog.certifications.find(c=>c.id==='certmap-'+id);
+ assert.match(get('cdp-devsecops').facts.duration.value,/6 hours/);
+ assert.equal(get('c-adpenx').facts.duration.value,'7 hours');
+ assert.match(get('coasp').facts.format.value,/performance-based/);
+ assert.equal(get('coasp').facts.duration.value,'6 hours');
+ for(const c of catalog.certifications){
+  for(const key of ['image','provider_image'])assert.ok(!c[key]?.url?.startsWith('data:'),c.id);
+  if(c.price.billing==='variable')assert.equal(c.price.usd,null,c.id);
+  for(const f of Object.values(c.facts))if(f.provenance==='catalog_summary')assert.match(f.note,/confirm current details/i,c.id);
+ }
+ assert.equal(get('arcx-cti').facts.duration,undefined,'video duration is not exam time');
+ assert.equal(get('arcx-cti').facts.renewal,undefined,'lifetime course access is not credential validity');
+ assert.equal(get('cert-f').facts.duration,undefined,'course duration is not exam time');
+ assert.equal(catalog.certifications.filter(c=>c.source==='issuer').length,6);
+ const upcoming=catalog.certifications.find(c=>c.id==='pdevsecops-caase');
+ assert.equal(upcoming.availability,'scheduled');assert.equal(priceCents(upcoming,true),null);
 });
